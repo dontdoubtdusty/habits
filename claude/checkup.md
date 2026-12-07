@@ -23,7 +23,7 @@ Procedure: root `claude/checkup.md`. Bench: `node suite/claude/bench.js habits` 
 Speed measured on the PC in headless Edge with the app's seed data, not a phone and not real data.
 
 ## Open list
-Nothing new. app-check findings (storage persist, error log, 320 px overflow, 28 small touch targets) are already waiting on the owner (session-log reminder, Nov 29).
+Nothing open (storage persist, error log and phone sizes fixed Dec 7).
 
 ## Log
 | Date | Version | Parts | Fixed | Worst finding |
