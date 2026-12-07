@@ -1,5 +1,6 @@
 // Push notifications: lets a Big app alert you when it is closed.
-// The same file is used by Big Healthy and Big Tidy. Edit it in one, copy it to the other.
+// The same file is used by Big Healthy, Big Tidy and Big Juicy Suite. Master copy: claude/kit/mobile/shared/push.js in
+// the GitHub root; change it there, then copy it to all three.
 //
 // How it works
 // - This device asks the browser for notification permission, gets a push address (a "token") from Firebase Cloud
@@ -8,7 +9,12 @@
 //   (doses and their times, or the reminder digest settings).
 // - A Firebase Cloud Function (notify-functions repo) wakes up every minute, reads the schedule and sends the push.
 // - sw.js shows the notification, even when the app is closed.
+// - The Suite calls Push.keepAlive, so opening the Suite also keeps each app's push address working.
 // Needs sync.js to be signed in, because that is how the schedule reaches the server.
+//
+// Push addresses die without warning: on Android, opening any installed app from this site that Android does not let
+// post notifications makes Chrome drop every push address on the site (2026-12-07). The server deletes a dead address
+// when Google rejects it; refresh() below notices that and makes a new one.
 (function () {
   const SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
   const VAPID = '';   // optional: a Web Push key from Firebase console → Project settings → Cloud Messaging. Empty uses Firebase's default key.
@@ -26,9 +32,10 @@
   const installed = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 
   let o = null, busy = false, msg = '', timer = 0, lastSent = '';
-  const onKey = () => 'push:on:' + o.app, devKey = () => 'push:dev:' + o.app;
+  const onKey = () => 'push:on:' + o.app;
   const draw = () => { try { o.render() } catch (e) {} };
-  const devId = () => { let d = ls.get(devKey()); if (!d) { d = Math.random().toString(36).slice(2, 12); ls.set(devKey(), d) } return d };
+  // This device's id for one app's push address (one per app, kept in this site's storage)
+  const devId = app => { const k = 'push:dev:' + app; let d = ls.get(k); if (!d) { d = Math.random().toString(36).slice(2, 12); ls.set(k, d) } return d };
   const tz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone } catch (e) { return 'UTC' } };
 
   // Why this device can't do it, or '' when it can
@@ -42,29 +49,76 @@
   }
   const enabled = () => !!ls.get(onKey()) && Notification.permission == 'granted';
 
-  // The Firebase app this Big app gets its push address from: its own named copy when it has its own app ID
-  function pushApp(A) {
-    const id = PUSH_APP_ID[o.app], base = A.getApp();
+  // The Firebase app a Big app gets its push address from: its own named copy when it has its own app ID
+  function pushApp(A, app) {
+    const id = PUSH_APP_ID[app], base = A.getApp();
     if (!id) return base;
-    return A.getApps().find(x => x.name == 'push-' + o.app) || A.initializeApp({ ...base.options, appId: id }, 'push-' + o.app);
+    return A.getApps().find(x => x.name == 'push-' + app) || A.initializeApp({ ...base.options, appId: id }, 'push-' + app);
   }
-  async function token() {
+  // This browser's push address for one app, tied to that app's service worker (reg). fresh: throw the current
+  // address and browser subscription away first, so Firebase makes a brand-new one.
+  async function token(app, reg, fresh) {
     const [A, M] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-messaging.js')]);
     if (!(await M.isSupported())) throw { code: 'unsupported' };
-    const reg = await navigator.serviceWorker.ready;
-    const opts = { serviceWorkerRegistration: reg };
+    const m = M.getMessaging(pushApp(A, app)), opts = { serviceWorkerRegistration: reg };
     if (VAPID) opts.vapidKey = VAPID;
-    return M.getToken(M.getMessaging(pushApp(A)), opts);
+    // deleteToken needs the service worker that getToken records; without it Firebase would register its own
+    if (fresh) { try { await M.getToken(m, opts); await M.deleteToken(m) } catch (e) { console.warn('push reset failed', e) } }
+    return M.getToken(m, opts);
   }
-  async function saveDevice(t) {
-    await CloudSync.mine.put('devices/' + devId(), { app: o.app, token: t, ua: navigator.userAgent.slice(0, 120) });
+  // Gets this device's push address for one app and saves it where the server looks (users/{uid}/devices/{id}).
+  // The server deletes an address Google says is dead. If ours is gone from the server and the browser still hands out
+  // the same one, that address is dead: start over with a new one. Saves only when something changed.
+  async function refresh(app, reg) {
+    const id = devId(app), tk = 'push:tok:' + app;
+    let t = await token(app, reg);
+    const doc = await CloudSync.mine.get('devices/' + id);
+    if (!doc && t == ls.get(tk)) { console.warn('push address was dropped by the server; making a new one', app); t = await token(app, reg, true) }
+    if (!doc || doc.token != t || doc.app != app) await CloudSync.mine.put('devices/' + id, { app, token: t, ua: navigator.userAgent.slice(0, 120) });
+    ls.set(tk, t);
+    return t;
   }
+  // The service worker of another Big app on this site (for the Suite), or null when that app never ran here
+  const regOf = app => navigator.serviceWorker.getRegistration(new URL('../' + app + '/', location.href).href).then(r => r || null, () => null);
 
   async function publishNow() {
     if (!o || !enabled() || !window.CloudSync || !CloudSync.signedIn()) return;
     const s = { tz: tz(), ...o.schedule() }, j = JSON.stringify(s);
     if (j == lastSent) return;
     try { await CloudSync.mine.put('notify/' + o.app, s); lastSent = j } catch (e) { console.warn('push schedule not saved', e) }
+  }
+
+  // Suite keep-alive (API.keepAlive): what to check and whom to tell, when it last ran, whether it is running now
+  let ka = null, kaLast = 0, kaBusy = false, kaHooked = false, kaTries = 0;
+  // Checks every app whose notifications are on here: refreshes its push address, clears the server's "missed" flag
+  // once the address works again, and reports each app's state. Runs at most once an hour unless forced.
+  async function runKeepAlive() {
+    if (!ka || kaBusy || Date.now() - kaLast < 3600e3) return;
+    const on = ka.apps.filter(a => ls.get('push:on:' + a.id));
+    if (!on.length) return ka.done([]);
+    if (!('serviceWorker' in navigator) || !('Notification' in window) || !('PushManager' in window)) return;
+    const out = on.map(a => ({ id: a.id, name: a.name, state: 'ok', missed: null }));
+    const all = s => { out.forEach(x => x.state = s); ka.done(out) };
+    if (Notification.permission == 'denied') return all('blocked');
+    if (Notification.permission != 'granted') return all('off');
+    if (!window.CloudSync) return;
+    if (!CloudSync.signedIn()) {
+      if (CloudSync.pending() && ++kaTries < 6) setTimeout(runKeepAlive, 4000);   // sign-in may still be loading
+      else all('signin');
+      return;
+    }
+    kaTries = 0; kaBusy = true; kaLast = Date.now();
+    for (const x of out) {
+      try {
+        const reg = await regOf(x.id);
+        if (!reg) continue;   // the app never ran on this device; it sets itself up when opened
+        await refresh(x.id, reg);
+        const s = await CloudSync.mine.get('notify/' + x.id);
+        if (s && s.missed) { x.missed = s.missed; delete s.missed; delete s.at; await CloudSync.mine.put('notify/' + x.id, s) }
+      } catch (e) { console.warn('push keep-alive failed', x.id, e); x.state = 'fail' }
+    }
+    kaBusy = false;
+    ka.done(out);
   }
 
   const API = {
@@ -104,7 +158,7 @@
           return;
         }
         tries = 0;
-        try { await saveDevice(await token()) }
+        try { await refresh(o.app, await navigator.serviceWorker.ready) }
         catch (e) { console.warn('push refresh failed', e); warn('Couldn’t refresh notifications for this device. Open Settings and turn them off and on again.') }
         publishNow();
       };
@@ -127,7 +181,7 @@
       try {
         const p = await Notification.requestPermission();
         if (p != 'granted') throw { code: 'denied' };
-        await saveDevice(await token());
+        await refresh(o.app, await navigator.serviceWorker.ready);
         ls.set(onKey(), '1'); lastSent = '';
         await publishNow();
         msg = 'Notifications are on for this device.';
@@ -139,11 +193,32 @@
       busy = false; draw();
     },
     async disable() {
-      ls.del(onKey()); lastSent = '';
-      try { if (window.CloudSync && CloudSync.signedIn()) await CloudSync.mine.del('devices/' + devId()) } catch (e) {}
+      ls.del(onKey()); ls.del('push:tok:' + o.app); lastSent = '';
+      try { if (window.CloudSync && CloudSync.signedIn()) await CloudSync.mine.del('devices/' + devId(o.app)) } catch (e) {}
       msg = 'Notifications are off for this device.'; draw();
     },
     enabled,
+    // For Big Juicy Suite: keeps each app's push address working, for every app whose notifications are on on this
+    // device. Runs once sync is signed in, then whenever the Suite comes back to the front (at most once an hour) and
+    // when called again with force. Ask the browser for permission first with allow() if it was taken away.
+    // apps: [{id, name}]. done(list) gets one entry per app that is on: {id, name, state, missed}
+    //   state 'ok' working; 'off' the browser needs a tap to allow notifications again; 'blocked' notifications are
+    //   blocked in the phone's or browser's settings; 'signin' sync is signed out; 'fail' the address could not be saved.
+    //   missed: the date the server last had nowhere to send to, when it was set (cleared here once fixed).
+    keepAlive(apps, done, force) {
+      ka = { apps, done };
+      if (force) kaLast = 0;
+      if (!kaHooked) {
+        kaHooked = true;
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState == 'visible') runKeepAlive() });
+      }
+      runKeepAlive();
+    },
+    // Asks the browser to allow notifications again (needs a tap), then checks every app again
+    async allow() {
+      try { await Notification.requestPermission() } catch (e) {}
+      if (ka) API.keepAlive(ka.apps, ka.done, true);
+    },
     // The Settings card body. `extra` is the app's own options (shown only while notifications are on).
     view(extra) {
       const w = why(), on = enabled();
