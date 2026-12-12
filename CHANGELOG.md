@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1 (2026-12-12)
+- If the app’s saved data is ever damaged, the app still opens (keeping a copy of the damaged data) instead of showing a blank screen.
+
 ## 0.8.0 (2026-12-07)
 - Bigger buttons that are easier to tap, slightly larger small text, and everything fits on narrow phones.
 - Settings shows whether your phone is keeping the app’s saved data, and lists recent problems.
