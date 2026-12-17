@@ -18,5 +18,22 @@
 ## 0.7.6 (2026-12-07)
 - Dose notifications recover by themselves after your phone drops them, the next time you open the app or Big Juicy Suite.
 
+## 0.7.5 (2026-11-29)
+- Small fixes from a health check.
+
+## 0.7.4 (2026-11-25)
+- The app warns you when dose notifications stop reaching your phone.
+
+## 0.7.3 (2026-11-23)
+- Dose notifications keep working over time instead of quietly stopping, and the app warns when they do stop.
+
+## 0.7.2 (2026-11-18)
+- A notification buzzes again when it replaces one still in the tray.
+
+## 0.7.1 (2026-11-12)
+- Dose notifications are no longer cancelled by another Big app on the same phone.
+
 ## Earlier versions
-- Routines, breathing, medication doses with notifications, and water tracking.
+- Routines with a routine player and a breathing circle, medication doses with daily check-offs, and water tracking with a daily goal (2026-10-29).
+- The version number shows in the header, and iPhone no longer zooms in when you tap a text box.
+- Dose notifications arrive even when the app is closed, with a plain notification badge on Android.
