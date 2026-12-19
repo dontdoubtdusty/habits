@@ -165,6 +165,27 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .glasses button svg{display:block;transition:transform .25s var(--bounce)}.glasses button.f svg{transform:scale(1.06)}
 .glasses button:not(.f){color:color-mix(in srgb,var(--mu) 55%,transparent)}
 
+/* ===== Body map (stretch rotation) ===== */
+.bms{display:flex;gap:4px;justify-content:center}.bms figure{margin:0;flex:0 1 150px;text-align:center}.bms figcaption{font:600 13px var(--fd);color:var(--mu)}
+.bm{display:block;width:100%;height:auto;-webkit-tap-highlight-color:transparent}
+.bm .base{fill:color-mix(in srgb,var(--mu) 14%,var(--fld))}
+.bm .bp{stroke:var(--card);stroke-width:1.6;stroke-linejoin:round;cursor:pointer;transition:fill .2s;outline:none}
+.bm .bp[data-s="ok"]{fill:color-mix(in srgb,var(--mu) 28%,var(--fld))}
+.bm .bp[data-s="done"]{fill:color-mix(in srgb,var(--ac) 55%,var(--fld))}
+.bm .bp[data-s="due"]{fill:var(--pc)}
+.bm .bp[data-s="over"]{fill:var(--wn)}
+.bm .bp.sel,.bm .bp:focus-visible{stroke:var(--tx);stroke-width:2.2}
+.bm .line{fill:none;stroke:var(--card);stroke-width:1.2;stroke-linecap:round;opacity:.9;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.chips button{font:600 13px var(--fd);border:1px solid var(--bd);border-radius:99px;padding:6px 14px 6px 10px;color:var(--tx);background:var(--card);box-shadow:none;display:inline-flex;align-items:center;gap:7px}
+.chips button i{width:10px;height:10px;border-radius:50%;background:var(--pc)}.chips button.over i{background:var(--wn)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mu);justify-content:center;margin-top:8px}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:4px;vertical-align:-1px}
+.bpp{margin-top:10px;padding:12px;border-radius:14px;background:var(--fld)}
+.bpp .hd{display:flex;align-items:center;gap:8px;margin-bottom:2px}.bpp .hd b{font:600 18px/1.2 var(--fd);flex:1}
+.bpp label{display:flex;align-items:center;gap:10px;margin:8px 0}.bpp select{flex:1}
+.bpp .tag.due{background:color-mix(in srgb,var(--pc) 16%,transparent);color:var(--pc)}.bpp .tag.over{background:color-mix(in srgb,var(--wn) 18%,transparent);color:var(--wn)}
+
 @media(prefers-reduced-motion:reduce){*,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
 
@@ -180,7 +201,7 @@ nav button{font-size:12px}
 .ext,.rt .go{width:48px;height:48px}
 .glasses{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:4px}
 .glasses button{width:48px;height:48px;display:grid;place-items:center}
-</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f0378f"/><circle cx="16" cy="16" r="12.2" fill="#ffe0ef"/><circle cx="16" cy="16" r="10.6" fill="#ff7ab8"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe0ef" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe0ef"/></svg><span><span class="jz">Big Healthy</span> Habits <span class="ver">v0.10.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="toast" role="status" aria-live="polite"></div><div id="play" hidden></div><div id="dlg" hidden></div>
+</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f0378f"/><circle cx="16" cy="16" r="12.2" fill="#ffe0ef"/><circle cx="16" cy="16" r="10.6" fill="#ff7ab8"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe0ef" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe0ef"/></svg><span><span class="jz">Big Healthy</span> Habits <span class="ver">v0.11.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="toast" role="status" aria-live="polite"></div><div id="play" hidden></div><div id="dlg" hidden></div>
 <script src="guard.js"></script>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
@@ -200,6 +221,99 @@ const PRESETS=[
  ['Box breathing','breath',6,[['Breathe in',4],['Hold',4],['Breathe out',4],['Hold',4]]],
  ['4-7-8 breathing','breath',4,[['Breathe in',4],['Hold',7],['Breathe out',8]]],
 ];
+
+// Stretch rotation: how many days each body part waits before it is due again, for a new install
+const EVERY={neck:2,shoulders:2,chest:3,upperBack:2,lowerBack:2,arms:4,core:3,hips:2,glutes:3,quads:3,hamstrings:2,calves:3};
+const EVERY_OPTS=[[1,'Every day'],[2,'Every 2 days'],[3,'Every 3 days'],[4,'Every 4 days'],[5,'Every 5 days'],[7,'Once a week'],[14,'Every 2 weeks']];
+// ---- Body map: a male or female outline, front or back, with each stretch part as a tappable shape ----
+const BODY = (() => {
+  const PARTS = {neck:'Neck',shoulders:'Shoulders',chest:'Chest',upperBack:'Upper back',lowerBack:'Lower back',arms:'Arms & wrists',
+    core:'Core',hips:'Hips & hip flexors',glutes:'Glutes',quads:'Quads',hamstrings:'Hamstrings',calves:'Calves & ankles'};
+
+  // Right half of each outline, top of head to crotch; 'c' marks a sharp corner. Mirrored for the left half.
+  const OUT = {
+    m: [[100,6],[112,9],[119,20],[120,34],[117,48],[112,58],[106,64],[107,71],[108,78],[118,83],[132,87],[146,92],[154,102],[157,116],
+        [158,134],[159,152],[160,170],[163,190],[164,208],[164,218],[167,230],[168,244],[164,256],[158,260],[154,256],[152,244],[151,230],
+        [151,218],[149,198],[145,172],[142,150],[139,134],[135,124,'c'],[134,138],[132,160],[130,180],[130,190],[133,206],[136,222],[137,240],
+        [135,262],[131,286],[127,308],[127,322],[130,342],[129,362],[124,384],[120,400],[121,412],[124,422],[121,430],[110,432],[105,428],
+        [106,416],[106,402],[106,380],[106,356],[105,330],[105,310],[104,286],[102,264],[100,250,'c']],
+    f: [[100,8],[111,11],[117,22],[118,36],[115,49],[110,58],[105,64],[105,71],[106,78],[115,83],[126,87],[138,92],[146,101],[149,114],
+        [150,132],[151,150],[152,168],[155,188],[157,206],[158,216],[161,228],[162,242],[158,253],[153,257],[149,253],[147,242],[146,229],
+        [146,217],[144,198],[140,174],[137,152],[134,134],[130,124,'c'],[132,136],[131,150],[127,168],[124,182],[126,196],[134,212],[140,228],[141,244],
+        [138,266],[132,290],[127,310],[126,324],[129,344],[127,364],[122,386],[118,400],[119,412],[121,422],[118,429],[109,431],[105,427],
+        [105,416],[105,402],[105,380],[105,356],[104,330],[104,310],[103,286],[101,266],[100,252,'c']]
+  };
+
+  // Where seams fall for each body; small differences between male and female
+  const LM = {
+    m: {hipTop:198, glTop:206, glFold:258, armIn:[[136,118,'c'],[137,150],[139,180],[142,217,'c']], chestBot:[[150,140,'c'],[132,142],[116,148],[100,146,'c']],
+        delt:[[124,86,'c'],[170,80,'c'],[170,130,'c'],[156,132],[146,126],[138,116],[132,100]]},
+    f: {hipTop:200, glTop:208, glFold:262, armIn:[[131,118,'c'],[133.5,140],[134.5,152],[135,170],[137,196],[140,217,'c']],
+        chestBot:[[150,138,'c'],[132,140],[126,150],[116,154],[106,151],[100,145,'c']],
+        delt:[[122,86,'c'],[170,80,'c'],[170,128,'c'],[150,130],[141,124],[134,114],[128,98]]}
+  };
+
+  const mir = p => [200 - p[0], p[1], p[2]];
+  const r1 = n => Math.round(n * 10) / 10;
+  // Smooth closed path through points (Catmull-Rom); corners get no curve handles
+  function spline(pts) {
+    const n = pts.length, P = i => pts[(i + n) % n];
+    let d = `M${r1(pts[0][0])} ${r1(pts[0][1])}`;
+    for (let i = 0; i < n; i++) {
+      const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+      const k1 = p1[2] ? 0 : 1 / 6, k2 = p2[2] ? 0 : 1 / 6;
+      d += `C${r1(p1[0] + (p2[0] - p0[0]) * k1)} ${r1(p1[1] + (p2[1] - p0[1]) * k1)} ${r1(p2[0] - (p3[0] - p1[0]) * k2)} ${r1(p2[1] - (p3[1] - p1[1]) * k2)} ${r1(p2[0])} ${r1(p2[1])}`;
+    }
+    return d + 'Z';
+  }
+  // A shape symmetric about the midline, from its right half (centre top to centre bottom)
+  const sym = half => spline([...half, ...half.slice(1, -1).reverse().map(mir)]);
+  // A right-side shape and its mirror image, as one part
+  const pair = s => spline(s) + spline(s.map(mir).reverse());
+  const C = (x, y) => [x, y, 'c'];
+
+  // Parts for one view, in drawing order: later shapes sit on top and their edges make the seams
+  function parts(sex, view) {
+    const L = LM[sex];
+    const armShape = [C(180, 100), C(180, 217), ...[...L.armIn].reverse()];
+    const calves = ['calves', pair([C(101, 318), [114, 322], C(150, 316), C(150, 404), C(101, 404)])];
+    const arms = ['arms', pair(armShape)], delts = ['shoulders', pair(L.delt)];
+    if (view === 'front') return [
+      ['core', sym([C(100, 120), C(141, 120), C(141, 260), C(100, 260)])],
+      ['quads', pair([C(146, L.hipTop + 22), C(146, 330), C(101, 330), C(102, L.hipTop + 52), [111, L.hipTop + 54], [124, L.hipTop + 42], [138, L.hipTop + 28]])], calves,
+      // Hip flexors: one band per side along the crease where the thigh meets the body
+      ['hips', pair([C(146, L.hipTop - 4), [130, L.hipTop + 6], [116, L.hipTop + 22], [107, L.hipTop + 40], C(102, L.hipTop + 52), [111, L.hipTop + 54], [124, L.hipTop + 42], [138, L.hipTop + 28], C(146, L.hipTop + 22)])],
+      ['chest', sym([C(100, 78), C(150, 78), ...L.chestBot])],
+      arms, delts,
+      ['neck', sym([C(100, 62), C(120, 62), C(120, 80), [110, 82], C(100, 86)])]
+    ];
+    return [
+      ['hamstrings', pair([C(101, 226), C(146, 226), C(146, 330), C(101, 330)])], calves,
+      ['lowerBack', sym([C(100, 150), C(141, 150), C(141, 216), C(100, 216)])],
+      ['glutes', pair([C(100.7, L.glTop), [124, L.glTop - 2], C(146, L.glTop - 4), C(146, L.glTop + 26), [134, L.glFold - 10], [120, L.glFold], [107, L.glFold - 1], C(100.7, L.glFold - 6)])],
+      ['upperBack', sym([C(100, 78), C(150, 78), C(150, 164), [124, 170], C(100, 182)])],
+      arms, delts,
+      ['neck', sym([C(100, 62), C(120, 62), [118, 76], [110, 85], C(100, 90)])]
+    ];
+  }
+
+  // Thin lines that are not parts: the spine on the back, the centre line on the front
+  const lines = (sex, view) => view === 'back'
+    ? `<path class="line" d="M100 92V${LM[sex].glTop - 4}"/>`
+    : `<path class="line" d="M100 150V${LM[sex].hipTop}"/>`;
+
+  // The whole picture: states maps part id to ok, done, due or over
+  const CACHE = {};
+  // The whole picture: states maps part id to ok, done, due or over; sel is the part that is open
+  function svg(sex, view, states = {}, sel = '') {
+    const id = `bmc-${sex}-${view}`, out = OUT[sex], key = sex + view;
+    const g = CACHE[key] || (CACHE[key] = { outline: spline([...out, ...out.slice(1, -1).reverse().map(mir)]), parts: parts(sex, view) });
+    const ps = g.parts.map(([k, d]) => `<path class="bp${k === sel ? ' sel' : ''}" data-a="part" data-k="${k}" data-s="${states[k] || 'ok'}" role="button" tabindex="0" aria-label="${PARTS[k]}" d="${d}"></path>`).join('');
+    return `<svg class="bm" viewBox="30 0 140 440" aria-label="${view === 'front' ? 'Front' : 'Back'} of body"><defs><clipPath id="${id}"><path d="${g.outline}"/></clipPath></defs>`
+      + `<path class="base" d="${g.outline}"/><g clip-path="url(#${id})">${ps}${lines(sex, view)}</g></svg>`;
+  }
+  return { PARTS, svg };
+})();
 
 // =====================================================================
 // 2. GENERAL UTILITIES
@@ -223,7 +337,7 @@ const longDate=d=>new Date(d+'T00:00').toLocaleDateString(undefined,{month:'long
 // =====================================================================
 let S,T='today';                          // data, current tab
 let O={},DLG=null,FL='';                  // UI-only: open <details>, open popup, flash message
-let EDR=null,PL=null;                     // UI-only: routine open in the editor, the routine playing
+let EDR=null,PL=null,BPK='';              // UI-only: routine open in the editor, the routine playing, body part open on the map
 
 const presets=()=>PRESETS.map(([n,k,rounds,st])=>({id:uid('r'),n,k,rounds,steps:st.map(([n,s])=>({id:uid('s'),n,s}))}));
 // A brand-new install starts with the starter routines and nothing else
@@ -240,6 +354,9 @@ const MIGRATIONS=[
   S.water=S.water||{};S.meds=S.meds||[];S.taken=S.taken||{};S.routines=S.routines||presets();S.log=S.log||[];
   S.meds.forEach(m=>{if(!m.id)m.id=uid('m');if(!Array.isArray(m.times))m.times=['08:00']});
   S.routines.forEach(r=>{if(!r.id)r.id=uid('r');r.rounds=Math.max(1,num(r.rounds));r.steps=r.steps||[];r.steps.forEach(s=>{if(!s.id)s.id=uid('s')})})},
+ // v2: stretch rotation. body: {sex:'m'|'f', parts: {neck: {every: days, last: 'YYYY-MM-DD' or null, prev: the last before it}}}
+ S=>{const b=S.body=S.body&&typeof S.body=='object'?S.body:{};if(b.sex!='f')b.sex='m';b.parts=b.parts&&typeof b.parts=='object'?b.parts:{};
+  Object.keys(EVERY).forEach(k=>{const p=b.parts[k]=b.parts[k]&&typeof b.parts[k]=='object'?b.parts[k]:{};p.every=Math.round(num(p.every))>0?Math.round(num(p.every)):EVERY[k];if(p.last===undefined)p.last=null;if(p.prev===undefined)p.prev=null})},
 ];
 function migrate(){S.set=S.set||{};for(let v=S.v||0;v<MIGRATIONS.length;v++)MIGRATIONS[v](S);S.v=MIGRATIONS.length}
 // A save that can't be read is copied to <key>-unreadable before the app starts fresh, so the next save can't wipe it out
@@ -283,6 +400,14 @@ const fmt=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s); 
 const dur=s=>s>=60?fmt(s):s+'s';
 const KIND={stretch:'Stretch',interval:'Intervals',breath:'Breathing'};
 const mins=s=>s<60?s+' sec':Math.round(s/60)+' min';
+// Stretch rotation: whole days since a part was last stretched (null if never)
+const daysSince=d=>d?Math.round((new Date(tdy()+'T00:00')-new Date(d+'T00:00'))/DAY_MS):null;
+// A part's state: done (stretched today), due, over (due for 2 days or more), ok (not due yet)
+function partState(k){const p=S.body.parts[k],n=daysSince(p.last);return n===0?'done':n==null?'due':n>=p.every+2?'over':n>=p.every?'due':'ok'}
+const partStates=()=>Object.fromEntries(Object.keys(EVERY).map(k=>[k,partState(k)]));
+// Parts that are due, overdue first, then the ones waiting longest
+const dueParts=()=>{const st=partStates(),w=k=>{const p=S.body.parts[k],n=daysSince(p.last);return n==null?1e9:n-p.every};
+ return Object.keys(EVERY).filter(k=>st[k]=='due'||st[k]=='over').sort((a,b)=>(st[b]=='over')-(st[a]=='over')||w(b)-w(a))};
 
 // =====================================================================
 // 6. SHARED UI PIECES
@@ -340,8 +465,26 @@ function editor(r,i){const P='routines.'+i;
  <div class="row" style="margin-top:6px"><button class="g bd" data-a="stepAdd" data-i="${i}">Add a step</button><span style="flex:1"></span><button class="x" data-a="rtDel" data-i="${i}">Delete routine</button></div>
  <button data-a="rtDone" style="width:100%;margin-top:8px">Done</button></div>`}
 
+// One line about when a part was last stretched and when it is next due
+function partWhen(k){const p=S.body.parts[k],n=daysSince(p.last);if(n==null)return 'Not stretched yet';
+ const ago=n==0?'today':n==1?'yesterday':n+' days ago',left=p.every-n;
+ return 'Stretched '+ago+' · '+(left>1?'due in '+left+' days':left==1?'due tomorrow':left==0?'due today':-left+' day'+(left==-1?'':'s')+' overdue')}
+// The open part: when it was stretched, how often, and Mark done
+function partPanel(k){const p=S.body.parts[k],st=partState(k);
+ return `<div class="bpp"><div class="hd"><b>${BODY.PARTS[k]}</b>${st=='over'?'<span class="tag over">Overdue</span>':st=='due'?'<span class="tag due">Due</span>':st=='done'?'<span class="tag">Done today</span>':''}<button class="g" data-a="partClose" aria-label="Close">${ICX}</button></div>
+ <span class="mu">${partWhen(k)}</span>
+ <label><span class="mu">How often</span><select data-a="partEvery" data-k="${k}" aria-label="How often">${EVERY_OPTS.map(([v,l])=>`<option value="${v}" ${p.every==v?'selected':''}>${l}</option>`).join('')}${EVERY_OPTS.some(o=>o[0]==p.every)?'':`<option value="${p.every}" selected>Every ${p.every} days</option>`}</select></label>
+ ${st=='done'?`<button class="g bd" data-a="partUndo" data-k="${k}" style="width:100%">Not done today</button>`:`<button data-a="partDone" data-k="${k}" style="width:100%">Mark done</button>`}</div>`}
+// Stretch rotation card: front and back side by side, a chip per due part, the open part's panel
+function bodyCard(){const st=partStates(),due=dueParts(),sx=S.body.sex;
+ return `<div class="card"><h2>Stretch rotation <span class="mu" style="font:600 14px var(--fd)">${due.length?due.length+' due':'All caught up'}</span></h2>
+ <div class="bms"><figure>${BODY.svg(sx,'front',st,BPK)}<figcaption>Front</figcaption></figure><figure>${BODY.svg(sx,'back',st,BPK)}<figcaption>Back</figcaption></figure></div>
+ ${due.length?`<div class="chips">${due.map(k=>`<button class="${st[k]=='over'?'over':''}" data-a="part" data-k="${k}"><i aria-hidden="true"></i>${BODY.PARTS[k]}</button>`).join('')}</div>`:''}
+ ${BPK?partPanel(BPK):'<p class="mu" style="text-align:center;margin:8px 0 0">Tap a part to mark it done or change how often</p>'}
+ <div class="lg"><span><i style="background:var(--wn)"></i>Overdue</span><span><i style="background:var(--pc)"></i>Due</span><span><i style="background:color-mix(in srgb,var(--ac) 55%,var(--fld))"></i>Done today</span><span><i style="background:color-mix(in srgb,var(--mu) 28%,var(--fld))"></i>Not due</span></div></div>`}
+
 function vMove(){const recent=S.log.slice(-5).reverse();
- return Object.entries(KIND).map(([k,l])=>{const rs=S.routines.map((r,i)=>[r,i]).filter(([r])=>r.k==k);if(!rs.length)return '';
+ return bodyCard()+Object.entries(KIND).map(([k,l])=>{const rs=S.routines.map((r,i)=>[r,i]).filter(([r])=>r.k==k);if(!rs.length)return '';
   return `<div class="card"><h2>${l}</h2>${rs.map(([r,i])=>`<div class="rt"><button class="go" data-a="play" data-i="${i}" aria-label="Start ${esc(r.n)}" ${r.steps.length?'':'disabled'}>${IC(I_PLAY,20)}</button><span class="nm"><b>${esc(r.n)}</b><span class="mu">${r.steps.length} step${r.steps.length==1?'':'s'}${r.rounds>1?' × '+r.rounds:''} · ${mins(rSecs(r))}</span></span><button class="g" data-a="rtEdit" data-i="${i}" aria-label="Edit ${esc(r.n)}">${IC(I_EDIT,19)}</button></div>${EDR==r.id?editor(r,i):''}`).join('')}</div>`}).join('')+
  `<button class="g bd" data-a="rtNew" style="background:var(--card)">New routine</button>`+
  (recent.length?`<div class="card"><h2>Recently</h2>${recent.map(x=>`<div class="ln"><span>${esc(x.n)}</span><b class="mu">${x.d==tdy()?'Today':fd(x.d)} · ${mins(x.sec)}</b></div>`).join('')}</div>`:'')}
@@ -356,6 +499,7 @@ function vMeds(){
 
 function vMore(){
  return `<div class="card"><h2>Settings</h2><div class="sec">Appearance</div><div class="seg qm">${[['system','Auto'],['daynight','Day/Night'],['light','Light'],['dark','Dark']].map(([v,l])=>`<button class="${S.set.theme==v?'on':''}" data-a="theme" data-v="${v}">${l}</button>`).join('')}</div>${window.Feedback?Feedback.view('qm'):''}
+ <div class="sec" style="margin-top:12px">Body map</div><div class="seg qm">${[['m','Male'],['f','Female']].map(([v,l])=>`<button class="${S.body.sex==v?'on':''}" data-a="bodySex" data-v="${v}">${l}</button>`).join('')}</div>
  <div class="sec" style="margin-top:12px">Daily water goal</div><div class="row"><input type="number" min="1" max="24" step="1" inputmode="numeric" value="${esc(S.set.water)}" data-a="wGoal"><span class="mu">glasses a day</span></div></div>
  ${window.Push?Push.view():''}
  ${window.CloudSync?CloudSync.view():''}
@@ -442,6 +586,12 @@ const ACT={
   requestAnimationFrame(()=>{const el=document.querySelector('.edr input[type=text]');if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.select()}})},
  stepAdd:d=>{const r=S.routines[+d.i],l=r.steps[r.steps.length-1];r.steps.push({id:uid('s'),n:r.k=='interval'?'Work':r.k=='breath'?'Breathe in':'Stretch',s:l?l.s:30});save();R()},
  rtDel:d=>{EDR=null;del('routines',+d.i)},
+ // stretch rotation
+ part:d=>{BPK=BPK==d.k?'':d.k;R()}, partClose:()=>{BPK='';R()},
+ partDone:d=>{const p=S.body.parts[d.k];if(p.last!=tdy()){p.prev=p.last;p.last=tdy()}save();R();toast(BODY.PARTS[d.k]+' done',()=>ACT.partUndo(d))},
+ partUndo:d=>{const p=S.body.parts[d.k];if(p.last==tdy()){p.last=p.prev;p.prev=null}save();R()},
+ partEvery:(d,el)=>{const n=Math.round(num(el.value));S.body.parts[d.k].every=n>0?n:EVERY[d.k];save();R()},
+ bodySex:d=>{S.body.sex=d.v=='f'?'f':'m';save();R()},
  // medications
  medAdd:addMed, dose:(d,el)=>takeDose(d.k,el.checked),
  timeAdd:d=>{const m=S.meds[+d.i];m.times.push(m.times[m.times.length-1]<'20:00'?'20:00':'12:00');save();R()},
@@ -460,12 +610,13 @@ const ACT={
 };
 document.addEventListener('click',e=>{
  if(DLG&&e.target.id=='dlg'){closeDlg();return}
- const b=e.target.closest('button[data-a]');if(b){if(b.closest('summary'))e.preventDefault();ACT[b.dataset.a](b.dataset,b)}});
+ const b=e.target.closest('button[data-a],path[data-a]');if(b){if(b.closest('summary'))e.preventDefault();ACT[b.dataset.a](b.dataset,b)}});
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(d.p&&d.t)up(d.p,t.type=='checkbox'?t.checked:t.value,d.t);
  else if(d.a&&t.tagName!='BUTTON')ACT[d.a](d,t);
  if(t.type=='checkbox'&&t.checked&&t.isConnected){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),320)}});
-document.addEventListener('keydown',e=>{if(e.key=='Enter'&&/^m[NDT]$/.test(e.target.id)){e.preventDefault();e.target.id=='mN'?document.getElementById('mD').focus():addMed()}});
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches&&e.target.matches('path[data-a]')){e.preventDefault();ACT[e.target.dataset.a](e.target.dataset,e.target);return}
+ if(e.key=='Enter'&&/^m[NDT]$/.test(e.target.id)){e.preventDefault();e.target.id=='mN'?document.getElementById('mD').focus():addMed()}});
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.o;if(k!=null)O[k]=e.target.open},true); // toggle doesn't bubble, so capture
 
 // =====================================================================
@@ -520,8 +671,8 @@ function slideIn(dir){const m=APP(),w=innerWidth;m.style.willChange='transform,o
  m.style.transition=`transform .22s ${EZ_IN},opacity .16s ease-out`;m.style.transform='translate3d(0,0,0)';m.style.opacity='1';
  setTimeout(()=>{m.style.transition='';m.style.transform='';m.style.opacity='';m.style.willChange=''},240)}
 // Levels below Today: any other tab (or Settings) 1; an open popup adds one. Add a term for every editor or sub-view.
-function navDepth(){return (T=='today'?0:1)+(EDR?1:0)+(PL?1:0)+(DLG?1:0)}
-function navUp(){if(DLG)return closeDlg();if(PL)return stopPlay();if(EDR){EDR=null;return R()}if(T!='today')goTab('today')}
+function navDepth(){return (T=='today'?0:1)+(EDR?1:0)+(BPK?1:0)+(PL?1:0)+(DLG?1:0)}
+function navUp(){if(DLG)return closeDlg();if(PL)return stopPlay();if(EDR){EDR=null;return R()}if(BPK){BPK='';return R()}if(T!='today')goTab('today')}
 // ---- Phone back button (the same block as the other Big apps) ----
 // Every open layer (a popup, an editor, a sub-view, any tab but the first) has one browser-history entry,
 // so Back closes the top layer and only leaves the app from the first tab with nothing open.
@@ -534,7 +685,7 @@ addEventListener('popstate',e=>{if(HPOP){HPOP=0;navSync();return}
  const to=Math.max(0,(e.state&&e.state.nav)||0);if(to>HD){HD=to;navSync();return}   // Forward: undo it
  let n=HD-to;HD=to;while(n-->0&&navDepth()>0)navUp();navSync()});
 ['pointerup','touchend','keydown'].forEach(t=>addEventListener(t,()=>setTimeout(navSync),true));
-function goTab(id){EDR=null;if(id==T){scrollTo({top:0,behavior:'smooth'});return}const o=TABS.map(t=>t[0]),dir=o.indexOf(id)>o.indexOf(T)?1:-1;T=id;R();scrollTo(0,0);slideIn(T=='more'?1:dir)}
+function goTab(id){EDR=null;BPK='';if(id==T){scrollTo({top:0,behavior:'smooth'});return}const o=TABS.map(t=>t[0]),dir=o.indexOf(id)>o.indexOf(T)?1:-1;T=id;R();scrollTo(0,0);slideIn(T=='more'?1:dir)}
 
 // =====================================================================
 // 10. GESTURES

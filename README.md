@@ -10,6 +10,7 @@ Stretch routines, an interval timer, breathing exercises, water and medication c
 - A full-screen player for every routine: a 5-second get-ready, a countdown ring, the next step, round count, pause, skip and back. Beeps mark each new step and the last 3 seconds. The screen stays awake while it plays, but if you lock the phone the browser may pause it.
 - Breathing routines show a soft circle that grows as you breathe in, holds still, and shrinks as you breathe out, with a gentle tone at each change instead of countdown beeps
 - Finished routines show under **Recently** on the Move tab
+- A stretch rotation at the top of **Move**: a body map, front and back side by side, that colors each of 12 body parts (neck, shoulders, chest, upper and lower back, arms and wrists, core, hips and hip flexors, glutes, quads, hamstrings, calves and ankles) by whether it's due for a stretch. Instead of stretching everything every day, each part comes due again after its own number of days (every 2 days for the hips, every 4 for the arms, and so on). Tap a part, or its chip under the map, to see when you last stretched it, change how often, and **Mark done**. Choose a male or female body under **Settings > Body map**.
 - Medications on **Meds**: name, dose and one or more times a day, edited in place, with drag to reorder and Undo on delete
 - Today's doses on **Today** in time order: tick each one off as you take it, see when you took it, and spot missed ones by their **Due** tag
 - Dose notifications: turn them on under **Settings > Notifications** and your phone alerts you when a dose comes due, even when the app is closed. A dose you've already ticked off doesn't alert. They need you to be signed in to sync, and on iPhone they only work from the Home Screen app. Keep a phone alarm for anything you can't miss, since phones can delay notifications. On Android, if you also install other Big apps on your home screen, allow notifications for each of them (phone **Settings > Apps >** the app **> Notifications**): opening one that isn’t allowed makes Chrome switch notifications off for every Big app. While the app is open, a pop-up also tells you when a dose is due.
@@ -54,6 +55,8 @@ Each website address keeps its own separate storage, so your data doesn't follow
 
 - **Backup:** go to **Settings > Share backup** (or **Download backup**) in the old place, then **Import backup file** in the new one.
 - **Sync:** sign in under **Settings > Sync across devices** on each device. Your data is then also kept in the Big apps' Firebase database under your account. Sync is off until you sign in.
+
+Your stretch rotation (how often each body part is due and when you last stretched it) is saved with the rest of your data. Saves from before version 0.11.0 are updated to include it automatically, and nothing else in them changes.
 
 ## Credits
 

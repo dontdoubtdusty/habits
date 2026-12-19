@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Healthy body map prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* App colors copied from habits/index.html (light, then dark) */
+:root{color-scheme:light;--bg:#fff5f9;--card:#fff;--fld:#fde9f1;--tx:#2b1622;--mu:#94707f;--ac:#17a65a;--bd:#f6dbe6;--neg:#e8295b;--wn:#f08c00;--pc:#ff4fa3;--pc2:#ff8ac2;--fd:'Fredoka','Nunito',system-ui,sans-serif;--sh:0 1px 2px rgba(60,30,60,.05),0 10px 24px -14px rgba(60,30,60,.22)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1a1218;--card:#261c23;--fld:#34262f;--tx:#fdeff5;--mu:#c3a3b3;--ac:#3ddc84;--bd:#3e2f38;--neg:#ff5c85;--wn:#ffb020;--sh:0 10px 24px -16px rgba(0,0,0,.7)}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--tx);font:15px/1.4 'Nunito',system-ui,sans-serif;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh);padding:14px;max-width:390px;margin:0 auto 16px}
+h3{font:600 18px/1.2 var(--fd);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.mu{color:var(--mu)}
+.seg{display:flex;gap:6px;margin-bottom:10px}
+.seg button{flex:1;font:600 14px var(--fd);padding:8px;border-radius:12px;background:var(--card);color:var(--tx);border:1px solid var(--bd);cursor:pointer}
+.seg button.on{background:var(--pc);color:#fff;border-color:var(--pc)}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mu);justify-content:center;margin-top:6px}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:4px;vertical-align:-1px}
+#pick{text-align:center;font:600 16px var(--fd);min-height:22px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:820px}
+.grid figure,.two figure{margin:0;text-align:center}
+.two{display:flex;gap:4px;justify-content:center}.two figure{flex:0 1 150px}.two figcaption{font:600 13px var(--fd);color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.chips button{font:600 13px var(--fd);border:0;border-radius:99px;padding:6px 11px;color:#fff;cursor:pointer}.grid figcaption{font:600 13px var(--fd);color:var(--mu)}
+
+/* Body map: base body (head, hands, feet), parts colored by state, seams in the card color */
+.bm{display:block;width:100%;height:auto;-webkit-tap-highlight-color:transparent}
+.bm .base{fill:color-mix(in srgb,var(--mu) 14%,var(--fld))}
+.bm .bp{stroke:var(--card);stroke-width:1.6;stroke-linejoin:round;cursor:pointer;transition:fill .2s}
+.bm .bp[data-s="ok"]{fill:color-mix(in srgb,var(--mu) 28%,var(--fld))}
+.bm .bp[data-s="done"]{fill:color-mix(in srgb,var(--ac) 55%,var(--fld))}
+.bm .bp[data-s="due"]{fill:var(--pc)}
+.bm .bp[data-s="over"]{fill:var(--wn)}
+.bm .bp.sel{stroke:var(--tx);stroke-width:2.2}
+.bm .line{fill:none;stroke:var(--card);stroke-width:1.2;stroke-linecap:round;opacity:.9;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ---- Body map: draws a male or female outline, front or back, with each stretch part as a tappable shape ----
+const BODY = (() => {
+  const PARTS = {neck:'Neck',shoulders:'Shoulders',chest:'Chest',upperBack:'Upper back',lowerBack:'Lower back',arms:'Arms & wrists',
+    core:'Core',hips:'Hips & hip flexors',glutes:'Glutes',quads:'Quads',hamstrings:'Hamstrings',calves:'Calves & ankles'};
+
+  // Right half of each outline, top of head to crotch; 'c' marks a sharp corner. Mirrored for the left half.
+  const OUT = {
+    m: [[100,6],[112,9],[119,20],[120,34],[117,48],[112,58],[106,64],[107,71],[108,78],[118,83],[132,87],[146,92],[154,102],[157,116],
+        [158,134],[159,152],[160,170],[163,190],[164,208],[164,218],[167,230],[168,244],[164,256],[158,260],[154,256],[152,244],[151,230],
+        [151,218],[149,198],[145,172],[142,150],[139,134],[135,124,'c'],[134,138],[132,160],[130,180],[130,190],[133,206],[136,222],[137,240],
+        [135,262],[131,286],[127,308],[127,322],[130,342],[129,362],[124,384],[120,400],[121,412],[124,422],[121,430],[110,432],[105,428],
+        [106,416],[106,402],[106,380],[106,356],[105,330],[105,310],[104,286],[102,264],[100,250,'c']],
+    f: [[100,8],[111,11],[117,22],[118,36],[115,49],[110,58],[105,64],[105,71],[106,78],[115,83],[126,87],[138,92],[146,101],[149,114],
+        [150,132],[151,150],[152,168],[155,188],[157,206],[158,216],[161,228],[162,242],[158,253],[153,257],[149,253],[147,242],[146,229],
+        [146,217],[144,198],[140,174],[137,152],[134,134],[130,124,'c'],[132,136],[131,150],[127,168],[124,182],[126,196],[134,212],[140,228],[141,244],
+        [138,266],[132,290],[127,310],[126,324],[129,344],[127,364],[122,386],[118,400],[119,412],[121,422],[118,429],[109,431],[105,427],
+        [105,416],[105,402],[105,380],[105,356],[104,330],[104,310],[103,286],[101,266],[100,252,'c']]
+  };
+
+  // Where seams fall for each body; small differences between male and female
+  const LM = {
+    m: {hipTop:198, glTop:206, glFold:258, armIn:[[136,118,'c'],[137,150],[139,180],[142,217,'c']], chestBot:[[150,140,'c'],[132,142],[116,148],[100,146,'c']],
+        delt:[[124,86,'c'],[170,80,'c'],[170,130,'c'],[156,132],[146,126],[138,116],[132,100]]},
+    f: {hipTop:200, glTop:208, glFold:262, armIn:[[131,118,'c'],[133.5,140],[134.5,152],[135,170],[137,196],[140,217,'c']],
+        chestBot:[[150,138,'c'],[132,140],[126,150],[116,154],[106,151],[100,145,'c']],
+        delt:[[122,86,'c'],[170,80,'c'],[170,128,'c'],[150,130],[141,124],[134,114],[128,98]]}
+  };
+
+  const mir = p => [200 - p[0], p[1], p[2]];
+  const r1 = n => Math.round(n * 10) / 10;
+  // Smooth closed path through points (Catmull-Rom); corners get no curve handles
+  function spline(pts) {
+    const n = pts.length, P = i => pts[(i + n) % n];
+    let d = `M${r1(pts[0][0])} ${r1(pts[0][1])}`;
+    for (let i = 0; i < n; i++) {
+      const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+      const k1 = p1[2] ? 0 : 1 / 6, k2 = p2[2] ? 0 : 1 / 6;
+      d += `C${r1(p1[0] + (p2[0] - p0[0]) * k1)} ${r1(p1[1] + (p2[1] - p0[1]) * k1)} ${r1(p2[0] - (p3[0] - p1[0]) * k2)} ${r1(p2[1] - (p3[1] - p1[1]) * k2)} ${r1(p2[0])} ${r1(p2[1])}`;
+    }
+    return d + 'Z';
+  }
+  // A shape symmetric about the midline, from its right half (centre top to centre bottom)
+  const sym = half => spline([...half, ...half.slice(1, -1).reverse().map(mir)]);
+  // A right-side shape and its mirror image, as one part
+  const pair = s => spline(s) + spline(s.map(mir).reverse());
+  const C = (x, y) => [x, y, 'c'];
+
+  // Parts for one view, in drawing order: later shapes sit on top and their edges make the seams
+  function parts(sex, view) {
+    const L = LM[sex];
+    const armShape = [C(180, 100), C(180, 217), ...[...L.armIn].reverse()];
+    const calves = ['calves', pair([C(101, 318), [114, 322], C(150, 316), C(150, 404), C(101, 404)])];
+    const arms = ['arms', pair(armShape)], delts = ['shoulders', pair(L.delt)];
+    if (view === 'front') return [
+      ['core', sym([C(100, 120), C(141, 120), C(141, 260), C(100, 260)])],
+      ['quads', pair([C(146, L.hipTop + 22), C(146, 330), C(101, 330), C(102, L.hipTop + 52), [111, L.hipTop + 54], [124, L.hipTop + 42], [138, L.hipTop + 28]])], calves,
+      // Hip flexors: one band per side along the crease where the thigh meets the body
+      ['hips', pair([C(146, L.hipTop - 4), [130, L.hipTop + 6], [116, L.hipTop + 22], [107, L.hipTop + 40], C(102, L.hipTop + 52), [111, L.hipTop + 54], [124, L.hipTop + 42], [138, L.hipTop + 28], C(146, L.hipTop + 22)])],
+      ['chest', sym([C(100, 78), C(150, 78), ...L.chestBot])],
+      arms, delts,
+      ['neck', sym([C(100, 62), C(120, 62), C(120, 80), [110, 82], C(100, 86)])]
+    ];
+    return [
+      ['hamstrings', pair([C(101, 226), C(146, 226), C(146, 330), C(101, 330)])], calves,
+      ['lowerBack', sym([C(100, 150), C(141, 150), C(141, 216), C(100, 216)])],
+      ['glutes', pair([C(100.7, L.glTop), [124, L.glTop - 2], C(146, L.glTop - 4), C(146, L.glTop + 26), [134, L.glFold - 10], [120, L.glFold], [107, L.glFold - 1], C(100.7, L.glFold - 6)])],
+      ['upperBack', sym([C(100, 78), C(150, 78), C(150, 164), [124, 170], C(100, 182)])],
+      arms, delts,
+      ['neck', sym([C(100, 62), C(120, 62), [118, 76], [110, 85], C(100, 90)])]
+    ];
+  }
+
+  // Thin lines that are not parts: the spine on the back, the centre line on the front
+  const lines = (sex, view) => view === 'back'
+    ? `<path class="line" d="M100 92V${LM[sex].glTop - 4}"/>`
+    : `<path class="line" d="M100 150V${LM[sex].hipTop}"/>`;
+
+  // The whole picture: states maps part id to ok, done, due or over
+  function svg(sex, view, states = {}, sel = '') {
+    const id = `bmc-${sex}-${view}`, out = OUT[sex];
+    const outline = spline([...out, ...out.slice(1, -1).reverse().map(mir)]);
+    const ps = parts(sex, view).map(([k, d]) => `<path class="bp${k === sel ? ' sel' : ''}" data-p="${k}" data-s="${states[k] || 'ok'}" d="${d}"><title>${PARTS[k]}</title></path>`).join('');
+    return `<svg class="bm" viewBox="30 0 140 440" role="img" aria-label="${view === 'front' ? 'Front' : 'Back'} of body"><defs><clipPath id="${id}"><path d="${outline}"/></clipPath></defs>`
+      + `<path class="base" d="${outline}"/><g clip-path="url(#${id})">${ps}${lines(sex, view)}</g></svg>`;
+  }
+  return { PARTS, svg };
+})();
+
+// ---- Prototype page: a Move-tab card you can tap, or (?grid=1) all four views for screenshots ----
+const Q = new URLSearchParams(location.search);
+if (Q.get('dark')) document.documentElement.dataset.theme = 'dark';
+// ?phone=1 squeezes the page to a 390px phone width for screenshots
+if (Q.get('phone')) document.body.style.cssText = 'width:390px;padding:12px';
+const DEMO = {neck:'done',shoulders:'due',chest:'ok',upperBack:'over',lowerBack:'due',arms:'ok',core:'ok',hips:'due',glutes:'ok',quads:'done',hamstrings:'over',calves:'ok'};
+const st = { sex: Q.get('sex') || 'm', view: Q.get('view') || 'front', sel: Q.get('sel') || '' };
+const legend = `<div class="lg"><span><i style="background:var(--wn)"></i>Overdue</span><span><i style="background:var(--pc)"></i>Due</span><span><i style="background:color-mix(in srgb,var(--ac) 55%,var(--fld))"></i>Just done</span><span><i style="background:color-mix(in srgb,var(--mu) 28%,var(--fld))"></i>Not due</span></div>`;
+
+function render() {
+  const app = document.getElementById('app');
+  if (Q.get('grid')) {
+    const fig = (s, v) => `<figure>${BODY.svg(s, v, DEMO)}<figcaption>${s === 'm' ? 'Male' : 'Female'} ${v}</figcaption></figure>`;
+    app.innerHTML = `<div class="card" style="max-width:820px"><div class="grid">${fig('m','front')}${fig('m','back')}${fig('f','front')}${fig('f','back')}</div>${legend}</div>`;
+    return;
+  }
+  const b = (k, v, t) => `<button class="${st[k] === v ? 'on' : ''}" data-k="${k}" data-v="${v}">${t}</button>`;
+  const due = Object.keys(DEMO).filter(k => DEMO[k] === 'over').concat(Object.keys(DEMO).filter(k => DEMO[k] === 'due'));
+  const chips = due.map(k => `<button data-p="${k}" style="background:var(${DEMO[k] === 'over' ? '--wn' : '--pc'})">${BODY.PARTS[k]}</button>`).join('');
+  app.innerHTML = `<div class="card"><h3>Stretch rotation <span class="mu" style="font-size:14px">${due.length} due</span></h3>
+    <div class="two"><figure>${BODY.svg(st.sex, 'front', DEMO, st.sel)}<figcaption>Front</figcaption></figure><figure>${BODY.svg(st.sex, 'back', DEMO, st.sel)}<figcaption>Back</figcaption></figure></div>
+    <div class="chips">${chips}</div>
+    <div id="pick">${st.sel ? BODY.PARTS[st.sel] : '<span class="mu" style="font:14px Nunito">Tap a part</span>'}</div>${legend}
+    <div class="seg" style="margin:12px 0 0">${b('sex','m','Male')}${b('sex','f','Female')}</div></div>`;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-k],[data-p]'); if (!t) return;
+  if (t.dataset.k) st[t.dataset.k] = t.dataset.v; else st.sel = t.dataset.p;
+  render();
+});
+render();
+</script>
+</body>
+</html>

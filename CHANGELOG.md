@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0 (2026-12-18)
+- New on the Move tab: a stretch rotation with a body map. Each body part comes due for a stretch after its own number of days, and the map shows what's due (pink), overdue (orange) and done today (green). Tap a part to mark it done or change how often.
+- Pick a male or female body for the map under Settings.
+
 ## 0.10.0 (2026-12-15)
 - To move a row on a phone, press and hold its dots for a moment before dragging. Scrolling past the dots no longer moves things by accident.
 

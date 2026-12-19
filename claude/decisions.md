@@ -1,0 +1,11 @@
+# Decisions
+
+- 2026-12-18: Body stretch tracker is the next feature. Owner: "it would help the user keep a regular rotation of stretches. Instead of trying to get everything every day it would work similar to the cleaning app, but for your body, and with a body outline highlighting various parts that need to be stretched." Settled in the Q&A that day:
+  - Rotation: each body part has its own frequency (like Big Shiny's tasks), and a daily cap keeps a backlog from piling up after missed days (longest-waiting parts first).
+  - Outline: male and female, each with a front and a back view (the back is needed for hamstrings, calves, glutes, back). Claude draws them as inline SVG, each part its own tappable shape; owner judges from screenshots.
+  - About 12 parts: neck, shoulders, chest, upper back, lower back, arms/wrists, core, hips/hip flexors, glutes, quads, hamstrings, calves/ankles. One part covers both sides (no left/right tracking).
+  - Logging both ways: routine steps are tagged with the parts they work, so finishing a routine marks them; a part can also be marked done from the map.
+  - Tapping a part opens a sheet: last stretched, frequency, Mark done, and the tagged stretch steps from your routines (tap one for a quick timer).
+  - Placement: the map sits at the top of the Move tab; Today gets a small card listing what's due, which opens the map.
+- 2026-12-18: Body map art approved from the prototype (`claude/body-map-proto.html`). Owner: "yeah works for me". Front and back side by side instead of a Front/Back toggle (one view was about 720px tall on a phone); a chip per due part because the neck and hip bands are small to tap; colors overdue orange (--wn), due pink (--pc), just done green, not due muted; hip flexors drawn as one band per side along the crease; male/female choice goes in Settings.
+- 2026-12-18: Built at 0.11.0 with two calls Claude made: the tap "sheet" is a panel inside the map card (like the routine editor opens under a routine), not a pop-up, so it needs no new modal code; due chips are dark text on the card with a colored dot, because white on the Move pink failed contrast (3.7:1). A part is overdue once it has been due for 2 days. A fresh install starts with every part due until the daily cap card lands.
