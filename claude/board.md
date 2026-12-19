@@ -9,6 +9,7 @@
 - **Rotation and Mark done** [Stretch tracker]: built in 0.11.0 (pushed 4c27900). Map on top of Move, due chips (folded since 0.12.0), panel with Mark done / Not done today and How often, Male/Female under Settings > Body map.
   - [ ] Owner's exit test: on the phone, every part is easy to tap (map or chips); for a week, mark parts done and the right ones come due again on time.
 ## Up next
+- **Own stretches per part** [Stretch tracker]: add any stretch to a body part; the baseline is the first entry (editable, removable, at least one stays). With several, the panel shows Up next (done longest ago or never) and Start plays it; any other can be tapped instead. Routine steps stay out of this rotation. Waits for the three phone checks above (owner, 2026-12-19).
 - **Routines mark parts** [Stretch tracker]: tag routine steps with parts (starter routines come tagged); finishing a routine marks them; the panel lists matching routine steps under the part's baseline stretch.
 - **Daily cap and Today card** [Stretch tracker]: a cap on parts due per day, longest-waiting first; Today card listing what's due, opening the map.
 ## Ideas

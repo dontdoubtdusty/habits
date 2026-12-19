@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.2 (2026-12-19)
+- The neck on the body map is much easier to tap: tapping anywhere from the chin down to the shoulders opens it.
+
+## 0.14.1 (2026-12-19)
+- The neck on the body map is smooth now instead of lumpy, on both the male and female bodies.
+
 ## 0.14.0 (2026-12-19)
 - Habits now have their own tab. Add, change, reorder and remove habits there, and see each one's last 4 weeks.
 - The Habits tab also explains in a few lines how to pick a habit that sticks.
