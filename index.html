@@ -174,7 +174,22 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .bm .bp[data-s="done"]{fill:color-mix(in srgb,var(--ac) 55%,var(--fld))}
 .bm .bp[data-s="due"]{fill:var(--pc)}
 .bm .bp[data-s="over"]{fill:var(--wn)}
-.bm .bp.sel,.bm .bp:focus-visible{stroke:var(--tx);stroke-width:2.2}
+/* The selected part: one solid deep purple, used for nothing else in the app */
+:root{--sel:#6a1b9a}:root[data-theme="dark"]{--sel:#a45cf0}
+.bm .bp.sel,.bm .bp.sel[data-s]{fill:var(--sel)}
+.bm .bp:focus-visible{stroke:var(--tx);stroke-width:2.2}
+.dsum{display:flex;align-items:center;gap:8px;margin-top:10px;padding:4px 4px 4px 12px;border-radius:14px;background:var(--fld)}
+.dsum span{flex:1;font:600 14px/1.3 var(--fd);min-width:0}
+.dsum button{flex:none;font:600 14px var(--fd)}
+.bst{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:var(--card)}
+.bst b{font:600 16px/1.25 var(--fd);display:block}
+.bst p{margin:2px 0 0}
+.bpp .row{display:flex;gap:8px;margin-top:8px}.bpp .row>button{flex:1}
+.bpp details{margin:6px 0 0}.bpp summary{cursor:pointer;min-height:48px;display:flex;align-items:center}
+.bpp details label{display:block;margin:6px 0}.bpp details label span{display:block;font-size:13px;margin-bottom:2px}
+.bpp input[type=text],.bpp input[type=number],.bpp textarea,.bpp select{background:var(--card)}
+.bpp textarea{resize:vertical;min-height:64px}
+#play .how{max-width:440px;text-align:center;margin:0;font-size:16px}
 .bm .line{fill:none;stroke:var(--card);stroke-width:1.2;stroke-linecap:round;opacity:.9;pointer-events:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
 .chips button{font:600 13px var(--fd);border:1px solid var(--bd);border-radius:99px;padding:6px 14px 6px 10px;color:var(--tx);background:var(--card);box-shadow:none;display:inline-flex;align-items:center;gap:7px}
@@ -201,7 +216,7 @@ nav button{font-size:12px}
 .ext,.rt .go{width:48px;height:48px}
 .glasses{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:4px}
 .glasses button{width:48px;height:48px;display:grid;place-items:center}
-</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f0378f"/><circle cx="16" cy="16" r="12.2" fill="#ffe0ef"/><circle cx="16" cy="16" r="10.6" fill="#ff7ab8"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe0ef" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe0ef"/></svg><span><span class="jz">Big Healthy</span> Habits <span class="ver">v0.11.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="toast" role="status" aria-live="polite"></div><div id="play" hidden></div><div id="dlg" hidden></div>
+</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f0378f"/><circle cx="16" cy="16" r="12.2" fill="#ffe0ef"/><circle cx="16" cy="16" r="10.6" fill="#ff7ab8"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe0ef" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe0ef"/></svg><span><span class="jz">Big Healthy</span> Habits <span class="ver">v0.12.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="toast" role="status" aria-live="polite"></div><div id="play" hidden></div><div id="dlg" hidden></div>
 <script src="guard.js"></script>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
@@ -224,6 +239,20 @@ const PRESETS=[
 
 // Stretch rotation: how many days each body part waits before it is due again, for a new install
 const EVERY={neck:2,shoulders:2,chest:3,upperBack:2,lowerBack:2,arms:4,core:3,hips:2,glutes:3,quads:3,hamstrings:2,calves:3};
+// Each part's starting baseline stretch: [name, seconds, one-line how-to]. The user can change all three in the part's panel.
+const BASE={
+ neck:['Neck side tilt',30,'Sit tall and tip one ear toward your shoulder. Switch sides halfway.'],
+ shoulders:['Cross-body shoulder stretch',40,'Pull one straight arm across your chest with the other hand. Switch sides halfway.'],
+ chest:['Doorway chest stretch',30,'Forearms on the door frame at shoulder height, then lean gently forward.'],
+ upperBack:['Self-hug, round the upper back',30,'Hug your shoulders and round your upper back, chin tucked.'],
+ lowerBack:['Knees to chest, lying down',30,'Lie on your back and hug both knees to your chest.'],
+ arms:['Wrist and forearm stretch',40,'Arm straight, palm out, gently pull the fingers back. Switch sides halfway.'],
+ core:['Cobra',30,'Lie face down and push your chest up, hips on the floor.'],
+ hips:['Kneeling hip flexor lunge',60,'One knee down, shift your hips forward until the front of the hip stretches. Switch sides halfway.'],
+ glutes:['Figure-four, lying down',60,'On your back, cross one ankle over the other knee and pull that leg in. Switch sides halfway.'],
+ quads:['Standing quad stretch',60,'Hold a wall, pull one heel to your bottom, knees together. Switch sides halfway.'],
+ hamstrings:['Standing forward fold',40,'Soft knees, fold forward from the hips and let your head hang.'],
+ calves:['Wall calf stretch',60,'Hands on a wall, one leg back with the heel down, lean in. Switch sides halfway.']};
 const EVERY_OPTS=[[1,'Every day'],[2,'Every 2 days'],[3,'Every 3 days'],[4,'Every 4 days'],[5,'Every 5 days'],[7,'Once a week'],[14,'Every 2 weeks']];
 // ---- Body map: a male or female outline, front or back, with each stretch part as a tappable shape ----
 const BODY = (() => {
@@ -338,6 +367,7 @@ const longDate=d=>new Date(d+'T00:00').toLocaleDateString(undefined,{month:'long
 let S,T='today';                          // data, current tab
 let O={},DLG=null,FL='';                  // UI-only: open <details>, open popup, flash message
 let EDR=null,PL=null,BPK='';              // UI-only: routine open in the editor, the routine playing, body part open on the map
+let DUEOPEN=false;                        // UI-only: the due chip list is shown (collapsed again every time the app opens)
 
 const presets=()=>PRESETS.map(([n,k,rounds,st])=>({id:uid('r'),n,k,rounds,steps:st.map(([n,s])=>({id:uid('s'),n,s}))}));
 // A brand-new install starts with the starter routines and nothing else
@@ -357,6 +387,9 @@ const MIGRATIONS=[
  // v2: stretch rotation. body: {sex:'m'|'f', parts: {neck: {every: days, last: 'YYYY-MM-DD' or null, prev: the last before it}}}
  S=>{const b=S.body=S.body&&typeof S.body=='object'?S.body:{};if(b.sex!='f')b.sex='m';b.parts=b.parts&&typeof b.parts=='object'?b.parts:{};
   Object.keys(EVERY).forEach(k=>{const p=b.parts[k]=b.parts[k]&&typeof b.parts[k]=='object'?b.parts[k]:{};p.every=Math.round(num(p.every))>0?Math.round(num(p.every)):EVERY[k];if(p.last===undefined)p.last=null;if(p.prev===undefined)p.prev=null})},
+ // v3: a baseline stretch per part. body.parts[k].st: {n: name, s: seconds, how: one-line how-to}
+ S=>{Object.keys(BASE).forEach(k=>{const P=S.body.parts,p=P[k]=P[k]&&typeof P[k]=='object'?P[k]:{every:EVERY[k],last:null,prev:null},b=BASE[k],t=p.st&&typeof p.st=='object'?p.st:{};
+  p.st={n:typeof t.n=='string'&&t.n.trim()?t.n:b[0],s:Math.round(num(t.s))>0?Math.round(num(t.s)):b[1],how:typeof t.how=='string'?t.how:b[2]}})},
 ];
 function migrate(){S.set=S.set||{};for(let v=S.v||0;v<MIGRATIONS.length;v++)MIGRATIONS[v](S);S.v=MIGRATIONS.length}
 // A save that can't be read is copied to <key>-unreadable before the app starts fresh, so the next save can't wipe it out
@@ -469,19 +502,28 @@ function editor(r,i){const P='routines.'+i;
 function partWhen(k){const p=S.body.parts[k],n=daysSince(p.last);if(n==null)return 'Not stretched yet';
  const ago=n==0?'today':n==1?'yesterday':n+' days ago',left=p.every-n;
  return 'Stretched '+ago+' · '+(left>1?'due in '+left+' days':left==1?'due tomorrow':left==0?'due today':-left+' day'+(left==-1?'':'s')+' overdue')}
-// The open part: when it was stretched, how often, and Mark done
-function partPanel(k){const p=S.body.parts[k],st=partState(k);
+// The open part: when it was stretched, its baseline stretch (Start plays it), how often, and Mark done
+function partPanel(k){const p=S.body.parts[k],st=partState(k),b=p.st;
  return `<div class="bpp"><div class="hd"><b>${BODY.PARTS[k]}</b>${st=='over'?'<span class="tag over">Overdue</span>':st=='due'?'<span class="tag due">Due</span>':st=='done'?'<span class="tag">Done today</span>':''}<button class="g" data-a="partClose" aria-label="Close">${ICX}</button></div>
  <span class="mu">${partWhen(k)}</span>
+ <div class="bst"><b>${esc(b.n)} <span class="mu">· ${dur(b.s)}</span></b>${b.how?`<p class="mu">${esc(b.how)}</p>`:''}
+  <details ${O.bst?'open':''} data-o="bst"><summary class="mu">Edit this stretch</summary>
+  <label><span class="mu">Name</span><input type="text" value="${esc(b.n)}" data-a="partSt" data-f="n" data-k="${k}"></label>
+  <label><span class="mu">Seconds</span><input type="number" min="5" step="5" inputmode="numeric" value="${b.s}" data-a="partSt" data-f="s" data-k="${k}"></label>
+  <label><span class="mu">How to do it</span><textarea rows="2" data-a="partSt" data-f="how" data-k="${k}">${esc(b.how)}</textarea></label></details></div>
  <label><span class="mu">How often</span><select data-a="partEvery" data-k="${k}" aria-label="How often">${EVERY_OPTS.map(([v,l])=>`<option value="${v}" ${p.every==v?'selected':''}>${l}</option>`).join('')}${EVERY_OPTS.some(o=>o[0]==p.every)?'':`<option value="${p.every}" selected>Every ${p.every} days</option>`}</select></label>
- ${st=='done'?`<button class="g bd" data-a="partUndo" data-k="${k}" style="width:100%">Not done today</button>`:`<button data-a="partDone" data-k="${k}" style="width:100%">Mark done</button>`}</div>`}
+ <div class="row"><button data-a="partStart" data-k="${k}">Start</button>${st=='done'?`<button class="g bd" data-a="partUndo" data-k="${k}">Not done today</button>`:`<button class="g bd" data-a="partDone" data-k="${k}">Mark done</button>`}</div></div>`}
+// Collapsed due list: "10 due: Hamstrings, Chest, Upper back..." and a Show button; open, a chip per due part
+function dueRow(due,st){if(!due.length)return '';
+ if(!DUEOPEN)return `<div class="dsum"><span>${due.length} due: ${due.slice(0,3).map(k=>BODY.PARTS[k]).join(', ')}${due.length>3?'...':''}</span><button class="g" data-a="dueShow" aria-expanded="false">Show</button></div>`;
+ return `<div class="chips">${due.map(k=>`<button class="${st[k]=='over'?'over':''}" data-a="part" data-k="${k}"><i aria-hidden="true"></i>${BODY.PARTS[k]}</button>`).join('')}<button data-a="dueShow" aria-expanded="true">Hide</button></div>`}
 // Stretch rotation card: front and back side by side, a chip per due part, the open part's panel
 function bodyCard(){const st=partStates(),due=dueParts(),sx=S.body.sex;
  return `<div class="card"><h2>Stretch rotation <span class="mu" style="font:600 14px var(--fd)">${due.length?due.length+' due':'All caught up'}</span></h2>
  <div class="bms"><figure>${BODY.svg(sx,'front',st,BPK)}<figcaption>Front</figcaption></figure><figure>${BODY.svg(sx,'back',st,BPK)}<figcaption>Back</figcaption></figure></div>
- ${due.length?`<div class="chips">${due.map(k=>`<button class="${st[k]=='over'?'over':''}" data-a="part" data-k="${k}"><i aria-hidden="true"></i>${BODY.PARTS[k]}</button>`).join('')}</div>`:''}
- ${BPK?partPanel(BPK):'<p class="mu" style="text-align:center;margin:8px 0 0">Tap a part to mark it done or change how often</p>'}
- <div class="lg"><span><i style="background:var(--wn)"></i>Overdue</span><span><i style="background:var(--pc)"></i>Due</span><span><i style="background:color-mix(in srgb,var(--ac) 55%,var(--fld))"></i>Done today</span><span><i style="background:color-mix(in srgb,var(--mu) 28%,var(--fld))"></i>Not due</span></div></div>`}
+ ${dueRow(due,st)}
+ ${BPK?partPanel(BPK):'<p class="mu" style="text-align:center;margin:8px 0 0">Tap a part to stretch it, mark it done or change how often</p>'}
+ <div class="lg"><span><i style="background:var(--sel)"></i>Selected</span><span><i style="background:var(--wn)"></i>Overdue</span><span><i style="background:var(--pc)"></i>Due</span><span><i style="background:color-mix(in srgb,var(--ac) 55%,var(--fld))"></i>Done today</span><span><i style="background:color-mix(in srgb,var(--mu) 28%,var(--fld))"></i>Not due</span></div></div>`}
 
 function vMove(){const recent=S.log.slice(-5).reverse();
  return bodyCard()+Object.entries(KIND).map(([k,l])=>{const rs=S.routines.map((r,i)=>[r,i]).filter(([r])=>r.k==k);if(!rs.length)return '';
@@ -536,8 +578,13 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PL&&!PL.f
 const ph=n=>/\bout\b/i.test(n)?'out':/\bin\b/i.test(n)?'in':'hold',LO=.42;
 function orbScale(P,frac){let lv=LO;for(let i=1;i<P.i;i++){const p=ph(P.seq[i].n);lv=p=='in'?1:p=='out'?LO:lv}
  const s=P.seq[P.i];if(s.lead)return LO;const p=ph(s.n),to=p=='in'?1:p=='out'?LO:lv;return lv+(to-lv)*(1-frac)}
-function startRoutine(i){const r=S.routines[i];if(!r)return;audio();
- const seq=[{n:'Get ready',s:5,lead:1}];for(let rd=1;rd<=Math.max(1,num(r.rounds));rd++)r.steps.forEach(x=>{if(num(x.s)>0)seq.push({n:x.n||'Step',s:Math.round(num(x.s)),rd})});
+function startRoutine(i){const r=S.routines[i];if(r)playRoutine(r)}
+// A part's baseline stretch plays as a one-step routine that is not saved; finishing it marks the part done
+function startPart(k){const b=S.body.parts[k].st;playRoutine({id:'part-'+k,n:b.n,k:'stretch',rounds:1,part:k,steps:[{n:b.n,s:b.s,how:b.how}]})}
+// Marks a part stretched today, keeping the day before it for Not done today
+function markPart(k){const p=S.body.parts[k];if(p.last!=tdy()){p.prev=p.last;p.last=tdy()}}
+function playRoutine(r){audio();
+ const seq=[{n:'Get ready',s:5,lead:1}];for(let rd=1;rd<=Math.max(1,num(r.rounds));rd++)r.steps.forEach(x=>{if(num(x.s)>0)seq.push({n:x.n||'Step',s:Math.round(num(x.s)),rd,how:x.how||''})});
  if(seq.length<2){toast('Can’t start: add a step with some seconds first');return}
  PL={r,seq,i:0,end:Date.now()+5e3,pz:0,left:0,last:-1,t0:Date.now()};wake(true);clearInterval(PLT);PLT=setInterval(ptick,200);navSync();drawPlay()}
 function goStep(i){const P=PL;P.i=i;P.last=-1;const s=P.seq[i];P.end=Date.now()+s.s*1e3;if(P.pz)P.left=s.s*1e3;P.r.k=='breath'?beep(523,1,.35):beep(i==P.seq.length-1?990:880,1,.25);buzz(60);window.Feedback&&Feedback.hap('select');drawPlay()}
@@ -546,6 +593,7 @@ function ptick(){const P=PL;if(!P||P.pz||P.fin)return;const now=Date.now();
   const late=now-P.end;goStep(i);P.end-=Math.min(late,P.seq[i].s*1e3-500);return}
  const left=Math.ceil((P.end-now)/1e3);if(left!=P.last){P.last=left;if(left<=3&&left>=1&&P.seq[P.i].s>5&&P.r.k!='breath')beep(660,1,.1);drawPlay()}else if(P.r.k=='breath')drawPlay()}   // breathing redraws often so the circle moves smoothly
 function finish(){const P=PL;P.fin=1;clearInterval(PLT);wake(false);const sec=Math.round(sum(P.seq.slice(1),x=>x.s));
+ if(P.r.part)markPart(P.r.part);
  S.log.push({d:tdy(),rid:P.r.id,n:P.r.n,sec});if(S.log.length>500)S.log.splice(0,S.log.length-500);save();
  beep(1047,3,.18);buzz([80,60,80,60,160]);confetti();toast('Done! '+P.r.n+' finished');drawPlay()}
 function stopPlay(){if(!PL)return;clearInterval(PLT);wake(false);PL=null;drawPlay();R();navSync()}
@@ -558,7 +606,7 @@ function drawPlay(){const el=document.getElementById('play');if(!PL){el.hidden=t
  patch(el,`<div class="ptop"><b>${esc(P.r.n)}</b><button class="g" data-a="plStop" aria-label="Stop">${ICX}</button></div><div class="pbar"><i style="width:${(done/tot*100).toFixed(1)}%"></i></div>
  <span class="rd">${s.lead?'Starting soon':rds>1?'Round '+s.rd+' of '+rds:'Step '+P.i+' of '+(P.seq.length-1)}</span><p class="stp">${esc(s.n)}</p>
  <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><circle class="tr" cx="100" cy="100" r="88" fill="none" stroke-width="12"/><circle class="fg" cx="100" cy="100" r="88" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-frac)).toFixed(1)}"/></svg>${P.r.k=='breath'?`<i class="orb" style="transform:scale(${orbScale(P,frac).toFixed(3)})"></i>`:''}<span class="rnum" role="timer">${fmt(left)}</span></div>
- <span class="mu nx">${nx?'Next: '+esc(nx.n)+' · '+dur(nx.s):'Last one'}</span>
+ ${s.how?`<p class="mu how">${esc(s.how)}</p>`:''}<span class="mu nx">${nx?'Next: '+esc(nx.n)+' · '+dur(nx.s):'Last one'}</span>
  <div class="ctl"><button class="g" data-a="plPrev" aria-label="Previous step" ${P.i?'':'disabled'}>${IC(I_PREV)}</button><button class="big" data-a="plPause" aria-label="${P.pz?'Resume':'Pause'}">${IC(P.pz?I_PLAY:I_PAUSE,30)}</button><button class="g" data-a="plNext" aria-label="Skip step">${IC(I_NEXT)}</button></div>`)}
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const C=['#ff4fa3','#ff8ac2','#f0378f','#ff7a59','#ffd166','#c4459e'],box=document.createElement('div');box.className='confetti';
@@ -588,9 +636,12 @@ const ACT={
  rtDel:d=>{EDR=null;del('routines',+d.i)},
  // stretch rotation
  part:d=>{BPK=BPK==d.k?'':d.k;R()}, partClose:()=>{BPK='';R()},
- partDone:d=>{const p=S.body.parts[d.k];if(p.last!=tdy()){p.prev=p.last;p.last=tdy()}save();R();toast(BODY.PARTS[d.k]+' done',()=>ACT.partUndo(d))},
+ partDone:d=>{markPart(d.k);save();R();toast(BODY.PARTS[d.k]+' done',()=>ACT.partUndo(d))},
  partUndo:d=>{const p=S.body.parts[d.k];if(p.last==tdy()){p.last=p.prev;p.prev=null}save();R()},
  partEvery:(d,el)=>{const n=Math.round(num(el.value));S.body.parts[d.k].every=n>0?n:EVERY[d.k];save();R()},
+ partStart:d=>startPart(d.k), dueShow:()=>{DUEOPEN=!DUEOPEN;R()},
+ // edits to a part's baseline stretch; an empty name or seconds goes back to what it was
+ partSt:(d,el)=>{const b=S.body.parts[d.k].st,v=el.value;if(d.f=='s'){const n=Math.round(num(v));if(n>0)b.s=Math.min(3600,n)}else if(d.f=='n'){if(v.trim())b.n=v.trim()}else b.how=v.trim();save();R()},
  bodySex:d=>{S.body.sex=d.v=='f'?'f':'m';save();R()},
  // medications
  medAdd:addMed, dose:(d,el)=>takeDose(d.k,el.checked),

@@ -1,0 +1,11 @@
+# Session log
+
+## Open reminders
+- Owner's week-long phone test of 0.11.0 (board, Needs testing).
+- Rotation round 2 is next (board, Doing); decisions.md 2026-12-18 second round.
+
+## Sessions
+| # | Date | Version | Done | Next |
+|---|---|---|---|---|
+| 1 | 2026-12-17 | 0.10.0 | Session log started (owner: every project and folder keeps its own, temporary ones too). Earlier sessions are in the root `claude/session-log.md` and its archive. | - |
+| 2 | 2026-12-18 | 0.11.0 | Stretch rotation: Q&A, body map art (prototype claude/body-map-proto.html, owner approved), built and pushed 0.11.0 (4c27900): map on Move, due chips, panel with Mark done/How often, Male/Female in Settings, data v2. check-rotation.js 21/21, app-check PASS (neck 43x26 accepted), bad-shape 7/7, unreadable 7/7. Owner's round-2 feedback settled in Q&A and written down (decisions.md, board Doing card); no code for it yet. | Rotation round 2 (board Doing card, 0.12.0): accent fill for the selected part, collapsed due chips, baseline stretch per part with Start then auto done. Owner's week-long 0.11.0 phone test. |

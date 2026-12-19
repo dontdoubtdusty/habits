@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0 (2026-12-18)
+- Every body part now has its own stretch, with a timer and a short how-to. Tap a part and press Start to do it with the timer; finishing it marks the part done. You can change the stretch's name, length and how-to in the same place.
+- The part you tap now turns solid purple on the map, so it's easy to see which one is open.
+- The list of due parts starts folded into one line. Tap Show to see them all.
+
 ## 0.11.0 (2026-12-18)
 - New on the Move tab: a stretch rotation with a body map. Each body part comes due for a stretch after its own number of days, and the map shows what's due (pink), overdue (orange) and done today (green). Tap a part to mark it done or change how often.
 - Pick a male or female body for the map under Settings.
