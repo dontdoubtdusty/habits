@@ -35,7 +35,7 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
   await go();
   const m = await ev(`({v:S.v,meds:S.meds.length,rt:S.routines[0].n,w:S.water['2026-12-10'],sex:S.body.sex,n:Object.keys(S.body.parts).length,hips:S.body.parts.hips,unread:localStorage.getItem('habits-v1-unreadable')})`);
   console.log("  migrated:", JSON.stringify(m), "parts:", await ev(`JSON.stringify(S.body.parts)`));
-  ok(m.v === 3 && m.meds === 1 && m.rt === "Mine" && m.w === 3, "v1 save migrates to v2 and keeps meds, routines, water");
+  ok(m.v >= 3 && m.meds === 1 && m.rt === "Mine" && m.w === 3, "v1 save migrates to v2 and keeps meds, routines, water");
   ok(m.sex === "m" && m.n === 12 && m.hips.every === 2 && m.hips.last === null, "body rotation added with 12 parts and default frequencies");
   ok(m.unread === null, "migrated save not set aside as unreadable");
   ok(m.hips.st && m.hips.st.n === "Kneeling hip flexor lunge" && m.hips.st.s === 60 && /switch sides/i.test(m.hips.st.how), "v1 save gets baseline stretches too");
@@ -46,7 +46,7 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
   await ev(`localStorage.clear();localStorage.setItem('habits-v1',${JSON.stringify(JSON.stringify(v2))})`);
   await go();
   const m2 = await ev(`({v:S.v,sex:S.body.sex,neck:S.body.parts.neck,calves:S.body.parts.calves})`); console.log("  v2:", JSON.stringify(m2));
-  ok(m2.v === 3 && m2.sex === "f" && m2.neck.every === 5 && m2.neck.last === "2026-12-16", "v2 save migrates to v3 and keeps sex, frequency and last date");
+  ok(m2.v >= 3 && m2.sex === "f" && m2.neck.every === 5 && m2.neck.last === "2026-12-16", "v2 save migrates to v3 and keeps sex, frequency and last date");
   ok(m2.neck.st.n === "Neck side tilt" && m2.neck.st.s === 30 && m2.calves.st.n === "Wall calf stretch" && m2.calves.st.s === 60, "v2 save gets the starting baseline stretches");
   await send("Page.navigate", { url: `http://127.0.0.1:${WEB}/blank` }); await sleep(600);
   await ev(`localStorage.clear();localStorage.setItem('habits-v1',${JSON.stringify(JSON.stringify(v1))})`);

@@ -1,6 +1,6 @@
 # Big Healthy Habits
 
-Stretch routines, an interval timer, breathing exercises, water and medication check-offs. It's part of the Big apps, alongside [Big Minty Finances](https://github.com/dontdoubtdusty/budget), [Big Saucy Recipes](https://github.com/dontdoubtdusty/cooking), [Big Skinny Health](https://github.com/dontdoubtdusty/diet), [Big Tidy Reminders](https://github.com/dontdoubtdusty/reminders) and [Big Shiny Rounds](https://github.com/dontdoubtdusty/cleaning). You can also open it inside [Big Juicy Suite](https://github.com/dontdoubtdusty/suite), which holds all the Big apps in one place. It's one file (`index.html`) with no build step and no server.
+Stretch routines, an interval timer, breathing exercises, water, medication check-offs and daily habits. It's part of the Big apps, alongside [Big Minty Finances](https://github.com/dontdoubtdusty/budget), [Big Saucy Recipes](https://github.com/dontdoubtdusty/cooking), [Big Skinny Health](https://github.com/dontdoubtdusty/diet), [Big Tidy Reminders](https://github.com/dontdoubtdusty/reminders) and [Big Shiny Rounds](https://github.com/dontdoubtdusty/cleaning). You can also open it inside [Big Juicy Suite](https://github.com/dontdoubtdusty/suite), which holds all the Big apps in one place. It's one file (`index.html`) with no build step and no server.
 
 ## Features
 
@@ -14,6 +14,7 @@ Stretch routines, an interval timer, breathing exercises, water and medication c
 - Medications on **Meds**: name, dose and one or more times a day, edited in place, with drag to reorder and Undo on delete
 - Today's doses on **Today** in time order: tick each one off as you take it, see when you took it, and spot missed ones by their **Due** tag
 - Dose notifications: turn them on under **Settings > Notifications** and your phone alerts you when a dose comes due, even when the app is closed. A dose you've already ticked off doesn't alert. They need you to be signed in to sync, and on iPhone they only work from the Home Screen app. Keep a phone alarm for anything you can't miss, since phones can delay notifications. On Android, if you also install other Big apps on your home screen, allow notifications for each of them (phone **Settings > Apps >** the app **> Notifications**): opening one that isn’t allowed makes Chrome switch notifications off for every Big app. While the app is open, a pop-up also tells you when a dose is due.
+- Daily habits on **Today**: each one is a small thing you do right after something you already do (read for 5 minutes after your morning coffee, a 15-minute screen break after dinner). Tick it off any time that day. Dots show the last 7 days instead of a streak, so one missed day doesn't wipe out your progress. Tap the pencil to change, remove or add habits.
 - Water tracking on **Today**: tap a glass for each one you drink, with a progress bar toward your daily goal (8 glasses unless you change it under **Settings > Daily water goal**)
 - Light, dark and automatic themes, plus a Day/Night option that switches to dark at 6pm and back to light at 6am
 - Light haptic ticks when you save, delete, finish or toggle something, and buttons that visibly press in on every tap. Turn haptics off under **Settings > Haptics**.
@@ -57,6 +58,8 @@ Each website address keeps its own separate storage, so your data doesn't follow
 - **Sync:** sign in under **Settings > Sync across devices** on each device. Your data is then also kept in the Big apps' Firebase database under your account. Sync is off until you sign in.
 
 Your stretch rotation (how often each body part is due and when you last stretched it) is saved with the rest of your data. Saves from before version 0.11.0 are updated to include it automatically, and nothing else in them changes.
+
+Your habits (what each one is, what it comes after, and the days you did it) are saved with the rest of your data. Saves from before version 0.13.0 get the two starting habits added automatically, and nothing else in them changes.
 
 ## Credits
 

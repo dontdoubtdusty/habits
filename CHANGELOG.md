@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0 (2026-12-19)
+- New on Today: Habits. Each one is a small thing you do right after something you already do every day, like reading for 5 minutes after your morning coffee. Tick it off any time that day.
+- Each habit shows dots for the last 7 days instead of a streak, so one missed day never wipes out your progress. The first time you tick one off after missing a day, the app welcomes you back.
+- Starts with two habits: read for 5 minutes after your morning coffee, and a 15-minute screen break after dinner. Tap the pencil to change them, remove them or add your own.
+
 ## 0.12.0 (2026-12-18)
 - Every body part now has its own stretch, with a timer and a short how-to. Tap a part and press Start to do it with the timer; finishing it marks the part done. You can change the stretch's name, length and how-to in the same place.
 - The part you tap now turns solid purple on the map, so it's easy to see which one is open.

@@ -2,6 +2,8 @@
 
 ## Doing
 ## Needs testing
+- **Healthy habits** [High, Habits]: built in 0.13.0 (not pushed). Habits card on Today between Medications and Water: each habit with its "After ..." line, a tick for today, 7 dots and "X of the last 7 days" (a new habit counts only the days since it was added), welcome back on the first tick after a missed day; pencil opens edit in place (change, delete with Undo, add). Starts with Read (after my morning coffee) and Screen break (after I eat dinner).
+  - [ ] Owner's check on the phone: the two starting habits read right; ticking and unticking feel easy; after a week the dots and count match what you did; skip a day once and the next tick says welcome back.
 - **Rotation round 2** [High, Stretch tracker]: built in 0.12.0 (not pushed). Selected part filled deep purple; due parts folded into one summary row with Show/Hide; a baseline stretch per part (name, seconds, how-to, editable under "Edit this stretch"); Start plays it in the player and finishing marks the part done and logs it under Recently.
   - [ ] Owner's check on the phone: the purple selection is easy to see in light and dark; the folded due row reads well; Start, let the timer run out, and the part turns green and shows under Recently; the starting stretches and how-tos are ones you would actually do.
 - **Rotation and Mark done** [Stretch tracker]: built in 0.11.0 (pushed 4c27900). Map on top of Move, due chips (folded since 0.12.0), panel with Mark done / Not done today and How often, Male/Female under Settings > Body map.
