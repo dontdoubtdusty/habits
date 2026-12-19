@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0 (2026-12-19)
+- Habits now have their own tab. Add, change, reorder and remove habits there, and see each one's last 4 weeks.
+- The Habits tab also explains in a few lines how to pick a habit that sticks.
+- Today keeps the Habits card for ticking them off; its pencil opens the new tab.
+
 ## 0.13.0 (2026-12-19)
 - New on Today: Habits. Each one is a small thing you do right after something you already do every day, like reading for 5 minutes after your morning coffee. Tick it off any time that day.
 - Each habit shows dots for the last 7 days instead of a streak, so one missed day never wipes out your progress. The first time you tick one off after missing a day, the app welcomes you back.

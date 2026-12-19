@@ -4,7 +4,7 @@ Stretch routines, an interval timer, breathing exercises, water, medication chec
 
 ## Features
 
-- Three tabs: **Today** for what's due today, **Move** for stretch, interval and breathing routines, and **Meds** for your medications
+- Four tabs: **Today** for what's due today, **Move** for stretch, interval and breathing routines, **Meds** for your medications, and **Habits** for your daily habits
 - Routines on **Move**, grouped into Stretch, Intervals and Breathing, with starter routines to begin with (Morning stretch, Desk break, Intervals 30/15, Box breathing and 4-7-8 breathing)
 - Edit any routine: its name, kind, number of rounds, and steps with their seconds. Drag steps to reorder, and delete with Undo. Make your own with **New routine**.
 - A full-screen player for every routine: a 5-second get-ready, a countdown ring, the next step, round count, pause, skip and back. Beeps mark each new step and the last 3 seconds. The screen stays awake while it plays, but if you lock the phone the browser may pause it.
@@ -14,7 +14,7 @@ Stretch routines, an interval timer, breathing exercises, water, medication chec
 - Medications on **Meds**: name, dose and one or more times a day, edited in place, with drag to reorder and Undo on delete
 - Today's doses on **Today** in time order: tick each one off as you take it, see when you took it, and spot missed ones by their **Due** tag
 - Dose notifications: turn them on under **Settings > Notifications** and your phone alerts you when a dose comes due, even when the app is closed. A dose you've already ticked off doesn't alert. They need you to be signed in to sync, and on iPhone they only work from the Home Screen app. Keep a phone alarm for anything you can't miss, since phones can delay notifications. On Android, if you also install other Big apps on your home screen, allow notifications for each of them (phone **Settings > Apps >** the app **> Notifications**): opening one that isn’t allowed makes Chrome switch notifications off for every Big app. While the app is open, a pop-up also tells you when a dose is due.
-- Daily habits on **Today**: each one is a small thing you do right after something you already do (read for 5 minutes after your morning coffee, a 15-minute screen break after dinner). Tick it off any time that day. Dots show the last 7 days instead of a streak, so one missed day doesn't wipe out your progress. Tap the pencil to change, remove or add habits.
+- Daily habits on **Today**: each one is a small thing you do right after something you already do (read for 5 minutes after your morning coffee, a 15-minute screen break after dinner). Tick it off any time that day. Dots show the last 7 days instead of a streak, so one missed day doesn't wipe out your progress. Add, change, reorder and remove habits on the **Habits** tab, which also shows each one's last 4 weeks.
 - Water tracking on **Today**: tap a glass for each one you drink, with a progress bar toward your daily goal (8 glasses unless you change it under **Settings > Daily water goal**)
 - Light, dark and automatic themes, plus a Day/Night option that switches to dark at 6pm and back to light at 6am
 - Light haptic ticks when you save, delete, finish or toggle something, and buttons that visibly press in on every tap. Turn haptics off under **Settings > Haptics**.

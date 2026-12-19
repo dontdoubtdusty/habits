@@ -1,6 +1,6 @@
-// Habits check for Big Healthy 0.13.0+: drives the app in headless Edge. A v3 save migrates to v4 with the two starting
+// Habits check for Big Healthy 0.14.0+: drives the app in headless Edge. A v3 save migrates to v4 with the two starting
 // habits; the Habits card on Today counts the last 7 days, ticks and unticks, welcomes you back after a miss, adds,
-// edits and deletes with Undo, survives a junk habits field, fits 320px, and takes screenshots.
+// edits and deletes with Undo on the Habits tab, survives a junk habits field, fits 320px, and takes screenshots.
 // Run: node habits/claude/check-habits.js <habits folder> <empty output folder for screenshots>
 "use strict";
 const cp = require("child_process"), fs = require("fs"), path = require("path"), http = require("http");
@@ -76,25 +76,30 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
   await shot("2-today-ticked");
   await ev(`S.set.theme='dark';R()`); await shot("3-today-dark"); await ev(`S.set.theme='light';R()`); await sleep(200);
 
-  // 6. Edit: add one (a leading "After" is dropped), rename, delete with Undo
-  await ev(`document.querySelector('[data-a=hEdit]').click()`); await sleep(200);
-  ok(await ev(`!!document.getElementById('hN')&&document.querySelectorAll('.hed').length===2`), "pencil opens the edit list with both habits");
+  // 6. The Habits tab: the pencil on Today opens it; 4 weeks of history; add (a leading "After" is dropped), edit, delete with Undo
+  ok(await ev(`[...document.querySelectorAll('#nav button')].map(b=>b.textContent).join(',')==='Today,Move,Meds,Habits'`), "nav has Today, Move, Meds, Habits");
+  await ev(`document.querySelector('.hh [data-a=tab][data-id=habits]').click()`); await sleep(500);
+  ok(await ev(`T==='habits'&&document.querySelectorAll('.hed').length===2&&!!document.getElementById('hN')`), "pencil on Today opens the Habits tab with both habits and the add form");
+  const h28 = await ev(`[...document.querySelectorAll('.hhist')].map(x=>[x.querySelectorAll('i').length,x.querySelector('.mu').textContent])`);
+  console.log("  history:", JSON.stringify(h28));
+  ok(h28[0][0] === 28 && h28[0][1] === "2 of 11 days so far · done today", "4-week history: 28 dots, counts only days since added");
   await ev(`document.getElementById('hN').value='Walk 10 minutes';document.getElementById('hA').value='After I get home';document.querySelector('[data-a=hAdd]').click()`); await sleep(200);
-  const a = await ev(`S.habits[2]&&[S.habits[2].n,S.habits[2].a,S.habits[2].since==tdy()]`);
-  ok(JSON.stringify(a) === JSON.stringify(["Walk 10 minutes", "I get home", true]), "Add a habit saves it with 'After' dropped: " + JSON.stringify(a));
+  const a = await ev(`S.habits[2]&&[S.habits[2].n,S.habits[2].a,S.habits[2].since==tdy(),document.getElementById('hN').value]`);
+  ok(JSON.stringify(a) === JSON.stringify(["Walk 10 minutes", "I get home", true, ""]), "Add a habit saves it with 'After' dropped and clears the box: " + JSON.stringify(a));
   await ev(`const i=document.querySelector('input[data-p="habits.0.a"]');i.value='breakfast';i.dispatchEvent(new Event('change',{bubbles:true}))`); await sleep(200);
   ok(await ev(`S.habits[0].a==='breakfast'`), "editing 'After' in place saves it");
-  await shot("4-edit");
+  await shot("4-habits-tab");
+  await ev(`S.set.theme='dark';R()`); await sleep(200); await shot("4b-habits-tab-dark"); await ev(`S.set.theme='light';R()`); await sleep(200);
   await ev(`document.querySelector('.hed button[data-a=del][data-p=habits][data-i="2"]').click()`); await sleep(200);
   ok(await ev(`S.habits.length===2`), "delete removes the habit");
   await ev(`document.querySelector('#toast button[data-a=undo]').click()`); await sleep(200);
   ok(await ev(`S.habits.length===3&&S.habits[2].n==='Walk 10 minutes'`), "Undo puts it back");
-  await ev(`document.querySelector('[data-a=hEdit]').click()`); await sleep(200);
-  ok(await ev(`document.querySelectorAll('input[data-a=habit]').length===3`), "Done closes the edit list and shows 3 habits");
+  await ev(`goTab('today')`); await sleep(500);
+  ok(await ev(`document.querySelectorAll('input[data-a=habit]').length===3`), "Today shows all 3 habits");
 
-  // 7. All habits deleted: the add form shows by itself
+  // 7. All habits deleted: Today offers Add a habit, which opens the tab
   await ev(`S.habits=[];R()`); await sleep(200);
-  ok(await ev(`!!document.getElementById('hN')`), "no habits: add form shows without the pencil");
+  ok(await ev(`!!document.querySelector('.card [data-a=tab][data-id=habits]')&&!document.querySelector('input[data-a=habit]')`), "no habits: Today shows an Add a habit button");
 
   // 8. A v3 save whose habits field is junk still opens with the starting habits
   await put(Object.assign({}, v3, { habits: "junk" }));
@@ -102,7 +107,9 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
 
   // 9. Narrow phone
   await go(); await shot("5-today-320", 320);
-  ok(await ev(`document.documentElement.scrollWidth<=320`), "fits 320px wide with no sideways scroll");
+  ok(await ev(`document.documentElement.scrollWidth<=320`), "Today fits 320px wide with no sideways scroll");
+  await ev(`goTab('habits')`); await sleep(500); await shot("6-habits-320", 320);
+  ok(await ev(`document.documentElement.scrollWidth<=320`), "Habits tab fits 320px wide with no sideways scroll");
 
   console.log(fails ? `HABITS FAIL (${fails})` : "HABITS PASS");
   ws.close(); ed.kill(); srv.close(); process.exit(fails ? 1 : 0);
