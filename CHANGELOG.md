@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.0 (2026-12-20)
+- Big Healthy is blue now, its own color in the Big apps rainbow: logo, wordmark, tabs, buttons, background and the home screen icon.
+- Done marks are graphite, the same "done" color in every Big app.
+- Life Savers flavors use the Big apps colors.
+
 ## 0.17.0 (2026-12-20)
 - A Coffee card on **Today**, between Water and Life Savers: tap a mug for each 8 oz cup. It counts against a daily limit (3 cups unless you change it), gives you a heads-up at the limit, and turns orange if you go over. A note on the card suggests spacing cups 2 to 3 hours apart and having your last one by about 1 or 2 PM, so it doesn't cut into your sleep.
 - New under **Settings > Cards on Today**: switch Water, Coffee and Life Savers on or off, each shown with a preview of its icons. A card's goal or limit appears under it while it's on. A new install starts with only Water on; if you already use the app, all three stay on.

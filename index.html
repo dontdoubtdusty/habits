@@ -8,16 +8,19 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#fff5f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f8fd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131821" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Big Healthy"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===== Theme ===== */
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light;--bg:#fff5f9;--card:#fff;--fld:#fde9f1;--tx:#2b1622;--mu:#94707f;--ac:#17a65a;--bd:#f6dbe6;--neg:#e8295b;--wn:#f08c00;--pc:#ff4fa3;--pc2:#ff8ac2;--brand:#ff4fa3;--gl:10%;--tst:#2b1622;--sh:0 1px 2px rgba(60,30,60,.05),0 10px 24px -14px rgba(60,30,60,.22);--fast:.16s;--fd:'Fredoka','Nunito',system-ui,sans-serif;--bounce:cubic-bezier(.34,1.56,.64,1)}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#1a1218;--card:#261c23;--fld:#34262f;--tx:#fdeff5;--mu:#c3a3b3;--ac:#3ddc84;--bd:#3e2f38;--neg:#ff5c85;--wn:#ffb020;--sh:0 10px 24px -16px rgba(0,0,0,.7);--gl:20%;--tst:#3e2f38}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light;--bg:#f4f8fd;--card:#fff;--fld:#e9f1fc;--tx:#121f35;--mu:#566686;--ac:#3d4651;--bd:#d9e7fa;--neg:#e8295b;--wn:#f08c00;--pc:#1d68d3;--pc2:#4a9bff;--brand:#1d68d3;--gl:10%;--tst:#121f35;--sh:0 1px 2px rgba(20,50,110,.05),0 10px 24px -14px rgba(20,50,110,.22);--fast:.16s;--fd:'Fredoka','Nunito',system-ui,sans-serif;--bounce:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#131821;--card:#1c222e;--fld:#252d3c;--tx:#f2f6fd;--mu:#8696b6;--ac:#c9d1da;--bd:#2e384c;--neg:#ff5c85;--wn:#ffb020;--brand:#4a9bff;--sh:0 10px 24px -16px rgba(0,0,0,.7);--gl:20%;--tst:#2e384c}
+/* Big apps palette block: copied whole from claude/kit/mobile/big-apps-colors.md in the GitHub root */
+:root{--hR:#ca2c37;--hO:#ac570d;--hY:#7a5a00;--hG:#007e2c;--hB:#1d68d3;--hV:#7b2ff0;--sR:#ff6b6b;--sO:#ffa24a;--sY:#ffd43b;--sG:#2fd36b;--sB:#4a9bff;--sV:#a66bff;--dn:#3d4651}
+:root[data-theme="dark"]{--dn:#c9d1da}
 :root[data-theme="dark"] .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),var(--sh)}
 
 /* ===== Base ===== */
@@ -58,8 +61,8 @@ textarea{height:110px;resize:vertical}
 .ed input[type=text]:focus,.ed input[type=number]:focus{background:var(--card)}
 /* Checkboxes with a little pop when ticked */
 input[type=checkbox]{-webkit-appearance:none;appearance:none;width:24px;height:24px;flex:none;margin:0;border:2px solid color-mix(in srgb,var(--mu) 45%,transparent);border-radius:8px;background:var(--card);display:inline-grid;place-content:center;cursor:pointer;transition:background var(--fast),border-color var(--fast)}
-input[type=checkbox]::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
-input[type=checkbox]:checked{background:linear-gradient(135deg,var(--pc),var(--pc2));border-color:transparent}input[type=checkbox]:checked::after{transform:rotate(45deg) scale(1)}
+input[type=checkbox]::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid var(--card);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+input[type=checkbox]:checked{background:var(--dn);border-color:transparent}input[type=checkbox]:checked::after{transform:rotate(45deg) scale(1)}
 input[type=checkbox].pop{animation:pop .3s cubic-bezier(.34,1.56,.64,1)}@keyframes pop{40%{transform:scale(1.22)}}
 .ed:has(>input[type=checkbox]:checked)>input[type=text]{opacity:.5;text-decoration:line-through}
 button{background:linear-gradient(135deg,var(--pc),var(--pc2));color:#fff;border:0;border-radius:14px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--pc) 70%,transparent);transition:transform .25s var(--bounce),filter .1s,background var(--fast)}
@@ -74,17 +77,17 @@ button.bd{border:1px solid var(--bd);color:var(--tx)}button.x.bd{color:var(--neg
 /* ===== Header & bottom nav ===== */
 .top{display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);color:var(--tx);border-bottom:1px solid var(--bd);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;margin-top:calc(-1 * env(safe-area-inset-top,0px));font:600 20px/1.2 var(--fd);letter-spacing:-.2px;text-align:center}
 .top .tt{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 44px;white-space:nowrap}.top .logo{flex:none;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.jz{background:linear-gradient(90deg,#ff7ab8,#f0378f 55%,#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.jz{background:linear-gradient(90deg,#4a9bff,#1f6fe0 55%,#1d68d3);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
 /* Version label: tiny and muted, after the app name. Bump it by hand (0.01 per finished feature). */
 .ver{font:600 10px/1 'Nunito',sans-serif;color:var(--mu);opacity:.7;margin-left:5px;letter-spacing:.2px;vertical-align:1px;-webkit-text-fill-color:currentColor}
 .gear{position:absolute;right:10px;bottom:7px;background:none;color:var(--mu);width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:12px}.gear.on{color:var(--brand);background:color-mix(in srgb,var(--brand) 13%,transparent)}
 nav{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;align-items:center;background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid var(--bd);padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px))}
 nav button{flex:1 1 0;min-width:0;background:none;color:var(--mu);border-radius:16px;padding:7px 0 5px;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:relative;z-index:1;transition:color .25s}
 nav button>span{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
-nav button.on{color:var(--tc)}nav button:is(:active,.prs){transform:none;filter:none}
+nav button.on{color:var(--tc)}:root[data-theme="dark"] nav button.on{color:color-mix(in srgb,var(--tc) 50%,#fff)}nav button:is(:active,.prs){transform:none;filter:none}
 .ni{flex:none;width:24px;height:24px}
 /* One small highlight pill that sits behind the active tab's icon only and glides between tabs; the buttons themselves never move */
-.hl{position:absolute;left:0;top:0;z-index:0;pointer-events:none;border-radius:16px;width:var(--hw,0);height:var(--hh,0);transform:translate3d(var(--hx,0),var(--hy,0),0);background:color-mix(in srgb,var(--hc,#ff4fa3) 14%,transparent);opacity:var(--ho,0);transition:transform .34s var(--bounce),width .34s var(--bounce),opacity .2s,background .25s}
+.hl{position:absolute;left:0;top:0;z-index:0;pointer-events:none;border-radius:16px;width:var(--hw,0);height:var(--hh,0);transform:translate3d(var(--hx,0),var(--hy,0),0);background:color-mix(in srgb,var(--hc,#1d68d3) 14%,transparent);opacity:var(--ho,0);transition:transform .34s var(--bounce),width .34s var(--bounce),opacity .2s,background .25s}
 nav.drag .hl{transition:none}
 /* Neighbouring tab shown beside the current one while swiping */
 #peek{position:fixed;left:0;right:0;bottom:0;z-index:4;overflow:hidden;pointer-events:none;background:var(--bg);will-change:transform}
@@ -237,7 +240,7 @@ nav button{font-size:12px}
 .ext,.rt .go{width:48px;height:48px}
 .glasses{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:4px}
 .glasses button{width:48px;height:48px;display:grid;place-items:center}
-</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f0378f"/><circle cx="16" cy="16" r="12.2" fill="#ffe0ef"/><circle cx="16" cy="16" r="10.6" fill="#ff7ab8"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe0ef" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe0ef"/></svg><span><span class="jz">Big Healthy</span> Habits <span class="ver">v0.17.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="toast" role="status" aria-live="polite"></div><div id="play" hidden></div><div id="dlg" hidden></div>
+</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1f6fe0"/><circle cx="16" cy="16" r="12.2" fill="#dcebff"/><circle cx="16" cy="16" r="10.6" fill="#4a9bff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#dcebff" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#dcebff"/></svg><span><span class="jz">Big Healthy</span> Habits <span class="ver">v0.18.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="toast" role="status" aria-live="polite"></div><div id="play" hidden></div><div id="dlg" hidden></div>
 <script src="guard.js"></script>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
@@ -248,7 +251,7 @@ nav button{font-size:12px}
 // =====================================================================
 const LS='habits-v1';                     // localStorage key (don't change once released: it holds your data)
 const APP_NAME='Big Healthy Habits';
-const TC={today:['#ff4fa3','#ff8ac2'],move:['#f0378f','#ff7a59'],meds:['#c4459e','#ff6fc0'],habits:['#d13a78','#ff8fa3'],more:['#ff4fa3','#ff8ac2']}; // tab colors
+const TC={today:['#1d68d3','#4a9bff'],move:['#1d68d3','#4a9bff'],meds:['#1d68d3','#4a9bff'],habits:['#1d68d3','#4a9bff'],more:['#1d68d3','#4a9bff']}; // tab colors
 // Starter routines for a new install. Each step is [name, seconds]; the whole list plays `rounds` times.
 const PRESETS=[
  ['Morning stretch','stretch',1,[['Neck rolls',30],['Shoulder rolls',30],['Chest opener',30],['Side bend, left',30],['Side bend, right',30],['Forward fold',40],['Quad stretch, left',30],['Quad stretch, right',30],['Cat–cow',45],['Child’s pose',45]]],
@@ -593,7 +596,7 @@ const DH=`<span class="dh" title="Drag to reorder"><svg viewBox="0 0 10 16" widt
 // A drinking glass, filled or empty
 const GLASS=f=>`<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 3h14l-1.7 17.2a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.8z" fill="${f?'currentColor':'none'}" fill-opacity=".85" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>${f?'<path d="M7.6 8h8.8" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>':''}</svg>`;
 // A Life Saver: a candy ring in one of the five flavors (cherry, pineapple, orange, watermelon, raspberry), or an empty outline
-const FLAVORS=['#d81e3a','#f4c21b','#f6841f','#f36d8f','#a1286b'];
+const FLAVORS=['#e8333f','#e0a800','#f27a12','#ff6b6b','#7b2ff0'];
 const LIFESAVER=c=>`<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zm0 6.3a3.7 3.7 0 1 1 0 7.4a3.7 3.7 0 1 1 0-7.4z" fill="${c||'none'}" stroke="${c?'rgba(0,0,0,.22)':'currentColor'}" stroke-width="${c?.8:1.8}"/>${c?'<circle cx="12" cy="12" r="6.85" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.1"/><path d="M6 8.2A7.6 7.6 0 0 1 10.6 4.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>':''}</svg>`;
 // A coffee mug: full (brown, with steam) or an empty outline
 const MUG=f=>`<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 9h12v6.5A4.5 4.5 0 0 1 11.5 20h-3A4.5 4.5 0 0 1 4 15.5z" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 11h1.6a2.4 2.4 0 0 1 0 4.8H16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>${f?'<path d="M5.8 11.2h8.4" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/><path d="M8 2.8c-.9 1 .9 2 0 3.2M12 2.8c-.9 1 .9 2 0 3.2" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"/>':''}</svg>`;
@@ -813,7 +816,7 @@ function drawPlay(){const el=document.getElementById('play');if(!PL){el.hidden=t
  ${s.how?`<p class="mu how">${esc(s.how)}</p>`:''}<span class="mu nx">${nx?'Next: '+esc(nx.n)+' · '+dur(nx.s):'Last one'}</span>
  <div class="ctl"><button class="g" data-a="plPrev" aria-label="Previous step" ${P.i?'':'disabled'}>${IC(I_PREV)}</button><button class="big" data-a="plPause" aria-label="${P.pz?'Resume':'Pause'}">${IC(P.pz?I_PLAY:I_PAUSE,30)}</button><button class="g" data-a="plNext" aria-label="Skip step">${IC(I_NEXT)}</button></div>`)}
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const C=['#ff4fa3','#ff8ac2','#f0378f','#ff7a59','#ffd166','#c4459e'],box=document.createElement('div');box.className='confetti';
+ const C=['#1f6fe0','#4a9bff','#1d68d3','#dcebff','#4a9bff','#1f6fe0'],box=document.createElement('div');box.className='confetti';
  for(let i=0;i<80;i++){const s=document.createElement('i'),w=6+Math.random()*6;s.style.cssText=`left:${Math.random()*100}%;width:${w}px;height:${w*(1+Math.random())}px;background:${C[i%C.length]};border-radius:${Math.random()<.4?'50%':'3px'};animation-delay:${Math.random()*.3}s;animation-duration:${1.5+Math.random()*1.2}s;--dx:${((Math.random()-.5)*180).toFixed(0)}px;--r:${(Math.random()*900-450).toFixed(0)}deg`;box.appendChild(s)}
  document.body.appendChild(box);setTimeout(()=>box.remove(),3200)}
 // Set today's glasses; a toast and a buzz when you first reach the goal
