@@ -19,6 +19,8 @@ Stretch routines, an interval timer, breathing exercises, water, medication chec
 - Daily habits on **Today**: each one is a small thing you do right after something you already do (read for 5 minutes after your morning coffee, a 15-minute screen break after dinner). Tick it off any time that day. Dots show the last 7 days instead of a streak, so one missed day doesn't wipe out your progress. Add, change, reorder and remove habits on the **Habits** tab, which also shows each one's last 4 weeks.
 - Water tracking on **Today**: tap a glass for each one you drink, with a progress bar toward your daily goal (8 glasses unless you change it under **Settings > Daily water goal**)
 - A Life Savers card on **Today**: tap a candy for each one you eat, counted against a daily limit (4 unless you change it under **Settings > Daily Life Savers limit**); it turns orange if you go over
+- A Coffee card on **Today**: tap a mug for each 8 oz cup, counted against a daily limit (3 unless you change it), with a note on spacing cups and when to stop for the day
+- Choose which of Water, Coffee and Life Savers show on **Today** under **Settings > Cards on Today**, each shown with a preview of its icons. A new install starts with only Water on.
 - Light, dark and automatic themes, plus a Day/Night option that switches to dark at 6pm and back to light at 6am
 - Light haptic ticks when you save, delete, finish or toggle something, and buttons that visibly press in on every tap. Turn haptics off under **Settings > Haptics**.
 - Backups you can share, download and import, with a weekly reminder

@@ -46,7 +46,8 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
   // 2. The card sits right after Water on Today and starts at 0 of 4
   const order = await ev(`[...document.querySelectorAll('#app .card h2')].map(h=>h.textContent)`);
   console.log("  cards:", JSON.stringify(order));
-  ok(order.indexOf("Life Savers") === order.indexOf("Water") + 1, "Life Savers card comes right after Water");
+  // (0.17.0: Coffee sits between Water and Life Savers; before that Life Savers came right after Water)
+  ok(order.indexOf("Coffee") === order.indexOf("Water") + 1 && order.indexOf("Life Savers") === order.indexOf("Coffee") + 1, "Water, then Coffee, then Life Savers");
   let c = await card(); console.log("  start:", JSON.stringify(c));
   ok(c.big === "0 of 4 today" && c.tag === "4 left" && c.slots === 4 && c.full === 0 && !c.barOv, "starts at '0 of 4 today', '4 left', 4 empty candies");
   ok(await ev(`CARD().querySelector('[data-a=cSub]').disabled`), "Remove one is disabled at 0");
@@ -101,6 +102,49 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
   await size(412);
   await ev(`S.set.theme='dark';R()`); await sleep(200); await shot("5-dark-over");
   await ev(`S.candy[tdy()]=3;R()`); await sleep(200); await shot("6-dark-under");
+  await ev(`S.set.theme='light';R()`); await sleep(200);
+
+  // 9. Coffee (0.17.0): a save from before keeps all three cards on; limit 3 cups, the spacing note, counts and warns like Life Savers
+  await put(v5);
+  const k0 = await ev(`({lim:S.set.coffee,show:JSON.stringify(S.set.show),c:JSON.stringify(S.coffee)})`);
+  ok(k0.lim === 3 && k0.show === '{"water":1,"coffee":1,"candy":1}' && k0.c === "{}", "old save: coffee limit 3, all three cards on (" + k0.show + ")");
+  await ev(`window.KCARD=()=>[...document.querySelectorAll('.card')].find(c=>c.querySelector('h2')?.textContent=='Coffee')`);
+  const kc = () => ev(`(()=>{const c=KCARD();return {big:c.querySelector('.wtop b').textContent.replace(/\\s+/g,' ').trim(),tag:c.querySelector('.tag')?.textContent,slots:c.querySelectorAll('button[data-a=coffee]').length,full:c.querySelectorAll('button[data-a=coffee].f').length,note:c.querySelector('.trknote')?.textContent||'',n:S.coffee[tdy()]||0}})()`);
+  let k = await kc(); console.log("  coffee:", JSON.stringify(k));
+  ok(k.big === "0 of 3 cups today" && k.tag === "3 left" && k.slots === 3 && /2 to 3 hours apart/.test(k.note) && /1 or 2 PM/.test(k.note), "coffee starts '0 of 3 cups today', 3 mugs, spacing and stop-time note");
+  for (let i = 0; i < 3; i++) { await ev(`KCARD().querySelector('[data-a=kAdd]').click()`); await sleep(150); }
+  const kt = await toastText(); k = await kc();
+  ok(k.n === 3 && k.tag === "At your limit" && kt === "That’s your coffee limit for today", "3rd cup: At your limit and the coffee toast");
+  await ev(`KCARD().querySelector('[data-a=kAdd]').click()`); await sleep(150); k = await kc();
+  ok(k.tag === "1 over" && k.full === 4, "4th cup: 1 over");
+  await ev(`KCARD().querySelector('button[data-a=coffee][data-n=\"4\"]').click()`); await sleep(150);
+  ok((await kc()).n === 3, "tapping the last mug takes it back");
+  ok((await ev(`S.candy[tdy()]||0`)) === 0, "coffee taps don't touch Life Savers");
+  await ev(`KCARD().scrollIntoView()`);
+  { const b = await ev(`(()=>{const r=KCARD().getBoundingClientRect();return {x:r.x,y:r.y+scrollY,w:r.width,h:r.height}})()`); const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: b.x - 8, y: b.y - 8, width: b.w + 16, height: b.h + 16, scale: 2 } }); fs.writeFileSync(path.join(OUT, "7-coffee.png"), Buffer.from(r.result.data, "base64")); }
+
+  // 10. Card switches in Settings: icon previews, turning a card off hides it on Today and hides its limit field
+  await ev(`goTab('more')`); await sleep(250);
+  const sw = await ev(`[...document.querySelectorAll('label.trk')].map(l=>[l.querySelector('.nm').textContent,l.querySelector('.pv').querySelectorAll('svg').length,l.querySelector('input').checked])`);
+  console.log("  switches:", JSON.stringify(sw));
+  ok(JSON.stringify(sw) === '[["Water",2,true],["Coffee",2,true],["Life Savers",3,true]]', "three switches with icon previews, all on");
+  ok(await ev(`!!document.querySelector('[data-a=kLimit]')&&!!document.querySelector('[data-a=cLimit]')&&!!document.querySelector('[data-a=wGoal]')`), "each on card shows its limit or goal field");
+  { const b = await ev(`(()=>{const c=document.querySelector('label.trk').closest('.card');c.scrollIntoView();const r=c.getBoundingClientRect();return {x:r.x,y:r.y+scrollY,w:r.width,h:r.height}})()`); const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: b.x - 8, y: b.y - 8, width: b.w + 16, height: b.h + 16, scale: 1 } }); fs.writeFileSync(path.join(OUT, "8-settings.png"), Buffer.from(r.result.data, "base64")); }
+  await ev(`document.querySelector('input[data-a=showCard][data-k=candy]').click()`); await sleep(200);
+  ok((await ev(`S.set.show.candy`)) === 0 && !(await ev(`!!document.querySelector('[data-a=cLimit]')`)), "Life Savers off: saved, its limit field hidden");
+  await ev(`goTab('today')`); await sleep(200);
+  const ord2 = await ev(`[...document.querySelectorAll('#app .card h2')].map(h=>h.textContent)`);
+  ok(!ord2.includes("Life Savers") && ord2.includes("Coffee") && ord2.includes("Water"), "Today hides Life Savers, keeps Water and Coffee");
+  await ev(`S.set.show={water:0,coffee:0,candy:0};R()`); await sleep(150);
+  ok(!(await ev(`[...document.querySelectorAll('#app .card h2')].some(h=>['Water','Coffee','Life Savers'].includes(h.textContent))`)), "all three off: no tracker cards on Today");
+
+  // 11. A brand-new install starts with Water only
+  await send("Page.navigate", { url: `http://127.0.0.1:${WEB}/blank` }); await sleep(600); await ev(`localStorage.clear()`); await go();
+  const fresh = await ev(`({show:JSON.stringify(S.set.show),cards:[...document.querySelectorAll('#app .card h2')].map(h=>h.textContent)})`);
+  ok(fresh.show === '{"water":1,"coffee":0,"candy":0}' && fresh.cards.includes("Water") && !fresh.cards.includes("Coffee") && !fresh.cards.includes("Life Savers"), "new install: Water on, Coffee and Life Savers off (" + fresh.show + ")");
+  // 12. Junk show field is repaired to all on
+  await put({ ...v5, set: { ...v5.set, show: "yes" } });
+  ok((await ev(`JSON.stringify(S.set.show)`)) === '{"water":1,"coffee":1,"candy":1}', "junk show setting repaired to all on");
 
   console.log(fails ? `RESULT: ${fails} FAILED` : "RESULT: ALL PASS");
   ws.close(); ed.kill(); srv.close(); process.exit(fails ? 1 : 0);

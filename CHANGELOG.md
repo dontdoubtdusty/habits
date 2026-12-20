@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.0 (2026-12-20)
+- A Coffee card on **Today**, between Water and Life Savers: tap a mug for each 8 oz cup. It counts against a daily limit (3 cups unless you change it), gives you a heads-up at the limit, and turns orange if you go over. A note on the card suggests spacing cups 2 to 3 hours apart and having your last one by about 1 or 2 PM, so it doesn't cut into your sleep.
+- New under **Settings > Cards on Today**: switch Water, Coffee and Life Savers on or off, each shown with a preview of its icons. A card's goal or limit appears under it while it's on. A new install starts with only Water on; if you already use the app, all three stay on.
+
 ## 0.16.0 (2026-12-20)
 - A Life Savers card on **Today**, under Water: tap a candy for each one you eat. It counts against a daily limit (4 unless you change it under **Settings > Daily Life Savers limit**), tells you how many you have left, gives you a heads-up when you reach the limit, and turns orange if you go over.
 
