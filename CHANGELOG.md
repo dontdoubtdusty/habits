@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.0 (2026-12-19)
+- Every body part now has three stretches instead of one, each with a hold time, how many reps, and a short how-to. The part's panel shows Up next, the one you've gone longest without, so you rotate through them instead of doing the same stretch every time.
+- The timer now walks you through each side and each rep: left, right, left, right, with a few seconds to switch. Quick drills like chin tucks and finger fans do all their reps on one side before switching, and the tendon glide calls out each hand shape.
+- Two new body parts on the map: Hands & fingers, and Feet.
+- Add your own stretches to any part, change their hold, reps and sides, or remove them. Every part keeps at least one.
+- New under Settings: a thoracic outlet syndrome setting, for the nerve type a doctor or physio has checked. It hides overhead stretches, adds gentler neck and shoulder stretches, keeps upper-body holds to 20 seconds, and reminds you each session when to ease off.
+- If you had changed a part's stretch, it stays at the top of that part's list.
+
 ## 0.14.2 (2026-12-19)
 - The neck on the body map is much easier to tap: tapping anywhere from the chin down to the shoulders opens it.
 

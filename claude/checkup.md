@@ -1,6 +1,6 @@
 # Checkup results
 
-Procedure: root `claude/checkup.md`. Bench: `node suite/claude/bench.js habits` (headless Edge; shared by all Big apps). Save check: `node suite/claude/check-unreadable.js`. App checks: `check-habits.js` and `check-rotation.js` take `<habits folder> <empty output folder>`.
+Procedure: root `claude/checkup.md`. Bench: `node suite/claude/bench.js habits` (headless Edge; shared by all Big apps). Save check: `node suite/claude/check-unreadable.js`. App checks: `check-habits.js`, `check-rotation.js` and `check-stretches.js` take `<habits folder> <empty output folder>`.
 
 ## Baseline (2026-12-19, v0.14.0; previous run 2026-12-07 at v0.7.6 in brackets)
 | Number | Value |
@@ -26,7 +26,7 @@ Procedure: root `claude/checkup.md`. Bench: `node suite/claude/bench.js habits` 
 Speed measured on the PC in headless Edge with the app's seed data, not a phone and not real data. One bench run; the warm worst of 568 ms is one slow load out of four.
 
 ## Open list
-1. Touch sizes (app-check): the habit ticks on Today are 24x24 px (Android asks for 48); the Neck chips 43x26 and 43x30; habit Delete 30x48. The ticks matter most: they are tapped every day. Fix changes what the user sees, so it waits for the owner.
+1. Touch size: habit Delete on the Habits tab is 30x48 px. (Fixed 2026-12-19: the neck got a 49x52 px tap zone in 0.14.2; the habit ticks were a false alarm, since their rows are 354x82 px and tick on a tap, so app-check now measures a checkbox by its label.)
 2. Growth: DOM nodes +42% and cold first paint +31% since 0.7.6, from the body map and habits. Redraw still about 1 ms; watch it, nothing to fix yet.
 3. Board: the "Needs testing" cards still say 0.13.0 and 0.14.0 are not pushed (both were, f0bd1db and 8e5c052).
 4. Kit copies missing: `claude/versioning.md`, `claude/readme-format.md` (already an open reminder).

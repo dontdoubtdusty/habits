@@ -36,9 +36,9 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
   const m = await ev(`({v:S.v,meds:S.meds.length,rt:S.routines[0].n,w:S.water['2026-12-10'],sex:S.body.sex,n:Object.keys(S.body.parts).length,hips:S.body.parts.hips,unread:localStorage.getItem('habits-v1-unreadable')})`);
   console.log("  migrated:", JSON.stringify(m), "parts:", await ev(`JSON.stringify(S.body.parts)`));
   ok(m.v >= 3 && m.meds === 1 && m.rt === "Mine" && m.w === 3, "v1 save migrates to v2 and keeps meds, routines, water");
-  ok(m.sex === "m" && m.n === 12 && m.hips.every === 2 && m.hips.last === null, "body rotation added with 12 parts and default frequencies");
+  ok(m.sex === "m" && m.n === 14 && m.hips.every === 2 && m.hips.last === null, "body rotation added with 14 parts (0.15.0 added hands and feet) and default frequencies");
   ok(m.unread === null, "migrated save not set aside as unreadable");
-  ok(m.hips.st && m.hips.st.n === "Kneeling hip flexor lunge" && m.hips.st.s === 60 && /switch sides/i.test(m.hips.st.how), "v1 save gets baseline stretches too");
+  ok(m.hips.sts && m.hips.sts.length === 3 && m.hips.sts[0].n === "Kneeling hip-flexor stretch" && m.hips.sts[0].s === 30 && !("st" in m.hips), "v1 save gets the three starter stretches (0.15.0 replaced the single baseline)");
 
   // 1b. A v2 save (from 0.11.0) migrates to v3: dates and frequencies kept, each part gets its baseline stretch
   const v2 = Object.assign({}, v1, { v: 2, body: { sex: "f", parts: { neck: { every: 5, last: "2026-12-16", prev: null } } } });
@@ -47,7 +47,7 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
   await go();
   const m2 = await ev(`({v:S.v,sex:S.body.sex,neck:S.body.parts.neck,calves:S.body.parts.calves})`); console.log("  v2:", JSON.stringify(m2));
   ok(m2.v >= 3 && m2.sex === "f" && m2.neck.every === 5 && m2.neck.last === "2026-12-16", "v2 save migrates to v3 and keeps sex, frequency and last date");
-  ok(m2.neck.st.n === "Neck side tilt" && m2.neck.st.s === 30 && m2.calves.st.n === "Wall calf stretch" && m2.calves.st.s === 60, "v2 save gets the starting baseline stretches");
+  ok(m2.neck.sts[0].n === "Side tilt" && m2.calves.sts[0].n === "Wall calf stretch" && m2.calves.sts[0].s === 30, "v2 save gets the starter stretches");
   await send("Page.navigate", { url: `http://127.0.0.1:${WEB}/blank` }); await sleep(600);
   await ev(`localStorage.clear();localStorage.setItem('habits-v1',${JSON.stringify(JSON.stringify(v1))})`);
   await go();
@@ -66,14 +66,14 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
 
   // 3. Move tab: tap a part on the map, mark done, undo
   await ev(`S.set.welcome=0;save();flush();goTab('move')`); await sleep(400);
-  ok(await ev(`document.querySelectorAll('#app .bm .bp').length`) === 16, "map draws 8 front + 8 back parts");
+  ok(await ev(`document.querySelectorAll('#app .bm .bp').length`) === 20, "map draws 10 front + 10 back parts (hands and feet on both)");
   await ev(`document.querySelector('#app .bm .bp[data-k="hips"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`); await sleep(200);
   ok(await ev(`BPK==='hips'&&!!document.querySelector('.bpp')&&document.querySelector('.bpp b').textContent`) === "Hips & hip flexors", "tapping the hips opens its panel");
   const fills = await ev(`(()=>{const f=k=>getComputedStyle(document.querySelector('#app .bp[data-k="'+k+'"]')).fill;return {sel:f('hips'),due:f('chest'),over:f('hamstrings'),done:f('neck'),ok:f('shoulders'),sel2:[...document.querySelectorAll('#app .bp.sel')].length}})()`);
   console.log("  fills:", JSON.stringify(fills));
   ok(/^rgb\(10[67], 27, 154\)$/.test(fills.sel), "selected part is filled solid deep purple (light)");
   ok(new Set([fills.sel, fills.due, fills.over, fills.done, fills.ok]).size === 5, "purple is not used by any other state");
-  ok(await ev(`!!document.querySelector('#app .dsum')&&!document.querySelector('#app .chips')&&document.querySelector('#app .dsum span').textContent`) === "10 due: Hamstrings, Chest, Upper back...", "due parts start folded into one summary row");
+  ok(await ev(`!!document.querySelector('#app .dsum')&&!document.querySelector('#app .chips')&&document.querySelector('#app .dsum span').textContent`) === "12 due: Hamstrings, Chest, Upper back...", "due parts start folded into one summary row");
   await shot("move-panel-light");
   await ev(`document.querySelector('[data-a="dueShow"]').click()`); await sleep(200);
   ok(await ev(`document.querySelectorAll('#app .chips button[data-k]').length`) === await ev(`dueParts().length`), "Show opens a chip per due part");
@@ -81,27 +81,29 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
   await ev(`document.querySelector('.chips [data-a="dueShow"]').click()`); await sleep(200);
   ok(await ev(`!!document.querySelector('#app .dsum')`), "Hide folds them again");
   await ev(`DUEOPEN=true;R()`);
-  // Baseline stretch: shows name, seconds and how-to; edits save; an empty name is refused
-  ok(await ev(`document.querySelector('.bst b').textContent`) === "Kneeling hip flexor lunge · 1:00", "panel shows the hips baseline stretch and its length");
-  await ev(`{document.querySelector('.bpp details').open=true;const i=document.querySelector('[data-a="partSt"][data-f="s"]');i.value='45';i.dispatchEvent(new Event('change',{bubbles:true}))}`); await sleep(200);
-  await ev(`{const i=document.querySelector('[data-a="partSt"][data-f="n"]');i.value='  ';i.dispatchEvent(new Event('change',{bubbles:true}))}`); await sleep(200);
-  await ev(`{const i=document.querySelector('[data-a="partSt"][data-f="how"]');i.value='Lunge and lean.';i.dispatchEvent(new Event('change',{bubbles:true}))}`); await sleep(200);
-  const e1 = await ev(`S.body.parts.hips.st`);
-  ok(e1.s === 45 && e1.n === "Kneeling hip flexor lunge" && e1.how === "Lunge and lean.", "editing seconds and how-to saves; an empty name keeps the old one");
+  // Up next stretch: shows name, dose and how-to; edits save; an empty name is refused (0.15.0: edits live in the stretch list)
+  ok(await ev(`document.querySelector('.bst b').textContent`) === "Kneeling hip-flexor stretch", "panel shows the hips' Up next stretch");
+  await ev(`{const x=S.body.parts.hips.sts[0];ACT.stEdit({k:'hips',id:x.id})}`); await sleep(200);
+  await ev(`{const i=document.querySelector('[data-a="stEd"][data-f="s"]');i.value='45';i.dispatchEvent(new Event('change',{bubbles:true}))}`); await sleep(200);
+  await ev(`{const i=document.querySelector('[data-a="stEd"][data-f="n"]');i.value='  ';i.dispatchEvent(new Event('change',{bubbles:true}))}`); await sleep(200);
+  await ev(`{const i=document.querySelector('[data-a="stEd"][data-f="how"]');i.value='Lunge and lean.';i.dispatchEvent(new Event('change',{bubbles:true}))}`); await sleep(200);
+  const e1 = await ev(`S.body.parts.hips.sts[0]`);
+  ok(e1.s === 45 && e1.n === "Kneeling hip-flexor stretch" && e1.how === "Lunge and lean.", "editing seconds and how-to saves; an empty name keeps the old one");
   await shot("move-edit-light");
+  await ev(`ACT.stEdit({k:'hips',id:S.body.parts.hips.sts[0].id})`); await sleep(200);
   // Start plays it in the player; finishing marks the part done and logs it under Recently
   const logN = await ev(`S.log.length`);
-  await ev(`document.querySelector('[data-a="partStart"]').click()`); await sleep(300);
-  ok(await ev(`!!PL&&PL.r.part==='hips'&&PL.seq.length===2&&PL.seq[1].s===45&&!document.getElementById('play').hidden`), "Start opens the player with the one 45 s step");
+  await ev(`document.querySelector('.bpp .row [data-a="partStart"]').click()`); await sleep(300);
+  ok(await ev(`!!PL&&PL.r.part==='hips'&&PL.seq.length===8&&PL.seq[1].n==='Left side, 1 of 2'&&PL.seq[1].s===45&&PL.seq[2].n==='Switch sides'&&!document.getElementById('play').hidden`), "Start opens the player: get ready, then L, switch, R, switch, L, switch, R at 45 s");
   await ev(`goStep(1)`); await sleep(200);
   ok(await ev(`document.querySelector('#play .how').textContent`) === "Lunge and lean.", "player shows the how-to under the stretch");
   await shot("player-part-light");
   ok(await ev(`partState('hips')`) === "due", "not marked done before the timer ends");
-  await ev(`PL.end=Date.now()-1`); await sleep(600);
-  ok(await ev(`PL.fin===1&&partState('hips')==='done'&&S.log.length===${logN}+1&&S.log[S.log.length-1].n`) === "Kneeling hip flexor lunge", "finishing marks the hips done and logs it");
+  await ev(`PL.i=PL.seq.length-1;PL.end=Date.now()-1`); await sleep(600);   // jump to the last step (a stretch is several steps since 0.15.0)
+  ok(await ev(`PL.fin===1&&partState('hips')==='done'&&S.log.length===${logN}+1&&S.log[S.log.length-1].n`) === "Kneeling hip-flexor stretch", "finishing marks the hips done and logs it");
   ok(await ev(`S.routines.every(r=>!r.part)`), "the played stretch is not saved as a routine");
   await ev(`ACT.plStop()`); await sleep(300);
-  ok(await ev(`[...document.querySelectorAll('#app .card h2')].some(h=>h.textContent=='Recently')&&document.querySelector('#app .card:last-child .ln span').textContent`) === "Kneeling hip flexor lunge", "it shows under Recently");
+  ok(await ev(`[...document.querySelectorAll('#app .card h2')].some(h=>h.textContent=='Recently')&&document.querySelector('#app .card:last-child .ln span').textContent`) === "Kneeling hip-flexor stretch", "it shows under Recently");
   await ev(`ACT.partUndo({k:'hips'});S.log.pop();save();flush();R()`); await sleep(200);
   await ev(`document.querySelector('[data-a="partDone"]').click()`); await sleep(500);
   ok(await ev(`S.body.parts.hips.last===tdy()&&partState('hips')=='done'&&document.querySelector('#app .bp[data-k="hips"]').dataset.s`) === "done", "Mark done sets today and turns the hips green");

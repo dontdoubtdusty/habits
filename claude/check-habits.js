@@ -36,7 +36,7 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
   await put(v3);
   const m = await ev(`({v:S.v,meds:S.meds.length,rt:S.routines[0].n,sex:S.body.sex,h:S.habits.map(h=>[h.n,h.a,h.since==tdy(),h.days.length]),unread:localStorage.getItem('habits-v1-unreadable')})`);
   console.log("  migrated:", JSON.stringify(m));
-  ok(m.v === 4 && m.meds === 1 && m.rt === "Mine" && m.sex === "f", "v3 save migrates to v4 and keeps meds, routines, body");
+  ok(m.v >= 4 && m.meds === 1 && m.rt === "Mine" && m.sex === "f", "v3 save migrates to v4 and keeps meds, routines, body");
   ok(JSON.stringify(m.h) === JSON.stringify([["Read for 5 minutes", "my morning coffee", true, 0], ["Take a 15-minute screen break", "I eat dinner", true, 0]]), "two starting habits added, added today, nothing done");
   ok(m.unread === null, "migrated save not set aside as unreadable");
 
@@ -103,7 +103,7 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
 
   // 8. A v3 save whose habits field is junk still opens with the starting habits
   await put(Object.assign({}, v3, { habits: "junk" }));
-  ok(await ev(`S.v===4&&S.habits.length===2&&localStorage.getItem('habits-v1-unreadable')===null`), "junk habits field replaced by the starting habits, save kept");
+  ok(await ev(`S.v>=4&&S.habits.length===2&&localStorage.getItem('habits-v1-unreadable')===null`), "junk habits field replaced by the starting habits, save kept");
 
   // 9. Narrow phone
   await go(); await shot("5-today-320", 320);

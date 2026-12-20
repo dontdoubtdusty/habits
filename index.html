@@ -193,6 +193,13 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .bpp details label{display:block;margin:6px 0}.bpp details label span{display:block;font-size:13px;margin-bottom:2px}
 .bpp input[type=text],.bpp input[type=number],.bpp textarea,.bpp select{background:var(--card)}
 .bpp textarea{resize:vertical;min-height:64px}
+.bst .sec{margin:0 0 2px}.bst>.mu{display:block;font-size:14px}
+.bpp .strow .nm>.mu{display:block;font-size:13px}.bpp .strow .nm i{font-style:normal;font-weight:800;color:var(--tx)}
+.bpp .sted{padding:4px 0 10px}
+.bpp .sted .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.bpp .sted input[type=number]{width:100%;text-align:left}
+.bpp details label.ck{display:flex;align-items:center;gap:10px;min-height:48px;margin:2px 0}.bpp label.ck span{font-size:14px;margin:0}
+.bpp label.ck input{width:22px;height:22px;flex:none;margin:0}
+.bpp .tos{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--wn) 14%,var(--card));font-size:14px}
 #play .how{max-width:440px;text-align:center;margin:0;font-size:16px}
 .bm .line{fill:none;stroke:var(--card);stroke-width:1.2;stroke-linecap:round;opacity:.9;pointer-events:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
@@ -220,7 +227,7 @@ nav button{font-size:12px}
 .ext,.rt .go{width:48px;height:48px}
 .glasses{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:4px}
 .glasses button{width:48px;height:48px;display:grid;place-items:center}
-</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f0378f"/><circle cx="16" cy="16" r="12.2" fill="#ffe0ef"/><circle cx="16" cy="16" r="10.6" fill="#ff7ab8"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe0ef" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe0ef"/></svg><span><span class="jz">Big Healthy</span> Habits <span class="ver">v0.14.2</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="toast" role="status" aria-live="polite"></div><div id="play" hidden></div><div id="dlg" hidden></div>
+</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f0378f"/><circle cx="16" cy="16" r="12.2" fill="#ffe0ef"/><circle cx="16" cy="16" r="10.6" fill="#ff7ab8"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe0ef" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe0ef"/></svg><span><span class="jz">Big Healthy</span> Habits <span class="ver">v0.15.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="toast" role="status" aria-live="polite"></div><div id="play" hidden></div><div id="dlg" hidden></div>
 <script src="guard.js"></script>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
@@ -242,8 +249,8 @@ const PRESETS=[
 ];
 
 // Stretch rotation: how many days each body part waits before it is due again, for a new install
-const EVERY={neck:2,shoulders:2,chest:3,upperBack:2,lowerBack:2,arms:4,core:3,hips:2,glutes:3,quads:3,hamstrings:2,calves:3};
-// Each part's starting baseline stretch: [name, seconds, one-line how-to]. The user can change all three in the part's panel.
+const EVERY={neck:2,shoulders:2,chest:3,upperBack:2,lowerBack:2,arms:4,core:3,hips:2,glutes:3,quads:3,hamstrings:2,calves:3,hands:3,feet:3};
+// The single baseline stretch each part had in 0.12.0-0.14.x: [name, seconds, one-line how-to]. Only migrations v3 and v5 read it.
 const BASE={
  neck:['Neck side tilt',30,'Sit tall and tip one ear toward your shoulder. Switch sides halfway.'],
  shoulders:['Cross-body shoulder stretch',40,'Pull one straight arm across your chest with the other hand. Switch sides halfway.'],
@@ -257,11 +264,64 @@ const BASE={
  quads:['Standing quad stretch',60,'Hold a wall, pull one heel to your bottom, knees together. Switch sides halfway.'],
  hamstrings:['Standing forward fold',40,'Soft knees, fold forward from the hips and let your head hang.'],
  calves:['Wall calf stretch',60,'Hands on a wall, one leg back with the heel down, lean in. Switch sides halfway.']};
+// Each part's starter stretches, from the approved list in claude/stretch-research.md: [name, hold seconds, reps, each side 1/0, kind, how-to, extra]
+// kind: 'hold' a static stretch (L, R, L, R with a 5 s switch), 'short' short holds (all reps on one side, one switch), 'flow' one timed block.
+// extra: {t:'tos'} only shown with the TOS setting on, {t:'notos'} hidden with it on, {sub:[...]} hand shapes called out one by one.
+const STR={
+ neck:[['Side tilt',30,2,1,'hold','Sit tall, shoulders down, and tip one ear toward that shoulder. No pulling with your hand; stop if dizzy.'],
+  ['Chin tuck',5,10,0,'short','Sit tall and slide your chin straight back into a “double chin” without tipping your head down.'],
+  ['Look over your shoulder',20,2,1,'hold','Sit tall and slowly turn your head to look over one shoulder. Slow and small; don’t tip your head back.'],
+  ['Scalene stretch',20,2,1,'hold','Sit tall and hold the chair seat on the side you are stretching. Turn your head slightly away, then tilt it gently away. Stop if your arm tingles.',{t:'tos'}]],
+ shoulders:[['Cross-body stretch',30,2,1,'hold','Bring one arm across your chest and hold it just above the elbow with the other hand.'],
+  ['Overhead reach, hands clasped',30,2,0,'hold','Clasp your hands and reach up tall, arms by your ears. Stop if your shoulder pinches.',{t:'notos'}],
+  ['Seated shoulder opener',30,2,0,'hold','Sit tall, open your arms out to the sides and gently draw your shoulder blades back and down.'],
+  ['Shoulder rolls',30,1,0,'flow','Roll your shoulders slowly up, back and down, about 10 times.',{t:'tos'}],
+  ['Shoulder-blade setting',5,10,0,'short','Sit tall and gently draw your shoulder blades back and down, hold, then relax.',{t:'tos'}]],
+ chest:[['Doorway chest stretch',30,2,0,'hold','Forearms on the door frame, elbows at shoulder height, step one foot through until your chest stretches. Stop if your arm tingles.'],
+  ['Hands clasped behind back lift',20,3,0,'hold','Clasp your hands behind you, keep your shoulders down and lift your hands a little. Stop if your shoulder pinches.'],
+  ['Lying chest opener',30,2,0,'hold','Lie on your back, arms out in a T or bent like goalposts, palms up, and let your chest open. Keep your arms below head height.']],
+ upperBack:[['Self-hug',30,2,0,'hold','Wrap your arms around yourself, reach for your shoulder blades and round your upper back.'],
+  ['Thread the needle',30,2,1,'hold','On hands and knees, slide one arm under your body along the floor and let that shoulder sink. Small twist only; cushion your knees.'],
+  ['Chair-back extension',20,3,0,'hold','Sit in a firm chair, hands behind your head, and gently arch your upper back over the chair back. Keep it gentle.'],
+  ['Belly breathing',90,1,0,'flow','Sit back or lie down with one hand on your belly. Breathe in slowly so your belly rises, not your chest, then breathe out slowly.',{t:'tos'}]],
+ lowerBack:[['Knees to chest',30,2,0,'hold','Lie on your back and hug both knees toward your chest. Gentle.'],
+  ['Lying spinal twist',30,2,1,'hold','Lie on your back, knees bent, and let both knees roll to one side, shoulders flat. Small twist.'],
+  ['Child’s pose',30,3,0,'hold','Kneel, sit back toward your heels and walk your hands forward on the floor. Don’t sit fully back if your knees hurt.']],
+ arms:[['Wrist flexor stretch',30,2,1,'hold','Arm straight out, palm facing away, gently pull your fingers back with the other hand. Gentle; stop if your fingers tingle.'],
+  ['Wrist extensor stretch',30,2,1,'hold','Arm straight out, palm down, gently press the back of your hand toward you. Gentle; stop if your fingers tingle.'],
+  ['Overhead triceps stretch',30,2,1,'hold','Reach one hand down behind your head and ease that elbow back with the other hand. Stop if your shoulder pinches.',{t:'notos'}]],
+ hands:[['Finger fan',5,10,0,'short','Spread your fingers as wide as you can, hold, then relax.'],
+  ['Tendon glide',5,5,0,'short','Start with your fingers straight, then make each hand shape the timer calls out, opening flat between each.',{sub:['Hook fist','Full fist','Straight fist','Flat hand']}],
+  ['Thumb across palm',5,10,1,'short','Bend your thumb across your palm toward your little finger, hold, then open it wide.']],
+ core:[['Cobra on elbows',30,2,0,'hold','Lie face down, prop up on your elbows and keep your hips on the floor. Small lift.'],
+  ['Standing side bend',20,2,1,'hold','Stand tall and slide one hand down the side of your leg. Hold a chair if unsteady.'],
+  ['Seated chair twist',30,2,1,'hold','Sit tall, feet flat, hold the chair back and turn your chest to one side. Small twist.']],
+ hips:[['Kneeling hip-flexor stretch',30,2,1,'hold','Kneel on one knee, other foot in front, and gently press your hips forward. Pad the knee.'],
+  ['Butterfly',30,2,0,'hold','Sit with the soles of your feet together and let your knees drop. Don’t push your knees down.'],
+  ['Standing outer-hip stretch',30,2,1,'hold','Stand side-on to a wall, cross the near leg behind the other and lean your hip toward the wall. Don’t twist at the waist.']],
+ glutes:[['Figure-four, lying',30,2,1,'hold','Lie on your back, cross one ankle over the other knee and draw that thigh toward you.'],
+  ['Knee to opposite shoulder',30,2,1,'hold','Lie on your back and gently pull one knee toward the opposite shoulder.'],
+  ['Single knee to chest',30,2,1,'hold','Lie on your back, other leg straight, and hug one knee toward your chest. Gentle.']],
+ quads:[['Standing quad stretch',30,2,1,'hold','Hold a wall or chair, pull your heel toward your bottom, knees together, back straight.'],
+  ['Side-lying quad stretch',30,2,1,'hold','Lie on your side, bend the top knee and hold your ankle, easing your heel toward your bottom.'],
+  ['Face-down quad stretch',30,2,1,'hold','Lie on your stomach, bend one knee, hold your ankle and gently draw your heel toward your bottom.']],
+ hamstrings:[['Standing forward fold',30,2,0,'hold','Soft knees, hinge at the hips with a flat back and let your hands drop toward your shins. No bouncing.'],
+  ['Seated single-leg reach',30,2,1,'hold','Sit with one leg straight and the other foot tucked in, and hinge forward from your hips. Keep your back long.'],
+  ['Lying leg raise',30,2,1,'hold','Lie on your back, hold behind one thigh (not the knee) and ease that leg up straight.']],
+ calves:[['Wall calf stretch',30,2,1,'hold','Hands on the wall, one leg back and straight, heel down, and lean in.'],
+  ['Bent-knee wall calf',30,2,1,'hold','Same as the wall calf, but bend the back knee and keep the heel down.'],
+  ['Heel drop off a step',30,2,1,'hold','Hold a rail, stand with your heels over the step edge, let one heel sink and hold still. Skip with pain at the back of the heel.']],
+ feet:[['Seated toe pull-back',10,5,1,'short','Cross one foot over your knee and pull your toes back toward your shin until the arch stretches. Best before your first steps in the morning.'],
+  ['Kneeling toe stretch',20,3,0,'hold','Kneel with your toes tucked under and sit back gently toward your heels. Pad your knees; skip with a sore big toe or bunion.'],
+  ['Top-of-foot stretch',20,2,1,'hold','Holding a wall, rest the tops of your toes on the floor behind you and ease forward gently.']]};
+// Nerve-type thoracic outlet syndrome setting: these parts hold their static stretches 20 s at most, and every session shows the stop rule
+const TOS_PARTS=['neck','shoulders','chest','upperBack','arms'],TOS_HOLD=20;
+const TOS_RULE='A mild pull in the muscle is fine. Tingling, numbness, pins and needles or heaviness in your arm or hand is not: ease off, and see your doctor or physio if it keeps coming back.';
 const EVERY_OPTS=[[1,'Every day'],[2,'Every 2 days'],[3,'Every 3 days'],[4,'Every 4 days'],[5,'Every 5 days'],[7,'Once a week'],[14,'Every 2 weeks']];
 // ---- Body map: a male or female outline, front or back, with each stretch part as a tappable shape ----
 const BODY = (() => {
   const PARTS = {neck:'Neck',shoulders:'Shoulders',chest:'Chest',upperBack:'Upper back',lowerBack:'Lower back',arms:'Arms & wrists',
-    core:'Core',hips:'Hips & hip flexors',glutes:'Glutes',quads:'Quads',hamstrings:'Hamstrings',calves:'Calves & ankles'};
+    core:'Core',hips:'Hips & hip flexors',glutes:'Glutes',quads:'Quads',hamstrings:'Hamstrings',calves:'Calves & ankles',hands:'Hands & fingers',feet:'Feet'};
 
   // Right half of each outline, top of head to crotch; 'c' marks a sharp corner. Mirrored for the left half.
   const OUT = {
@@ -311,21 +371,23 @@ const BODY = (() => {
     const armShape = [C(180, 100), C(180, 217), ...[...L.armIn].reverse()];
     const calves = ['calves', pair([C(101, 318), [114, 322], C(150, 316), C(150, 404), C(101, 404)])];
     const arms = ['arms', pair(armShape)], delts = ['shoulders', pair(L.delt)];
+    // Hands: everything of the outline below the wrist; feet: below the ankle. The outline clips both to shape.
+    const hands = ['hands', pair([C(143, 217), C(180, 217), C(180, 275), C(143, 275)])], feet = ['feet', pair([C(101, 404), C(150, 404), C(150, 440), C(101, 440)])];
     if (view === 'front') return [
       ['core', sym([C(100, 120), C(141, 120), C(141, 260), C(100, 260)])],
-      ['quads', pair([C(146, L.hipTop + 22), C(146, 330), C(101, 330), C(102, L.hipTop + 52), [111, L.hipTop + 54], [124, L.hipTop + 42], [138, L.hipTop + 28]])], calves,
+      ['quads', pair([C(146, L.hipTop + 22), C(146, 330), C(101, 330), C(102, L.hipTop + 52), [111, L.hipTop + 54], [124, L.hipTop + 42], [138, L.hipTop + 28]])], calves, feet,
       // Hip flexors: one band per side along the crease where the thigh meets the body
       ['hips', pair([C(146, L.hipTop - 4), [130, L.hipTop + 6], [116, L.hipTop + 22], [107, L.hipTop + 40], C(102, L.hipTop + 52), [111, L.hipTop + 54], [124, L.hipTop + 42], [138, L.hipTop + 28], C(146, L.hipTop + 22)])],
       ['chest', sym([C(100, 78), C(150, 78), ...L.chestBot])],
-      arms, delts,
+      arms, hands, delts,
       ['neck', sym([C(100, 62), C(120, 62), C(120, 80), [110, 82], C(100, 86)])]
     ];
     return [
-      ['hamstrings', pair([C(101, 226), C(146, 226), C(146, 330), C(101, 330)])], calves,
+      ['hamstrings', pair([C(101, 226), C(146, 226), C(146, 330), C(101, 330)])], calves, feet,
       ['lowerBack', sym([C(100, 150), C(141, 150), C(141, 216), C(100, 216)])],
       ['glutes', pair([C(100.7, L.glTop), [124, L.glTop - 2], C(146, L.glTop - 4), C(146, L.glTop + 26), [134, L.glFold - 10], [120, L.glFold], [107, L.glFold - 1], C(100.7, L.glFold - 6)])],
       ['upperBack', sym([C(100, 78), C(150, 78), C(150, 164), [124, 170], C(100, 182)])],
-      arms, delts,
+      arms, hands, delts,
       ['neck', sym([C(100, 62), C(120, 62), [118, 76], [110, 85], C(100, 90)])]
     ];
   }
@@ -335,8 +397,9 @@ const BODY = (() => {
     ? `<path class="line" d="M100 92V${LM[sex].glTop - 4}"/>`
     : `<path class="line" d="M100 150V${LM[sex].hipTop}"/>`;
 
-  // Tap zones bigger than the part they open: the neck's reaches up into the lower head, which is not a part
-  const HIT = { neck: 'M77 30H123V79H77Z' };
+  // Tap zones bigger than the part they open: the neck's reaches up into the lower head, which is not a part;
+  // the hands' and feet's reach out past the outline into the empty space around them (both sides in one zone)
+  const HIT = { neck: 'M77 30H123V79H77Z', hands: 'M142 218H170V276H142ZM30 218H58V276H30Z', feet: 'M101 394H144V440H101ZM56 394H99V440H56Z' };
   // The whole picture: states maps part id to ok, done, due or over
   const CACHE = {};
   // The whole picture: states maps part id to ok, done, due or over; sel is the part that is open
@@ -377,6 +440,7 @@ let S,T='today';                          // data, current tab
 let O={},DLG=null,FL='';                  // UI-only: open <details>, open popup, flash message
 let EDR=null,PL=null,BPK='';              // UI-only: routine open in the editor, the routine playing, body part open on the map
 let DUEOPEN=false;                        // UI-only: the due chip list is shown (collapsed again every time the app opens)
+let ESK='';                               // UI-only: id of the stretch open for editing in the part panel
 
 // The habits a new install (or an older save) starts with: [what you do, what it comes after]
 const HABITS=[['Read for 5 minutes','my morning coffee'],['Take a 15-minute screen break','I eat dinner']];
@@ -405,7 +469,21 @@ const MIGRATIONS=[
  S=>{if(!Array.isArray(S.habits))S.habits=HABITS.map(([n,a])=>({id:uid('h'),n,a,since:tdy(),days:[]}));
   S.habits=S.habits.filter(h=>h&&typeof h=='object');S.habits.forEach(h=>{if(!h.id)h.id=uid('h');if(typeof h.n!='string')h.n='';if(typeof h.a!='string')h.a='';if(typeof h.since!='string')h.since=tdy();
    h.days=Array.isArray(h.days)?[...new Set(h.days.filter(d=>typeof d=='string'))].sort():[]})},
+ // v5: several stretches per part, rotated, and two new parts (hands, feet). body.parts[k].sts: [{id, n: name, s: hold seconds, r: reps,
+ //  sd: 1 each side / 0 both at once, m: 'hold'|'short'|'flow', how, sub: hand shapes (optional), t: 'tos'|'notos' (optional), last, prev: dates}];
+ //  body.parts[k].sid: the stretch the last Mark done or Start marked (for Not done today); body.tos: 1 with the TOS setting on.
+ //  The old single stretch (st) stays first in the list if it was changed from its starting one; otherwise the starters replace it.
+ S=>{const b=S.body;b.tos=b.tos?1:0;Object.keys(EVERY).forEach(k=>{const p=b.parts[k]=b.parts[k]&&typeof b.parts[k]=='object'?b.parts[k]:{};
+  if(!(Math.round(num(p.every))>0))p.every=EVERY[k];if(p.last===undefined)p.last=null;if(p.prev===undefined)p.prev=null;
+  if(!Array.isArray(p.sts)){const o=p.st,B=BASE[k],mine=o&&typeof o=='object'&&B&&(o.n!=B[0]||num(o.s)!=B[1]||o.how!=B[2]);
+   p.sts=STR[k].map(starter);if(mine){const n=String(o.n||B[0]).trim()||B[0];p.sts=[{id:uid('x'),n,s:Math.round(num(o.s))||B[1],r:1,sd:0,m:'hold',how:typeof o.how=='string'?o.how:'',last:null,prev:null},...p.sts.filter(x=>x.n.toLowerCase()!=n.toLowerCase())]}}
+  p.sts=p.sts.filter(x=>x&&typeof x=='object');if(!p.sts.length)p.sts=STR[k].map(starter);
+  p.sts.forEach(x=>{if(!x.id)x.id=uid('x');if(typeof x.n!='string'||!x.n.trim())x.n='Stretch';x.s=Math.max(1,Math.round(num(x.s))||30);x.r=Math.max(1,Math.round(num(x.r))||1);
+   x.sd=x.sd?1:0;if(!['hold','short','flow'].includes(x.m))x.m='hold';if(typeof x.how!='string')x.how='';if(x.last===undefined)x.last=null;if(x.prev===undefined)x.prev=null});
+  delete p.st})},
 ];
+// One starter stretch from the STR table, as saved
+function starter([n,s,r,sd,m,how,x]){const o={id:uid('x'),n,s,r,sd,m,how,last:null,prev:null};if(x&&x.t)o.t=x.t;if(x&&x.sub)o.sub=[...x.sub];return o}
 function migrate(){S.set=S.set||{};for(let v=S.v||0;v<MIGRATIONS.length;v++)MIGRATIONS[v](S);S.v=MIGRATIONS.length}
 // A save that can't be read is copied to <key>-unreadable before the app starts fresh, so the next save can't wipe it out
 function keepUnreadable(k){try{const t=localStorage.getItem(k);if(t!=null)localStorage.setItem(k+'-unreadable',t)}catch(e){}}
@@ -452,6 +530,25 @@ const mins=s=>s<60?s+' sec':Math.round(s/60)+' min';
 const daysSince=d=>d?Math.round((new Date(tdy()+'T00:00')-new Date(d+'T00:00'))/DAY_MS):null;
 // A part's state: done (stretched today), due, over (due for 2 days or more), ok (not due yet)
 function partState(k){const p=S.body.parts[k],n=daysSince(p.last);return n===0?'done':n==null?'due':n>=p.every+2?'over':n>=p.every?'due':'ok'}
+// A part's stretches as shown now: TOS-only ones appear with the TOS setting on, overhead ones are hidden then
+// (if that would leave none, all of them show, so a part is never empty)
+const visSts=k=>{const L=S.body.parts[k].sts,v=L.filter(x=>S.body.tos?x.t!='notos':x.t!='tos');return v.length?v:L};
+// Up next: the shown stretch done longest ago, never-done ones first; ties go to the one higher in the list
+const upNext=k=>visSts(k).reduce((a,x)=>!a||(x.last||'')<(a.last||'')?x:a,null);
+// The hold a stretch plays: static holds in the upper body stop at 20 s with the TOS setting on
+const holdOf=(x,k)=>x.m=='hold'&&S.body.tos&&TOS_PARTS.includes(k)?Math.min(x.s,TOS_HOLD):x.s;
+// '30 s × 2 each side', '4 shapes × 5', '1:30'
+const doseOf=(x,k)=>x.m=='flow'?dur(x.s):x.sub&&x.sub.length?x.sub.length+' shapes × '+x.r:holdOf(x,k)+' s × '+x.r+(x.sd?' each side':'');
+// The timer steps for one stretch. Static: L, R, L, R with a 5 s switch (both sides at once: a 4 s release between reps).
+// Short holds: every rep on one side with a 2 s release, one 5 s switch, then the other side. Shapes: each called out in turn, every round.
+function stretchSeq(x,k){const h=holdOf(x,k),r=x.r,how=x.how,out=[],add=(n,s,o)=>out.push(Object.assign({n,s,how},o)),of=i=>r>1?', '+i+' of '+r:'';
+ const sw=()=>add('Switch sides',5,{gap:1,how:''}),rel=s=>add('Release',s,{gap:1,how:''});
+ if(x.m=='flow')add(x.n,x.s);
+ else if(x.sub&&x.sub.length){for(let i=1;i<=r;i++)x.sub.forEach(n=>add(n+(r>1?' (round '+i+' of '+r+')':''),h))}
+ else if(x.m=='short'){const side=w=>{for(let i=1;i<=r;i++){if(i>1)rel(2);add((w?w+' side':'Hold')+of(i),h)}};if(x.sd){side('Left');sw();side('Right')}else side('')}
+ else for(let i=1;i<=r;i++){if(x.sd){if(i>1)sw();add('Left side'+of(i),h);sw();add('Right side'+of(i),h)}else{if(i>1)rel(4);add('Hold'+of(i),h)}}
+ return out}
+const stSecs=(x,k)=>sum(stretchSeq(x,k),y=>y.s);
 // A habit's last 7 days, oldest first (days before it was added are marked 'o' and don't count), and how many were done
 // A habit's last n days, oldest first (days before it was added are marked 'o' and don't count), and how many were done
 function habitDays(h,n){const t=new Date(tdy()+'T00:00'),dots=[];for(let i=n-1;i>=0;i--){const d=iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()-i));dots.push({d,y:h.days.includes(d),o:d<h.since})}
@@ -539,17 +636,27 @@ function editor(r,i){const P='routines.'+i;
 function partWhen(k){const p=S.body.parts[k],n=daysSince(p.last);if(n==null)return 'Not stretched yet';
  const ago=n==0?'today':n==1?'yesterday':n+' days ago',left=p.every-n;
  return 'Stretched '+ago+' · '+(left>1?'due in '+left+' days':left==1?'due tomorrow':left==0?'due today':-left+' day'+(left==-1?'':'s')+' overdue')}
-// The open part: when it was stretched, its baseline stretch (Start plays it), how often, and Mark done
-function partPanel(k){const p=S.body.parts[k],st=partState(k),b=p.st;
+// When a stretch was last done, for its row in the list
+const stWhen=x=>!x.last?'Not done yet':x.last==tdy()?'Done today':'Done '+fd(x.last);
+// The edit form for one stretch: name, hold, reps, each side, short holds, how-to, and Remove
+function stEditor(k,x){const f=(l,h)=>`<label><span class="mu">${l}</span>${h}</label>`,a=`data-a="stEd" data-k="${k}" data-id="${x.id}"`;
+ return `<div class="sted">${f('Name',`<input type="text" value="${esc(x.n)}" ${a} data-f="n">`)}
+ <div class="two">${f(x.m=='flow'?'Seconds':x.sub?'Seconds per shape':'Hold (seconds)',`<input type="number" min="1" step="1" inputmode="numeric" value="${x.s}" ${a} data-f="s">`)}${x.m=='flow'?'':f(x.sub?'Rounds':'Reps',`<input type="number" min="1" max="30" step="1" inputmode="numeric" value="${x.r}" ${a} data-f="r">`)}</div>
+ ${x.m=='flow'||x.sub?'':`<label class="ck"><input type="checkbox" ${x.sd?'checked':''} ${a} data-f="sd"><span>Each side (left, then right)</span></label>
+ <label class="ck"><input type="checkbox" ${x.m=='short'?'checked':''} ${a} data-f="m"><span>Short holds: every rep on one side, then switch once</span></label>`}
+ ${f('How to do it',`<textarea rows="2" ${a} data-f="how">${esc(x.how)}</textarea>`)}
+ <div class="row"><button class="x" data-a="stDel" data-k="${k}" data-id="${x.id}">Remove</button><button data-a="stEdit" data-k="${k}" data-id="${x.id}">Done</button></div></div>`}
+// The open part: when it was stretched, Up next (Start plays it), Mark done, how often, and every stretch of the part
+function partPanel(k){const p=S.body.parts[k],st=partState(k),vs=visSts(k),nx=upNext(k);
  return `<div class="bpp"><div class="hd"><b>${BODY.PARTS[k]}</b>${st=='over'?'<span class="tag over">Overdue</span>':st=='due'?'<span class="tag due">Due</span>':st=='done'?'<span class="tag">Done today</span>':''}<button class="g" data-a="partClose" aria-label="Close">${ICX}</button></div>
  <span class="mu">${partWhen(k)}</span>
- <div class="bst"><b>${esc(b.n)} <span class="mu">· ${dur(b.s)}</span></b>${b.how?`<p class="mu">${esc(b.how)}</p>`:''}
-  <details ${O.bst?'open':''} data-o="bst"><summary class="mu">Edit this stretch</summary>
-  <label><span class="mu">Name</span><input type="text" value="${esc(b.n)}" data-a="partSt" data-f="n" data-k="${k}"></label>
-  <label><span class="mu">Seconds</span><input type="number" min="5" step="5" inputmode="numeric" value="${b.s}" data-a="partSt" data-f="s" data-k="${k}"></label>
-  <label><span class="mu">How to do it</span><textarea rows="2" data-a="partSt" data-f="how" data-k="${k}">${esc(b.how)}</textarea></label></details></div>
+ <div class="bst"><span class="sec">Up next</span><b>${esc(nx.n)}</b><span class="mu">${doseOf(nx,k)} · ${mins(stSecs(nx,k))}</span>${nx.how?`<p class="mu">${esc(nx.how)}</p>`:''}</div>
+ ${S.body.tos&&TOS_PARTS.includes(k)?`<p class="tos">${TOS_RULE}</p>`:''}
+ <div class="row"><button data-a="partStart" data-k="${k}" data-id="${nx.id}">Start</button>${st=='done'?`<button class="g bd" data-a="partUndo" data-k="${k}">Not done today</button>`:`<button class="g bd" data-a="partDone" data-k="${k}">Mark done</button>`}</div>
  <label><span class="mu">How often</span><select data-a="partEvery" data-k="${k}" aria-label="How often">${EVERY_OPTS.map(([v,l])=>`<option value="${v}" ${p.every==v?'selected':''}>${l}</option>`).join('')}${EVERY_OPTS.some(o=>o[0]==p.every)?'':`<option value="${p.every}" selected>Every ${p.every} days</option>`}</select></label>
- <div class="row"><button data-a="partStart" data-k="${k}">Start</button>${st=='done'?`<button class="g bd" data-a="partUndo" data-k="${k}">Not done today</button>`:`<button class="g bd" data-a="partDone" data-k="${k}">Mark done</button>`}</div></div>`}
+ <details ${O.sts||ESK?'open':''} data-o="sts"><summary class="mu">All ${BODY.PARTS[k]} stretches (${vs.length})</summary>
+ ${vs.map(x=>`<div class="rt strow${x==nx?' nx':''}"><button class="go" data-a="partStart" data-k="${k}" data-id="${x.id}" aria-label="Start ${esc(x.n)}">${IC(I_PLAY,18)}</button><span class="nm"><b>${esc(x.n)}</b><span class="mu">${x==nx?'<i>Up next</i> · ':''}${doseOf(x,k)} · ${stWhen(x)}</span></span><button class="g" data-a="stEdit" data-k="${k}" data-id="${x.id}" aria-label="Edit ${esc(x.n)}" aria-expanded="${ESK==x.id}">${IC(I_EDIT,18)}</button></div>${ESK==x.id?stEditor(k,x):''}`).join('')}
+ <button class="g bd" data-a="stAdd" data-k="${k}" style="width:100%;margin-top:6px">Add a stretch</button></details></div>`}
 // Collapsed due list: "10 due: Hamstrings, Chest, Upper back..." and a Show button; open, a chip per due part
 function dueRow(due,st){if(!due.length)return '';
  if(!DUEOPEN)return `<div class="dsum"><span>${due.length} due: ${due.slice(0,3).map(k=>BODY.PARTS[k]).join(', ')}${due.length>3?'...':''}</span><button class="g" data-a="dueShow" aria-expanded="false">Show</button></div>`;
@@ -579,6 +686,8 @@ function vMeds(){
 function vMore(){
  return `<div class="card"><h2>Settings</h2><div class="sec">Appearance</div><div class="seg qm">${[['system','Auto'],['daynight','Day/Night'],['light','Light'],['dark','Dark']].map(([v,l])=>`<button class="${S.set.theme==v?'on':''}" data-a="theme" data-v="${v}">${l}</button>`).join('')}</div>${window.Feedback?Feedback.view('qm'):''}
  <div class="sec" style="margin-top:12px">Body map</div><div class="seg qm">${[['m','Male'],['f','Female']].map(([v,l])=>`<button class="${S.body.sex==v?'on':''}" data-a="bodySex" data-v="${v}">${l}</button>`).join('')}</div>
+ <div class="sec" style="margin-top:12px">Thoracic outlet syndrome (nerve type)</div><div class="seg qm">${[['0','Off'],['1','On']].map(([v,l])=>`<button class="${(S.body.tos?'1':'0')==v?'on':''}" data-a="tos" data-v="${v}">${l}</button>`).join('')}</div>
+ <p class="mu" style="margin:4px 0 0;font-size:13px">Swaps in gentler neck and shoulder stretches with shorter holds. Only for TOS a doctor or physio has checked.</p>
  <div class="sec" style="margin-top:12px">Daily water goal</div><div class="row"><input type="number" min="1" max="24" step="1" inputmode="numeric" value="${esc(S.set.water)}" data-a="wGoal"><span class="mu">glasses a day</span></div></div>
  ${window.Push?Push.view():''}
  ${window.CloudSync?CloudSync.view():''}
@@ -625,12 +734,14 @@ const ph=n=>/\bout\b/i.test(n)?'out':/\bin\b/i.test(n)?'in':'hold',LO=.42;
 function orbScale(P,frac){let lv=LO;for(let i=1;i<P.i;i++){const p=ph(P.seq[i].n);lv=p=='in'?1:p=='out'?LO:lv}
  const s=P.seq[P.i];if(s.lead)return LO;const p=ph(s.n),to=p=='in'?1:p=='out'?LO:lv;return lv+(to-lv)*(1-frac)}
 function startRoutine(i){const r=S.routines[i];if(r)playRoutine(r)}
-// A part's baseline stretch plays as a one-step routine that is not saved; finishing it marks the part done
-function startPart(k){const b=S.body.parts[k].st;playRoutine({id:'part-'+k,n:b.n,k:'stretch',rounds:1,part:k,steps:[{n:b.n,s:b.s,how:b.how}]})}
-// Marks a part stretched today, keeping the day before it for Not done today
-function markPart(k){const p=S.body.parts[k];if(p.last!=tdy()){p.prev=p.last;p.last=tdy()}}
+// One of a part's stretches plays as a routine that is not saved (sides, reps and switches as steps); finishing it marks the part and the stretch done
+function startPart(k,id){const x=S.body.parts[k].sts.find(y=>y.id==id)||upNext(k);if(!x)return;
+ playRoutine({id:'part-'+k,n:x.n,k:'stretch',rounds:1,part:k,sid:x.id,lead:S.body.tos&&TOS_PARTS.includes(k)?TOS_RULE:x.how,steps:stretchSeq(x,k)})}
+// Marks a part stretched today, and the stretch done (sid), keeping the days before them for Not done today
+function markPart(k,sid){const p=S.body.parts[k],t=tdy(),x=p.sts.find(y=>y.id==sid);if(p.last!=t){p.prev=p.last;p.last=t}
+ if(x){if(x.last!=t){x.prev=x.last;x.last=t}p.sid=x.id}}
 function playRoutine(r){audio();
- const seq=[{n:'Get ready',s:5,lead:1}];for(let rd=1;rd<=Math.max(1,num(r.rounds));rd++)r.steps.forEach(x=>{if(num(x.s)>0)seq.push({n:x.n||'Step',s:Math.round(num(x.s)),rd,how:x.how||''})});
+ const seq=[{n:'Get ready',s:5,lead:1,how:r.lead||''}];for(let rd=1;rd<=Math.max(1,num(r.rounds));rd++)r.steps.forEach(x=>{if(num(x.s)>0)seq.push({n:x.n||'Step',s:Math.round(num(x.s)),rd,how:x.how||'',gap:x.gap})});
  if(seq.length<2){toast('Can’t start: add a step with some seconds first');return}
  PL={r,seq,i:0,end:Date.now()+5e3,pz:0,left:0,last:-1,t0:Date.now()};wake(true);clearInterval(PLT);PLT=setInterval(ptick,200);navSync();drawPlay()}
 function goStep(i){const P=PL;P.i=i;P.last=-1;const s=P.seq[i];P.end=Date.now()+s.s*1e3;if(P.pz)P.left=s.s*1e3;P.r.k=='breath'?beep(523,1,.35):beep(i==P.seq.length-1?990:880,1,.25);buzz(60);window.Feedback&&Feedback.hap('select');drawPlay()}
@@ -639,7 +750,7 @@ function ptick(){const P=PL;if(!P||P.pz||P.fin)return;const now=Date.now();
   const late=now-P.end;goStep(i);P.end-=Math.min(late,P.seq[i].s*1e3-500);return}
  const left=Math.ceil((P.end-now)/1e3);if(left!=P.last){P.last=left;if(left<=3&&left>=1&&P.seq[P.i].s>5&&P.r.k!='breath')beep(660,1,.1);drawPlay()}else if(P.r.k=='breath')drawPlay()}   // breathing redraws often so the circle moves smoothly
 function finish(){const P=PL;P.fin=1;clearInterval(PLT);wake(false);const sec=Math.round(sum(P.seq.slice(1),x=>x.s));
- if(P.r.part)markPart(P.r.part);
+ if(P.r.part)markPart(P.r.part,P.r.sid);
  S.log.push({d:tdy(),rid:P.r.id,n:P.r.n,sec});if(S.log.length>500)S.log.splice(0,S.log.length-500);save();
  beep(1047,3,.18);buzz([80,60,80,60,160]);confetti();toast('Done! '+P.r.n+' finished');drawPlay()}
 function stopPlay(){if(!PL)return;clearInterval(PLT);wake(false);PL=null;drawPlay();R();navSync()}
@@ -648,7 +759,7 @@ function drawPlay(){const el=document.getElementById('play');if(!PL){el.hidden=t
  if(P.fin){patch(el,`<div class="ptop"><b>${esc(P.r.n)}</b><button class="g" data-a="plStop" aria-label="Close">${ICX}</button></div><div class="fin"><b>Nice work</b><span class="mu">${esc(P.r.n)} · ${mins(Math.round(sum(P.seq.slice(1),x=>x.s)))}</span><button data-a="plStop" style="min-width:180px">Close</button></div>`);return}
  const ms=P.pz?P.left:Math.max(0,P.end-Date.now()),left=Math.ceil(ms/1e3),frac=s.s?Math.min(1,ms/(s.s*1e3)):0,C=2*Math.PI*88;
  const tot=sum(P.seq,x=>x.s),done=sum(P.seq.slice(0,P.i),x=>x.s)+(s.s-ms/1e3),nx=P.seq[P.i+1],rds=Math.max(1,num(P.r.rounds));
- el.className=(/^rest\b/i.test(s.n)||s.lead?'rest ':'')+'k-'+P.r.k;
+ el.className=(/^rest\b/i.test(s.n)||s.lead||s.gap?'rest ':'')+'k-'+P.r.k;
  patch(el,`<div class="ptop"><b>${esc(P.r.n)}</b><button class="g" data-a="plStop" aria-label="Stop">${ICX}</button></div><div class="pbar"><i style="width:${(done/tot*100).toFixed(1)}%"></i></div>
  <span class="rd">${s.lead?'Starting soon':rds>1?'Round '+s.rd+' of '+rds:'Step '+P.i+' of '+(P.seq.length-1)}</span><p class="stp">${esc(s.n)}</p>
  <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><circle class="tr" cx="100" cy="100" r="88" fill="none" stroke-width="12"/><circle class="fg" cx="100" cy="100" r="88" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-frac)).toFixed(1)}"/></svg>${P.r.k=='breath'?`<i class="orb" style="transform:scale(${orbScale(P,frac).toFixed(3)})"></i>`:''}<span class="rnum" role="timer">${fmt(left)}</span></div>
@@ -681,13 +792,24 @@ const ACT={
  stepAdd:d=>{const r=S.routines[+d.i],l=r.steps[r.steps.length-1];r.steps.push({id:uid('s'),n:r.k=='interval'?'Work':r.k=='breath'?'Breathe in':'Stretch',s:l?l.s:30});save();R()},
  rtDel:d=>{EDR=null;del('routines',+d.i)},
  // stretch rotation
- part:d=>{BPK=BPK==d.k?'':d.k;R()}, partClose:()=>{BPK='';R()},
- partDone:d=>{markPart(d.k);save();R();toast(BODY.PARTS[d.k]+' done',()=>ACT.partUndo(d))},
- partUndo:d=>{const p=S.body.parts[d.k];if(p.last==tdy()){p.last=p.prev;p.prev=null}save();R()},
+ part:d=>{BPK=BPK==d.k?'':d.k;ESK='';R()}, partClose:()=>{BPK='';ESK='';R()},
+ // Mark done counts the Up next stretch as done too, so the rotation moves on
+ partDone:d=>{const x=upNext(d.k);markPart(d.k,x&&x.id);save();R();toast(BODY.PARTS[d.k]+' done',()=>ACT.partUndo(d))},
+ partUndo:d=>{const p=S.body.parts[d.k],t=tdy(),x=p.sts.find(y=>y.id==p.sid);if(p.last==t){p.last=p.prev;p.prev=null}if(x&&x.last==t){x.last=x.prev;x.prev=null}save();R()},
  partEvery:(d,el)=>{const n=Math.round(num(el.value));S.body.parts[d.k].every=n>0?n:EVERY[d.k];save();R()},
- partStart:d=>startPart(d.k), dueShow:()=>{DUEOPEN=!DUEOPEN;R()},
- // edits to a part's baseline stretch; an empty name or seconds goes back to what it was
- partSt:(d,el)=>{const b=S.body.parts[d.k].st,v=el.value;if(d.f=='s'){const n=Math.round(num(v));if(n>0)b.s=Math.min(3600,n)}else if(d.f=='n'){if(v.trim())b.n=v.trim()}else b.how=v.trim();save();R()},
+ partStart:d=>startPart(d.k,d.id), dueShow:()=>{DUEOPEN=!DUEOPEN;R()},
+ // a part's own stretches: open one to edit, change a field (an empty name or number keeps what it was), add, remove (one always stays)
+ stEdit:d=>{ESK=ESK==d.id?'':d.id;O.sts=true;R()},
+ stEd:(d,el)=>{const x=S.body.parts[d.k].sts.find(y=>y.id==d.id);if(!x)return;const v=el.value;
+  if(d.f=='s'||d.f=='r'){const n=Math.round(num(v));if(n>0)x[d.f]=Math.min(d.f=='s'?3600:30,n)}else if(d.f=='n'){if(v.trim())x.n=v.trim()}
+  else if(d.f=='sd')x.sd=el.checked?1:0;else if(d.f=='m')x.m=el.checked?'short':'hold';else x.how=v.trim();save();R()},
+ stAdd:d=>{const x={id:uid('x'),n:'New stretch',s:30,r:2,sd:1,m:'hold',how:'',last:null,prev:null};S.body.parts[d.k].sts.push(x);ESK=x.id;O.sts=true;save();R();
+  requestAnimationFrame(()=>{const el=document.querySelector('.sted input[type=text]');if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.select()}})},
+ stDel:d=>{const L=S.body.parts[d.k].sts,i=L.findIndex(y=>y.id==d.id);if(i<0)return;if(visSts(d.k).length<2){toast('Each part keeps at least one stretch');return}
+  const [x]=L.splice(i,1);ESK='';save();R();toast('Removed “'+x.n+'”',()=>{L.splice(i,0,x);save();R()},'del')},
+ tos:d=>{if(d.v!='1'){S.body.tos=0;save();R();return}
+  openDlg('Thoracic outlet syndrome','Turn this on only if a doctor or physio has said your TOS is the nerve type. Don’t stretch, and see a doctor soon, if your arm or hand is swollen, turns blue, purple or pale, or feels cold, if your arm suddenly feels heavy, or if weakness is getting worse. With this on, overhead stretches are hidden, the neck and shoulder stretches TOS programs use are added, upper-body holds stop at 20 seconds, and every session shows when to ease off.',
+   [['Turn on','',()=>{S.body.tos=1;save();R();toast('TOS stretches on')}],['Cancel','g bd',null]])},
  bodySex:d=>{S.body.sex=d.v=='f'?'f':'m';save();R()},
  // habits
  habit:(d,el)=>habitTick(d.id,el.checked), hAdd:addHabit,
