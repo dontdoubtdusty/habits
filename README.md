@@ -1,6 +1,6 @@
 # Big Healthy Habits
 
-Stretch routines, an interval timer, breathing exercises, water, medication check-offs and daily habits. It's part of the Big apps, alongside [Big Minty Finances](https://github.com/dontdoubtdusty/budget), [Big Saucy Recipes](https://github.com/dontdoubtdusty/cooking), [Big Skinny Health](https://github.com/dontdoubtdusty/diet), [Big Tidy Reminders](https://github.com/dontdoubtdusty/reminders) and [Big Shiny Rounds](https://github.com/dontdoubtdusty/cleaning). You can also open it inside [Big Juicy Suite](https://github.com/dontdoubtdusty/suite), which holds all the Big apps in one place. It's one file (`index.html`) with no build step and no server.
+Stretch routines, an interval timer, breathing exercises, water, medication check-offs and daily habits. It's part of the Big apps, alongside [Big Minty Finances](https://github.com/dontdoubtdusty/budget), [Big Saucy Recipes](https://github.com/dontdoubtdusty/cooking), [Big Skinny Health](https://github.com/dontdoubtdusty/diet), [Big Nudgy Reminders](https://github.com/dontdoubtdusty/reminders), [Big Shiny Rounds](https://github.com/dontdoubtdusty/cleaning) and [Big Tidy Home](https://github.com/dontdoubtdusty/backroom-cleanup). You can also open it inside [Big Juicy Suite](https://github.com/dontdoubtdusty/suite), which holds all of them except Big Shiny Rounds in one place. It's one file (`index.html`) with no build step and no server.
 
 ## Features
 
@@ -42,7 +42,7 @@ Once it's installed, it opens full screen with its own icon and works without an
 | --- | --- |
 | `index.html` | The whole app |
 | `sync.js` | Optional sync across devices (shared by all the Big apps) |
-| `push.js` | Notifications when the app is closed (shared with Big Tidy and Big Juicy Suite). Needs the Cloud Function in `notify-functions`. |
+| `push.js` | Notifications when the app is closed (shared with Big Nudgy and Big Juicy Suite). Needs the Cloud Function in `notify-functions`. |
 | `guard.js` | Asks the browser to keep the saved data, and keeps a short log of problems shown in Settings (shared by the Big apps) |
 | `feedback.js` | Haptic ticks and button press feedback (shared by all the Big apps) |
 | `manifest.webmanifest` | The app's name, colors and icons, used when it's installed |
