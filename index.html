@@ -167,6 +167,8 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .glasses button{background:none;box-shadow:none;color:var(--pc);padding:4px;border-radius:10px}
 .glasses button svg{display:block;transition:transform .25s var(--bounce)}.glasses button.f svg{transform:scale(1.06)}
 .glasses button:not(.f){color:color-mix(in srgb,var(--mu) 55%,transparent)}
+/* Life Savers: a daily limit, so going over turns the bar and tag warning orange */
+.tag.cd{font-size:12px}.bar.ov i{background:var(--wn)}.tag.ov{color:var(--wn);background:color-mix(in srgb,var(--wn) 14%,transparent)}
 
 /* ===== Body map (stretch rotation) ===== */
 .bms{display:flex;gap:4px;justify-content:center}.bms figure{margin:0;flex:0 1 150px;text-align:center}.bms figcaption{font:600 13px var(--fd);color:var(--mu)}
@@ -227,7 +229,7 @@ nav button{font-size:12px}
 .ext,.rt .go{width:48px;height:48px}
 .glasses{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:4px}
 .glasses button{width:48px;height:48px;display:grid;place-items:center}
-</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f0378f"/><circle cx="16" cy="16" r="12.2" fill="#ffe0ef"/><circle cx="16" cy="16" r="10.6" fill="#ff7ab8"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe0ef" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe0ef"/></svg><span><span class="jz">Big Healthy</span> Habits <span class="ver">v0.15.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="toast" role="status" aria-live="polite"></div><div id="play" hidden></div><div id="dlg" hidden></div>
+</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f0378f"/><circle cx="16" cy="16" r="12.2" fill="#ffe0ef"/><circle cx="16" cy="16" r="10.6" fill="#ff7ab8"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe0ef" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe0ef"/></svg><span><span class="jz">Big Healthy</span> Habits <span class="ver">v0.16.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="toast" role="status" aria-live="polite"></div><div id="play" hidden></div><div id="dlg" hidden></div>
 <script src="guard.js"></script>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
@@ -424,6 +426,7 @@ const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const uid=p=>p+Math.random().toString(36).slice(2,9);
 const DAY_MS=864e5;
+const CANDY_LIMIT=4;                      // Life Savers a day to start with (about 60 calories, 12 g of sugar)
 
 // =====================================================================
 // 3. DATES  (all dates are local 'YYYY-MM-DD' strings)
@@ -446,7 +449,7 @@ let ESK='';                               // UI-only: id of the stretch open for
 const HABITS=[['Read for 5 minutes','my morning coffee'],['Take a 15-minute screen break','I eat dinner']];
 const presets=()=>PRESETS.map(([n,k,rounds,st])=>({id:uid('r'),n,k,rounds,steps:st.map(([n,s])=>({id:uid('s'),n,s}))}));
 // A brand-new install starts with the starter routines and nothing else
-function seed(){return {set:{theme:'system',welcome:1,since:Date.now(),water:8},water:{},meds:[],taken:{},routines:presets(),log:[]}}
+function seed(){return {set:{theme:'system',welcome:1,since:Date.now(),water:8,candy:CANDY_LIMIT},water:{},candy:{},meds:[],taken:{},routines:presets(),log:[]}}
 // What counts as this app's data (used by backup import and sync)
 const VALID=j=>!!j&&Array.isArray(j.meds)&&Array.isArray(j.routines);
 
@@ -481,6 +484,8 @@ const MIGRATIONS=[
   p.sts.forEach(x=>{if(!x.id)x.id=uid('x');if(typeof x.n!='string'||!x.n.trim())x.n='Stretch';x.s=Math.max(1,Math.round(num(x.s))||30);x.r=Math.max(1,Math.round(num(x.r))||1);
    x.sd=x.sd?1:0;if(!['hold','short','flow'].includes(x.m))x.m='hold';if(typeof x.how!='string')x.how='';if(x.last===undefined)x.last=null;if(x.prev===undefined)x.prev=null});
   delete p.st})},
+ // v6: Life Savers. candy: {date: pieces eaten}; set.candy: daily limit (0-24)
+ S=>{if(!S.candy||typeof S.candy!='object'||Array.isArray(S.candy))S.candy={};const c=S.set.candy,l=Math.round(Number(c));S.set.candy=c!=null&&c!==''&&l>=0?Math.min(24,l):CANDY_LIMIT},
 ];
 // One starter stretch from the STR table, as saved
 function starter([n,s,r,sd,m,how,x]){const o={id:uid('x'),n,s,r,sd,m,how,last:null,prev:null};if(x&&x.t)o.t=x.t;if(x&&x.sub)o.sub=[...x.sub];return o}
@@ -517,6 +522,7 @@ const bkNag=()=>needBk()?`<div class="card wide"><h3><span>Back up your habits?<
 // =====================================================================
 const rSecs=r=>sum(r.steps,s=>num(s.s))*Math.max(1,num(r.rounds));   // one full play of a routine
 const water=()=>num(S.water[tdy()]);
+const candy=()=>num(S.candy[tdy()]);
 // Today's doses, earliest first: one per medication per time of day
 const doses=()=>{const tk=S.taken[tdy()]||{},now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
  return S.meds.flatMap(m=>[...new Set(m.times.filter(Boolean))].map(t=>({m,t,k:m.id+'@'+t,at:tk[m.id+'@'+t],due:t<=hm}))).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0)};
@@ -573,6 +579,9 @@ const X=(p,i)=>`<button class="x" data-a="del" data-p="${p}" data-i="${i}" aria-
 const DH=`<span class="dh" title="Drag to reorder"><svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></g></svg></span>`;
 // A drinking glass, filled or empty
 const GLASS=f=>`<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 3h14l-1.7 17.2a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.8z" fill="${f?'currentColor':'none'}" fill-opacity=".85" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>${f?'<path d="M7.6 8h8.8" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>':''}</svg>`;
+// A Life Saver: a candy ring in one of the five flavors (cherry, pineapple, orange, watermelon, raspberry), or an empty outline
+const FLAVORS=['#d81e3a','#f4c21b','#f6841f','#f36d8f','#a1286b'];
+const LIFESAVER=c=>`<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zm0 6.3a3.7 3.7 0 1 1 0 7.4a3.7 3.7 0 1 1 0-7.4z" fill="${c||'none'}" stroke="${c?'rgba(0,0,0,.22)':'currentColor'}" stroke-width="${c?.8:1.8}"/>${c?'<circle cx="12" cy="12" r="6.85" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.1"/><path d="M6 8.2A7.6 7.6 0 0 1 10.6 4.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>':''}</svg>`;
 const IC=(d,w=22)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const I_PLAY='<path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/>',I_PAUSE='<path d="M8 5v14M16 5v14" stroke-width="3"/>',I_NEXT='<path d="M5 5l10 7-10 7z" fill="currentColor"/><path d="M19 5v14"/>',I_PREV='<path d="M19 5L9 12l10 7z" fill="currentColor"/><path d="M5 5v14"/>',I_EDIT='<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>';
 const flash=()=>FL?`<div class="mu pos" style="margin-top:6px">${esc(FL)}</div>`:'';
@@ -599,6 +608,14 @@ function waterCard(){const n=water(),g=Math.max(1,num(S.set.water)),k=Math.min(2
  <div class="glasses">${Array.from({length:k},(_,i)=>`<button class="${i<n?'f':''}" data-a="glass" data-n="${i+1}" aria-label="${i+1} glass${i?'es':''}">${GLASS(i<n)}</button>`).join('')}</div>
  <div class="row"><button class="g bd" data-a="wSub" ${n?'':'disabled'}>Remove one</button><button data-a="wAdd" style="flex:1">Add a glass</button></div></div>`}
 
+// Life Savers: one candy per tap, against a daily limit. Tapping the last one eaten takes it back.
+function candyCard(){const n=candy(),g=Math.max(0,num(S.set.candy)),k=Math.min(24,Math.max(g,n+1)),ov=n>g;
+ const tag=ov?`<span class="tag cd ov">${n-g} over</span>`:n==g?'<span class="tag cd">At your limit</span>':`<span class="tag cd">${g-n} left</span>`;
+ return `<div class="card"><h2>Life Savers</h2><div class="wtop"><b>${n} <span class="mu" style="font:inherit;font-size:16px">of ${g} today</span></b>${tag}</div>
+ <div class="bar${ov?' ov':''}"><i style="width:${g?Math.min(100,Math.round(n/g*100)):n?100:0}%"></i></div>
+ <div class="glasses">${Array.from({length:k},(_,i)=>`<button class="${i<n?'f':''}" data-a="candy" data-n="${i+1}" aria-label="${i+1} Life Saver${i?'s':''}">${LIFESAVER(i<n&&FLAVORS[i%FLAVORS.length])}</button>`).join('')}</div>
+ <div class="row"><button class="g bd" data-a="cSub" ${n?'':'disabled'}>Remove one</button><button data-a="cAdd" style="flex:1">Ate one</button></div></div>`}
+
 // Today's doses to tick off. A dose turns "Due" once its time has passed.
 function medsCard(){const ds=doses();
  if(!ds.length)return `<div class="card"><h2>Medications</h2><p class="mu" style="margin:0 0 10px">Add your medications and their times, then tick each dose off here.</p><button class="g bd" data-a="tab" data-id="meds">Add a medication</button></div>`;
@@ -620,7 +637,7 @@ function vHabits(){
 
 function vToday(){const ds=doses(),dn=ds.filter(x=>x.at).length;
  return hello()+(S.set.welcome?welcome():'')+bkNag()+
- (ds.length?`<div class="pcb"><span>Doses taken today</span><b>${dn} of ${ds.length}</b></div>`:`<div class="pcb"><span>Today</span><b>${longDate(tdy())}</b></div>`)+medsCard()+habitsCard()+waterCard()}
+ (ds.length?`<div class="pcb"><span>Doses taken today</span><b>${dn} of ${ds.length}</b></div>`:`<div class="pcb"><span>Today</span><b>${longDate(tdy())}</b></div>`)+medsCard()+habitsCard()+waterCard()+candyCard()}
 
 // Editor for one routine, shown under it in the list
 function editor(r,i){const P='routines.'+i;
@@ -688,7 +705,9 @@ function vMore(){
  <div class="sec" style="margin-top:12px">Body map</div><div class="seg qm">${[['m','Male'],['f','Female']].map(([v,l])=>`<button class="${S.body.sex==v?'on':''}" data-a="bodySex" data-v="${v}">${l}</button>`).join('')}</div>
  <div class="sec" style="margin-top:12px">Thoracic outlet syndrome (nerve type)</div><div class="seg qm">${[['0','Off'],['1','On']].map(([v,l])=>`<button class="${(S.body.tos?'1':'0')==v?'on':''}" data-a="tos" data-v="${v}">${l}</button>`).join('')}</div>
  <p class="mu" style="margin:4px 0 0;font-size:13px">Swaps in gentler neck and shoulder stretches with shorter holds. Only for TOS a doctor or physio has checked.</p>
- <div class="sec" style="margin-top:12px">Daily water goal</div><div class="row"><input type="number" min="1" max="24" step="1" inputmode="numeric" value="${esc(S.set.water)}" data-a="wGoal"><span class="mu">glasses a day</span></div></div>
+ <div class="sec" style="margin-top:12px">Daily water goal</div><div class="row"><input type="number" min="1" max="24" step="1" inputmode="numeric" value="${esc(S.set.water)}" data-a="wGoal"><span class="mu">glasses a day</span></div>
+ <div class="sec" style="margin-top:12px">Daily Life Savers limit</div><div class="row"><input type="number" min="0" max="24" step="1" inputmode="numeric" value="${esc(S.set.candy)}" data-a="cLimit"><span class="mu">pieces a day</span></div>
+ <p class="mu" style="margin:4px 0 0;font-size:13px">Each hard Life Saver is about 15 calories and 3 g of sugar.</p></div>
  ${window.Push?Push.view():''}
  ${window.CloudSync?CloudSync.view():''}
  <div class="card"><h2>Storage and problems</h2>${window.Guard?Guard.view():''}</div>
@@ -772,6 +791,9 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
 // Set today's glasses; a toast and a buzz when you first reach the goal
 function setWater(n){const t=tdy(),was=water(),g=num(S.set.water);n=Math.max(0,Math.min(99,n));if(n)S.water[t]=n;else delete S.water[t];save();R();
  if(was<g&&n>=g)toast('Done! You reached your water goal');else window.Feedback&&Feedback.hap('tick')}
+// Set today's Life Savers; a heads-up when you first reach the limit
+function setCandy(n){const t=tdy(),was=candy(),g=num(S.set.candy);n=Math.max(0,Math.min(99,n));if(n)S.candy[t]=n;else delete S.candy[t];save();R();
+ if(n>was&&was<g&&n>=g)toast('That’s your Life Savers limit for today');else window.Feedback&&Feedback.hap('tick')}
 function bkFile(){const n=new Date(),p=x=>String(x).padStart(2,'0'),d=iso(n),t=p(n.getHours())+'-'+p(n.getMinutes());return new File([JSON.stringify({app:LS,exported:n.toISOString(),exportedLocal:d+' '+t.replace('-',':'),data:S},null,1)],APP_NAME.toLowerCase().replace(/\s+/g,'-')+'-backup-'+d+'_'+t+'.json',{type:'application/json'})}
 function exportData(){flush();const f=bkFile(),u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);markBk()}
 async function shareData(){flush();const f=bkFile();try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:APP_NAME+' Backup'});markBk()}else{exportData();alert('Sharing files is not supported here, so the backup was downloaded instead.')}}catch(e){if(e&&e.name!=='AbortError')exportData()}}
@@ -820,6 +842,9 @@ const ACT={
  // water
  glass:d=>setWater(+d.n==water()?+d.n-1:+d.n), wAdd:()=>setWater(water()+1), wSub:()=>setWater(water()-1),
  wGoal:(d,el)=>{S.set.water=Math.max(1,Math.min(24,Math.round(num(el.value))||8));save();R();toast('Saved your water goal')},
+ // Life Savers
+ candy:d=>setCandy(+d.n==candy()?+d.n-1:+d.n), cAdd:()=>setCandy(candy()+1), cSub:()=>setCandy(candy()-1),
+ cLimit:(d,el)=>{const v=Math.round(num(el.value));S.set.candy=el.value.trim()!==''&&v>=0?Math.min(24,v):CANDY_LIMIT;save();R();toast('Saved your Life Savers limit')},
  // settings
  share:shareData, export:exportData, pickFile:()=>document.getElementById('bkf').click(),
  importFile:(d,el)=>importFile(el),

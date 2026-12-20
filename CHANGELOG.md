@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.16.0 (2026-12-20)
+- A Life Savers card on **Today**, under Water: tap a candy for each one you eat. It counts against a daily limit (4 unless you change it under **Settings > Daily Life Savers limit**), tells you how many you have left, gives you a heads-up when you reach the limit, and turns orange if you go over.
+
 ## 0.15.0 (2026-12-19)
 - Every body part now has three stretches instead of one, each with a hold time, how many reps, and a short how-to. The part's panel shows Up next, the one you've gone longest without, so you rotate through them instead of doing the same stretch every time.
 - The timer now walks you through each side and each rep: left, right, left, right, with a few seconds to switch. Quick drills like chin tucks and finger fans do all their reps on one side before switching, and the tendon glide calls out each hand shape.

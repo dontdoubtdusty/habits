@@ -1,6 +1,6 @@
 # Checkup results
 
-Procedure: root `claude/checkup.md`. Bench: `node suite/claude/bench.js habits` (headless Edge; shared by all Big apps). Save check: `node suite/claude/check-unreadable.js`. App checks: `check-habits.js`, `check-rotation.js` and `check-stretches.js` take `<habits folder> <empty output folder>`.
+Procedure: root `claude/checkup.md`. Bench: `node suite/claude/bench.js habits` (headless Edge; shared by all Big apps). Save check: `node suite/claude/check-unreadable.js`. App checks: `check-habits.js`, `check-rotation.js`, `check-stretches.js` and `check-candy.js` take `<habits folder> <empty output folder>`.
 
 ## Baseline (2026-12-19, v0.14.0; previous run 2026-12-07 at v0.7.6 in brackets)
 | Number | Value |

@@ -2,6 +2,8 @@
 
 ## Doing
 ## Needs testing
+- **Life Savers** [Today]: built in 0.16.0. Card under Water: tap a candy per one eaten (five flavor colors), "X of 4 today" with a left / At your limit / over tag, a toast on reaching the limit, orange bar and tag past it; limit under Settings (0-24, default 4).
+  - [ ] Owner's check on the phone: the candies look like Life Savers; tapping and taking one back feel easy; reaching 4 gives the heads-up; going over looks clearly orange without feeling like a scolding.
 - **Healthy habits** [High, Habits]: built in 0.13.0. Habits card on Today between Medications and Water: each habit with its "After ..." line, a tick for today, 7 dots and "X of the last 7 days" (a new habit counts only the days since it was added), welcome back on the first tick after a missed day; since 0.14.0 a Habits tab (4th) holds editing (change, drag to reorder, delete with Undo, add), each habit's last 4 weeks, and a How habits work card; the pencil on Today opens it. Starts with Read (after my morning coffee) and Screen break (after I eat dinner).
   - [ ] Owner's check on the phone: the Habits tab is easy to find and edit on; the two starting habits read right; ticking and unticking feel easy; after a week the dots and count match what you did; skip a day once and the next tick says welcome back.
 - **Rotation round 2** [High, Stretch tracker]: built in 0.12.0. Selected part filled deep purple; due parts folded into one summary row with Show/Hide; a baseline stretch per part (name, seconds, how-to, editable under "Edit this stretch"); Start plays it in the player and finishing marks the part done and logs it under Recently.

@@ -43,7 +43,7 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
   await put(v4);
   const m = await ev(`({v:S.v,hips:${P("hips")},neck:${P("neck")}.sts.map(x=>x.n),hands:${P("hands")},feet:${P("feet")}.sts.length,n:Object.keys(S.body.parts).length,tos:S.body.tos})`);
   console.log("  migrated hips:", JSON.stringify(m.hips.sts.map(x => [x.n, x.s, x.r, x.sd, x.m])));
-  ok(m.v === 5 && m.n === 14 && m.tos === 0, "v4 save migrates to v5 with 14 parts, TOS off");
+  ok(m.v >= 5 && m.n === 14 && m.tos === 0, "v4 save migrates to v5 with 14 parts, TOS off");
   ok(m.hips.every === 5 && m.hips.last === "2026-12-15" && !("st" in m.hips), "hips keeps its frequency and last date; the old single stretch is gone");
   ok(m.hips.sts.length === 4 && m.hips.sts[0].n === "My lunge" && m.hips.sts[0].s === 50 && m.hips.sts[0].r === 1 && m.hips.sts[0].sd === 0 && m.hips.sts[0].how === "Mine.", "an edited stretch stays first and plays as before (one 50 s hold), then the 3 starters");
   ok(m.neck.join("|") === "Side tilt|Chin tuck|Look over your shoulder|Scalene stretch", "an unedited stretch is replaced by the starters");
