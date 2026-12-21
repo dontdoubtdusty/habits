@@ -16,12 +16,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===== Theme ===== */
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light;--bg:#f4f8fd;--card:#fff;--fld:#e9f1fc;--tx:#121f35;--mu:#566686;--ac:#3d4651;--bd:#d9e7fa;--neg:#e8295b;--wn:#f08c00;--pc:#1d68d3;--pc2:#4a9bff;--pt:var(--tB);--brand:#1d68d3;--gl:10%;--tst:#121f35;--sh:0 1px 2px rgba(20,50,110,.05),0 10px 24px -14px rgba(20,50,110,.22);--fast:.16s;--fd:'Fredoka','Nunito',system-ui,sans-serif;--bounce:cubic-bezier(.34,1.56,.64,1)}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#131821;--card:#1c222e;--fld:#252d3c;--tx:#f2f6fd;--mu:#8696b6;--ac:#c9d1da;--bd:#2e384c;--neg:#ff5c85;--wn:#ffb020;--brand:#4a9bff;--sh:0 10px 24px -16px rgba(0,0,0,.7);--gl:20%;--tst:#2e384c}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light;--bg:#f4f8fd;--card:#fff;--fld:#e9f1fc;--tx:#121f35;--mu:#566686;--ac:#3d4651;--bd:#d9e7fa;--neg:#e8295b;--wn:#f08c00;--wnt:#9a4f00;--pc:#1d68d3;--pc2:#4a9bff;--pt:var(--tB);--brand:#1d68d3;--gl:10%;--tst:#121f35;--sh:0 1px 2px rgba(20,50,110,.05),0 10px 24px -14px rgba(20,50,110,.22);--fast:.16s;--fd:'Fredoka','Nunito',system-ui,sans-serif;--bounce:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#131821;--card:#1c222e;--fld:#252d3c;--tx:#f2f6fd;--mu:#8696b6;--ac:#c9d1da;--bd:#2e384c;--neg:#ff5c85;--wn:#ffb020;--wnt:#ffb020;--brand:#4a9bff;--sh:0 10px 24px -16px rgba(0,0,0,.7);--gl:20%;--tst:#2e384c}
 /* Big apps palette block: copied whole from claude/kit/mobile/big-apps-colors.md in the GitHub root */
 :root{--hR:#ca2c37;--hO:#ac570d;--hY:#7a5a00;--hG:#007e2c;--hB:#1d68d3;--hV:#7b2ff0;--sR:#ff6b6b;--sO:#ffa24a;--sY:#ffd43b;--sG:#2fd36b;--sB:#4a9bff;--sV:#a66bff;--dn:#3d4651;--fr:#3d4651;--fh:#ffffff;--tR:#ca2c37;--tO:#ac570d;--tY:#7a5a00;--tG:#007e2c;--tB:#1d68d3;--tV:#7b2ff0}
 :root[data-theme="dark"]{--dn:#c9d1da;--fr:#c9d1da;--fh:#171b20;--tR:#ff6b6b;--tO:#ffa24a;--tY:#ffd43b;--tG:#2fd36b;--tB:#4a9bff;--tV:#a66bff}
 :focus-visible{outline:2px solid var(--fr)!important;outline-offset:2px;box-shadow:0 0 0 2px var(--fh)!important}
+/* Date and time boxes: focus sits on a part inside the box, so :focus-visible never matches; ring the box on any focus */
+input[type=date]:focus,input[type=time]:focus{outline:2px solid var(--fr)!important;outline-offset:2px;box-shadow:0 0 0 2px var(--fh)!important}
 :root[data-theme="dark"] .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),var(--sh)}
 
 /* ===== Base ===== */
@@ -126,11 +128,12 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .dose.dn .nm b{opacity:.55;text-decoration:line-through}
 .hwk{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:13px}.hdots{display:flex;gap:4px;flex:none}.hdots i{width:9px;height:9px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--mu) 60%,transparent)}.hdots i.y{background:var(--pc);border-color:var(--pc)}.hdots i.o{opacity:.25}
 .hed{padding:8px 0;border-top:1px solid var(--bd)}.hed:first-of-type{border-top:0;padding-top:0}.hed .row>span.mu{width:44px;margin-left:18px}.hed .row input[type=text]{flex:1}.hhist{display:flex;align-items:center;gap:10px;margin:6px 0 2px 18px;font-size:13px}.hdots.h28{display:grid;grid-template-columns:repeat(7,9px);gap:4px;flex:none}
-.newh{display:grid;gap:8px;margin-top:10px}.hh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:-8px;margin-bottom:2px}.hh button{font:600 15px/1 var(--fb,inherit)}.tag.due{color:var(--wn);background:color-mix(in srgb,var(--wn) 14%,transparent)}
+.newh{display:grid;gap:8px;margin-top:10px}.hh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:-8px;margin-bottom:2px}.hh button{font:600 15px/1 var(--fb,inherit)}.tag.due{color:var(--wnt);background:color-mix(in srgb,var(--wn) 14%,transparent)}
 .med{padding:10px 0;border-top:1px solid var(--bd)}.med:first-of-type{border-top:0;padding-top:0}
 .med>.row:first-child input[type=text]{font-weight:700}
 .times{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.times span{display:flex;align-items:center;background:var(--fld);border-radius:12px;padding-right:2px}
 .times input[type=time]{width:auto;background:transparent;padding:6px 4px 6px 10px}.times button.x{padding:6px}
+button.x[data-a="del"]{min-width:48px;min-height:48px;display:inline-grid;place-items:center}
 .newmed{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.newmed input[type=text]:first-child{grid-column:1/-1}
 
 /* ===== Routines ===== */
@@ -170,7 +173,7 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .glasses{display:flex;flex-wrap:wrap;gap:2px;margin:10px -4px 4px}
 .glasses button{background:none;box-shadow:none;color:var(--pt);padding:4px;border-radius:10px}
 .glasses button svg{display:block;transition:transform .25s var(--bounce)}.glasses button.f svg{transform:scale(1.06)}
-.glasses button:not(.f){color:color-mix(in srgb,var(--mu) 55%,transparent)}
+.glasses button:not(.f){color:var(--mu)}
 /* Life Savers: a daily limit, so going over turns the bar and tag warning orange */
 .tag.cd{font-size:12px}:root{--cof:#7a4a2b}:root[data-theme="dark"]{--cof:#c48b5c}.glasses.coffee button.f{color:var(--cof)}
 /* Settings: a tracker card's on/off row with an icon preview, and its goal or limit under it */
@@ -180,7 +183,7 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .trk .pv.water{color:var(--pt)}.trk .pv.coffee{color:var(--cof)}
 .trkset{margin:0 0 10px 108px}
 @media(max-width:380px){.trkset{margin-left:0}}
-.trknote{margin:10px 0 0;font-size:13px}.bar.ov i{background:var(--wn)}.tag.ov{color:var(--wn);background:color-mix(in srgb,var(--wn) 14%,transparent)}
+.trknote{margin:10px 0 0;font-size:13px}.bar.ov i{background:var(--wn)}.tag.ov{color:var(--wnt);background:color-mix(in srgb,var(--wn) 14%,transparent)}
 
 /* ===== Body map (stretch rotation) ===== */
 .bms{display:flex;gap:4px;justify-content:center}.bms figure{margin:0;flex:0 1 150px;text-align:center}.bms figcaption{font:600 13px var(--fd);color:var(--mu)}
@@ -193,7 +196,7 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .bm .bp[data-s="over"]{fill:var(--wn)}
 /* The selected part: one solid deep purple, used for nothing else in the app */
 :root{--sel:#6a1b9a}:root[data-theme="dark"]{--sel:#a45cf0}
-.bm .bp.sel,.bm .bp.sel[data-s]{fill:var(--sel)}
+.bm .bp.sel,.bm .bp.sel[data-s]{fill:var(--sel);stroke:var(--tx);stroke-width:3}
 .bm .bp:focus-visible{stroke:var(--tx);stroke-width:2.2}
 .bm .hit{fill:transparent;stroke:none;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}.bm .hit:focus-visible{stroke:var(--tx);stroke-width:2.2}
 .dsum{display:flex;align-items:center;gap:8px;margin-top:10px;padding:4px 4px 4px 12px;border-radius:14px;background:var(--fld)}
@@ -224,7 +227,7 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .bpp{margin-top:10px;padding:12px;border-radius:14px;background:var(--fld)}
 .bpp .hd{display:flex;align-items:center;gap:8px;margin-bottom:2px}.bpp .hd b{font:600 18px/1.2 var(--fd);flex:1}
 .bpp label{display:flex;align-items:center;gap:10px;margin:8px 0}.bpp select{flex:1}
-.bpp .tag.due{background:color-mix(in srgb,var(--pc) 16%,transparent);color:var(--pt)}.bpp .tag.over{background:color-mix(in srgb,var(--wn) 18%,transparent);color:var(--wn)}
+.bpp .tag.due{background:color-mix(in srgb,var(--pc) 16%,transparent);color:var(--pt)}.bpp .tag.over{background:color-mix(in srgb,var(--wn) 18%,transparent);color:var(--wnt)}
 
 @media(prefers-reduced-motion:reduce){*,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
@@ -241,7 +244,7 @@ nav button{font-size:12px}
 .ext,.rt .go{width:48px;height:48px}
 .glasses{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:4px}
 .glasses button{width:48px;height:48px;display:grid;place-items:center}
-</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1f6fe0"/><circle cx="16" cy="16" r="12.2" fill="#dcebff"/><circle cx="16" cy="16" r="10.6" fill="#4a9bff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#dcebff" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#dcebff"/></svg><span><span class="jz">Big Healthy</span> Habits <span class="ver">v0.18.1</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="toast" role="status" aria-live="polite"></div><div id="play" hidden></div><div id="dlg" hidden></div>
+</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1f6fe0"/><circle cx="16" cy="16" r="12.2" fill="#dcebff"/><circle cx="16" cy="16" r="10.6" fill="#4a9bff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#dcebff" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#dcebff"/></svg><span><span class="jz">Big Healthy</span> Habits <span class="ver">v0.19.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="toast" role="status" aria-live="polite"></div><div id="play" hidden></div><div id="dlg" hidden></div>
 <script src="guard.js"></script>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
@@ -933,13 +936,16 @@ const themeOf=th=>th=='system'?(DARK.matches?'dark':'light'):th=='daynight'?(isN
 let DNT=0;function dnTimer(){clearTimeout(DNT);if(S.set.theme!='daynight')return;const n=new Date(),t=new Date(n),h=n.getHours();t.setHours(h<6?6:h<18?18:30,0,1,0);DNT=setTimeout(R,t-n)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S)R()});   // timers pause while the phone sleeps
 let RK='';
+// Redraw. The control that had focus gets it back afterwards, found by its id or its data- attributes.
 function R(){const de=document.documentElement;de.dataset.theme=themeOf(S.set.theme||'system');dnTimer();
+ const f=document.activeElement,fk=f&&f!=document.body?(f.id?'#'+CSS.escape(f.id):[...f.attributes].filter(a=>a.name.startsWith('data-')&&a.name!='data-s').map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join('')):'';
  const c=TC[T]||TC.today;de.style.setProperty('--pc',c[0]);de.style.setProperty('--pc2',c[1]);
  const key=T,full=key!==RK;RK=key;
  patch(APP(),(T=='more'?SETTINGS:TABS.find(t=>t[0]==T))[2](),full);
  document.getElementById('gear').classList.toggle('on',T=='more');
  patch(document.getElementById('nav'),`<i class="hl" aria-hidden="true"></i>${TABS.map(t=>`<button class="${T==t[0]?'on':''}"${T==t[0]?' aria-current="page"':''} style="--tc:${TC[t[0]][0]}" data-a="tab" data-id="${t[0]}"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[t[0]]}</svg><span>${t[1]}</span></button>`).join('')}`);
- placeHL(T);navSync()}
+ placeHL(T);navSync();
+ if(fk&&!document.body.contains(f)){const n=document.querySelector(fk);n&&n.focus()}}
 // ---- Nav highlight: a pill behind the active tab's icon that glides between tabs ----
 function hlBox(id){const nav=document.getElementById('nav'),b=nav.querySelector(`button[data-id="${id}"]`);if(!b)return null;const n=nav.getBoundingClientRect(),br=b.getBoundingClientRect(),ic=b.querySelector('.ni'),r=ic?ic.getBoundingClientRect():br;
  const w=Math.min(48,br.width-4),h=30,cx=r.left+r.width/2-n.left,cy=r.top+r.height/2-n.top;return {x:cx-w/2,y:cy-h/2,w,h,c:TC[id][0]}}

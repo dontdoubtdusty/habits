@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.19.0 (2026-12-21)
+- Time and date boxes (like a med's time) show the focus ring when you reach them with the keyboard.
+- The orange Due, Overdue and Over tags use a darker orange for their words in light mode, so they are easy to read.
+- Empty water glasses, coffee cups and candies are drawn in a clear gray instead of a faint one.
+- The body part you pick on the map gets a thick outline, so it stands apart from the parts that are due even for color-blind eyes.
+- The Delete buttons on habits and medications are bigger to tap (48 by 48).
+- With a keyboard, ticking a dose or a habit keeps your place instead of jumping to the top.
+
 ## 0.18.1 (2026-12-21)
 - Colors follow the new color bible rules: buttons and the dose bar are flat blue Ink (white text passes, 4.76:1 and up), no gradient to the light end.
 - Blue headings, tags, dose times and water marks use the text tone: Ink in light mode, Soft in dark (was Ink on dark, 3.02:1).
