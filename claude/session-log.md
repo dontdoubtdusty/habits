@@ -1,6 +1,7 @@
 # Session log
 
 ## Open reminders
+- [S] Phone-test the Connie fixes (board, Needs testing): step 3 done and pushed 2026-12-21.
 - Four phone checks (board, Needs testing): 0.11 rotation, 0.12 rotation round 2, 0.14 habits, 0.15 own stretches per part (hands and feet taps, Up next, timer sides and reps, TOS); plus the 0.14.1-0.14.2 neck.
 - Hands are tapped through zones about 30x62 px each (app-check measures both hands as one 150x62 box, so it does not flag them); widen only if the owner finds them hard to hit.
 
@@ -20,4 +21,5 @@
 | 11 | 2026-12-20 | 0.18.0 | Color build 0.18.0: blue colors from the color bible, graphite done; deep purple selection kept (check-rotation). Checks pass. | Owner reviews the new colors; commit and push the color build only when asked; then the Android widgets plan (Contrast Connie helps). |
 | 12 | 2026-12-20 | 0.18.0 | Contrast Connie on the color build: claude/playtests/2026-12-20-contrast-connie-colors.md, CONNIE CAN PLAY (new: Selected and Due alike in dark under deuteranopia); findings on the board in order. Color build 0.18.0 committed and pushed (c91ad6a); new icon installed on the phone. | Next session: fix the Connie findings in order (root board card): color bible rules first, rebuild, then this board's Connie cards top down. |
 | 13 | 2026-12-21 | 0.18.1 | Leaders comparison (all five pillars, speed, coding tricks) covered this app; Catch Up App Upgrade Plan card added to its board with its lines. No app code changed. | Owner decides the rest of the plan's lines (root claude/kit/mobile/catch-up-app-upgrade-plan.md); build approved ones heaviest first after the Connie fixes. |
+| 14 | 2026-12-21 | 0.19.0 | Connie step 3 follow-up: date and time boxes get the shared focus ring (folded into 0.19.0). Committed and pushed. | Owner tests the Connie fixes card on the phone (Needs testing); then the Catch Up plan decision rounds |
 | 13 | 2026-12-21 | 0.18.1 | Connie color fixes 0.18.1: flat Ink buttons, text tones, shared focus ring. a11y-check 0 text (was 2 kinds), 1 focus (time field, the browser's own mark on the clock button, which the tool can't measure); app-check --gate PASS (Delete 30x48, known). |
