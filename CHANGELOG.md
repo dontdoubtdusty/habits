@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.1 (2026-12-21)
+- Colors follow the new color bible rules: buttons and the dose bar are flat blue Ink (white text passes, 4.76:1 and up), no gradient to the light end.
+- Blue headings, tags, dose times and water marks use the text tone: Ink in light mode, Soft in dark (was Ink on dark, 3.02:1).
+- One shared two-tone focus ring (dark outline plus light halo) replaces the app's own rings and field glows, so it shows on every background.
+
 ## 0.18.0 (2026-12-20)
 - Big Healthy is blue now, its own color in the Big apps rainbow: logo, wordmark, tabs, buttons, background and the home screen icon.
 - Done marks are graphite, the same "done" color in every Big app.
