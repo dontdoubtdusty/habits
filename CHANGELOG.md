@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.21.0 (2026-12-21)
+- Dose notifications have a **Snooze 15 min** button next to Taken. The alert comes back 15 minutes later with the doses at that time you still haven't ticked; if you tick them all in the meantime, it stays quiet. With no connection, the alert stays so you don't lose it.
+- Doses and water you log from the Big Juicy Suite's Home card show up here too, even if Big Healthy was already open in the background. Before, an open Big Healthy could save its older copy over them.
+
 ## 0.20.0 (2026-12-21)
 - Pills left: give a medication the number of pills you have (Meds tab, under its times) and how many you take per dose. Each dose you tick takes them off, and unticking puts them back.
 - When a medication is down to about 5 days of pills, its dose on Today and its entry on Meds say "Refill soon", with how many are left and how many days that lasts. You also get a one-time note when you tick the dose that tips it into low.

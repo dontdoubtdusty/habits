@@ -12,18 +12,33 @@ self.addEventListener('fetch',e=>{
 
 // Push notifications (sent by the notify-functions Cloud Function through Firebase Cloud Messaging)
 // renotify: a new push with the same tag as one still in the tray (yesterday's, say) buzzes again instead of swapping in silently
+// A dose alert (tag 'dose-08:00') gets a Taken button; it remembers the time of day and the date it arrived. When the
+// server sends its snooze key and secret, it also gets Snooze 15 min (Chrome shows at most two buttons), which asks the
+// server to send that time's doses again, minus any taken meanwhile.
+const SNOOZE_URL='https://us-central1-big-juicy-apps.cloudfunctions.net/snooze';
+function show(d,day){
+  const dose=/^dose-(\d\d:\d\d)$/.exec(d.tag||''),acts=dose?[{action:'taken',title:'Taken'}]:[];
+  if(dose&&d.key&&d.tok&&d.uid)acts.push({action:'snooze',title:'Snooze 15 min'});
+  return self.registration.showNotification(d.title||'Big Healthy',{body:d.body||'',tag:d.tag||undefined,renotify:!!d.tag,icon:'icon-192.png',badge:'badge.png',
+    actions:acts,data:{url:'./',taken:dose?dose[1]:'',d:day,p:d}});
+}
 self.addEventListener('push',e=>{
   let p={};try{p=e.data?e.data.json():{}}catch(x){}
-  const d=p.data||p.notification||p;
-  // A dose alert (tag 'dose-08:00') gets a Taken button; it remembers the time of day and the date it arrived
-  const dose=/^dose-(\d\d:\d\d)$/.exec(d.tag||''),n=new Date(),day=new Date(n.getTime()-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-  e.waitUntil(self.registration.showNotification(d.title||'Big Healthy',{body:d.body||'',tag:d.tag||undefined,renotify:!!d.tag,icon:'icon-192.png',badge:'badge.png',
-    actions:dose?[{action:'taken',title:'Taken'}]:[],data:{url:'./',taken:dose?dose[1]:'',d:day}}));
+  const n=new Date(),day=new Date(n.getTime()-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  e.waitUntil(show(p.data||p.notification||p,day));
 });
 // Tapping the alert opens the app; tapping Taken also logs that time's doses (a message to an open app, or a link for a new one)
 self.addEventListener('notificationclick',e=>{
   e.notification.close();
   const x=e.notification.data||{},tk=e.action==='taken'&&x.taken;
+  // Snooze: ask the server to send it again in 15 minutes. No connection: show it again so it isn't lost.
+  if(e.action==='snooze'){
+    const d=x.p||{};
+    e.waitUntil(fetch(SNOOZE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:d.uid,a:'habits',k:d.key,s:d.tok,w:'snooze'})})
+      .then(r=>{if(!r.ok)throw r.status})
+      .catch(()=>show({...d,body:'Couldn\u2019t snooze (no connection?): '+(d.body||'')},x.d)));
+    return;
+  }
   e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{
     for(const c of l){if('focus' in c){if(tk)c.postMessage({taken:x.taken,d:x.d});return c.focus()}}
     return clients.openWindow(tk?'./?taken='+encodeURIComponent(x.taken)+'&d='+x.d:'./');
