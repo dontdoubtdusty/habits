@@ -183,7 +183,7 @@ button.x[data-a="del"]{min-width:48px;min-height:48px;display:inline-grid;place-
 .trk .pv.water{color:var(--pt)}.trk .pv.coffee{color:var(--cof)}
 .trkset{margin:0 0 10px 108px}
 @media(max-width:380px){.trkset{margin-left:0}}
-.trknote{margin:10px 0 0;font-size:13px}.bar.ov i{background:var(--wn)}.tag.ov{color:var(--wnt);background:color-mix(in srgb,var(--wn) 14%,transparent)}
+.trknote{margin:10px 0 0;font-size:13px}.plow{display:block;color:var(--wnt);font-size:13px;font-weight:700}.pills{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 0 24px}.pills label{display:flex;align-items:center;gap:6px}.pills input{width:96px;padding:7px 8px}.pills input[data-a=pillsPer]{width:64px}.pnote{margin:4px 0 0 24px;font-size:13px}.bar.ov i{background:var(--wn)}.tag.ov{color:var(--wnt);background:color-mix(in srgb,var(--wn) 14%,transparent)}
 
 /* ===== Body map (stretch rotation) ===== */
 .bms{display:flex;gap:4px;justify-content:center}.bms figure{margin:0;flex:0 1 150px;text-align:center}.bms figcaption{font:600 13px var(--fd);color:var(--mu)}
@@ -244,7 +244,7 @@ nav button{font-size:12px}
 .ext,.rt .go{width:48px;height:48px}
 .glasses{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:4px}
 .glasses button{width:48px;height:48px;display:grid;place-items:center}
-</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1f6fe0"/><circle cx="16" cy="16" r="12.2" fill="#dcebff"/><circle cx="16" cy="16" r="10.6" fill="#4a9bff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#dcebff" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#dcebff"/></svg><span><span class="jz">Big Healthy</span> Habits <span class="ver">v0.19.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="toast" role="status" aria-live="polite"></div><div id="play" hidden></div><div id="dlg" hidden></div>
+</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1f6fe0"/><circle cx="16" cy="16" r="12.2" fill="#dcebff"/><circle cx="16" cy="16" r="10.6" fill="#4a9bff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#dcebff" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#dcebff"/></svg><span><span class="jz">Big Healthy</span> Habits <span class="ver">v0.20.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="toast" role="status" aria-live="polite"></div><div id="play" hidden></div><div id="dlg" hidden></div>
 <script src="guard.js"></script>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
@@ -506,6 +506,8 @@ const MIGRATIONS=[
  //  set.show: {water, coffee, candy}: 1 shows the card on Today (a save from before this keeps all three on; a new install starts with Water only)
  S=>{const sh=S.set.show&&typeof S.set.show=='object'&&!Array.isArray(S.set.show)?S.set.show:{water:1,coffee:1,candy:1};
   S.set.show={water:sh.water?1:0,coffee:sh.coffee?1:0,candy:sh.candy?1:0};if(!S.coffee||typeof S.coffee!='object'||Array.isArray(S.coffee))S.coffee={};const c=S.set.coffee,l=Math.round(Number(c));S.set.coffee=c!=null&&c!==''&&l>=0?Math.min(24,l):COFFEE_LIMIT},
+ // v8: pills left. meds[].left: pills on hand (null = not counting), meds[].per: pills per dose (default 1)
+ S=>{S.meds.forEach(m=>{const l=m.left;m.left=l!=null&&l!==''&&isFinite(+l)&&+l>=0?Math.round(+l):null;m.per=+m.per>0?+m.per:1})},
 ];
 // One starter stretch from the STR table, as saved
 function starter([n,s,r,sd,m,how,x]){const o={id:uid('x'),n,s,r,sd,m,how,last:null,prev:null};if(x&&x.t)o.t=x.t;if(x&&x.sub)o.sub=[...x.sub];return o}
@@ -546,6 +548,10 @@ const today=key=>num(S[key][tdy()]);   // today's count on a daily-limit card ('
 // Today's doses, earliest first: one per medication per time of day
 const doses=()=>{const tk=S.taken[tdy()]||{},now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
  return S.meds.flatMap(m=>[...new Set(m.times.filter(Boolean))].map(t=>({m,t,k:m.id+'@'+t,at:tk[m.id+'@'+t],due:t<=hm}))).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0)};
+// Pills left for one med: null when not counting, else {left, days: whole days it lasts at its doses a day, low: a few days or fewer}
+const LOW_DAYS=5;
+const pills=m=>{if(m.left==null)return null;const a=Math.max(1,new Set(m.times.filter(Boolean)).size)*(m.per||1),days=Math.floor(m.left/a);return {left:m.left,days,low:days<=LOW_DAYS}};
+const pillsText=p=>p.left<=0?'Out of pills':p.days<1?p.left+' left, not enough for a day':p.left+' left, about '+p.days+' day'+(p.days==1?'':'s');
 const tm=t=>!t?'':new Date('2000-01-01T'+t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});   // '08:00' -> '8:00 AM'
 const clockOf=ms=>new Date(ms).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 const fmt=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);   // 75 -> '1:15'
@@ -644,9 +650,9 @@ function limitCard(key){const L=LIMS[key],n=today(key),g=Math.max(0,num(S.set[ke
  <div class="row"><button class="g bd" data-a="${L.a[2]}" ${n?'':'disabled'}>Remove one</button><button data-a="${L.a[1]}" style="flex:1">${L.add}</button></div>${L.note?`<p class="mu trknote">${L.note}</p>`:''}</div>`}
 
 // Today's doses to tick off. A dose turns "Due" once its time has passed.
-function medsCard(){const ds=doses();
+function medsCard(){const ds=doses(),seen=new Set();   // seen: a med's Refill soon shows on its first dose of the day only
  if(!ds.length)return `<div class="card"><h2>Medications</h2><p class="mu" style="margin:0 0 10px">Add your medications and their times, then tick each dose off here.</p><button class="g bd" data-a="tab" data-id="meds">Add a medication</button></div>`;
- return `<div class="card"><h2>Medications</h2>${ds.map(x=>`<label class="dose${x.at?' dn':''}"><span class="tm">${tm(x.t)}</span><span class="nm"><b>${esc(x.m.n)}</b><span class="mu">${esc(x.m.dose||'')}${x.at?(x.m.dose?' · ':'')+'Taken '+clockOf(x.at):''}</span></span>${!x.at&&x.due?'<span class="tag due">Due</span>':''}<input type="checkbox" ${x.at?'checked':''} data-a="dose" data-k="${esc(x.k)}" aria-label="Taken"></label>`).join('')}</div>`}
+ return `<div class="card"><h2>Medications</h2>${ds.map(x=>`<label class="dose${x.at?' dn':''}"><span class="tm">${tm(x.t)}</span><span class="nm"><b>${esc(x.m.n)}</b><span class="mu">${esc(x.m.dose||'')}${x.at?(x.m.dose?' · ':'')+'Taken '+clockOf(x.at):''}</span>${(p=>p&&p.low&&!seen.has(x.m.id)&&seen.add(x.m.id)?`<span class="plow">Refill soon: ${pillsText(p)}</span>`:'')(pills(x.m))}</span>${!x.at&&x.due?'<span class="tag due">Due</span>':''}<input type="checkbox" ${x.at?'checked':''} data-a="dose" data-k="${esc(x.k)}" aria-label="Taken"></label>`).join('')}</div>`}
 
 // Today's habits: tick each one off once a day; the dots show the last 7 days. Adding and editing are on the Habits tab.
 function habitsCard(){const hs=S.habits;
@@ -722,10 +728,12 @@ function vMove(){const recent=S.log.slice(-5).reverse();
 function vMeds(){
  return `<div class="card"><h2>Your medications</h2>${S.meds.map((m,i)=>`<div class="med" data-dl="meds" data-di="${i}"><div class="row ed">${DH}${I('meds.'+i+'.n')}${X('meds',i)}</div>
   <div class="row ed"><span class="mu" style="width:16px"></span>${I('meds.'+i+'.dose').replace('<input','<input placeholder="Add a dose"')}</div>
-  <div class="times" style="margin-left:24px">${m.times.map((t,j)=>`<span><input type="time" value="${esc(t)}" data-p="meds.${i}.times.${j}" data-t="s" aria-label="Time">${m.times.length>1?`<button class="x" data-a="timeDel" data-i="${i}" data-j="${j}" aria-label="Remove this time">${ICX}</button>`:''}</span>`).join('')}<button class="g" data-a="timeAdd" data-i="${i}">Add a time</button></div></div>`).join('')||'<p class="mu" style="margin:0">Nothing here yet. Add your first one below.</p>'}
+  <div class="times" style="margin-left:24px">${m.times.map((t,j)=>`<span><input type="time" value="${esc(t)}" data-p="meds.${i}.times.${j}" data-t="s" aria-label="Time">${m.times.length>1?`<button class="x" data-a="timeDel" data-i="${i}" data-j="${j}" aria-label="Remove this time">${ICX}</button>`:''}</span>`).join('')}<button class="g" data-a="timeAdd" data-i="${i}">Add a time</button></div>
+  <div class="pills"><label><span class="mu">Pills left</span><input type="number" min="0" max="9999" step="1" inputmode="numeric" placeholder="Not set" value="${m.left==null?'':esc(m.left)}" data-a="pills" data-i="${i}"></label><label><input type="number" min="0.5" max="20" step="0.5" inputmode="decimal" value="${esc(m.per||1)}" data-a="pillsPer" data-i="${i}" aria-label="Pills per dose"><span class="mu">per dose</span></label></div>
+  ${(p=>p?`<p class="${p.low?'plow':'mu'} pnote">${p.low?'Refill soon: ':''}${pillsText(p)}</p>`:'')(pills(m))}</div>`).join('')||'<p class="mu" style="margin:0">Nothing here yet. Add your first one below.</p>'}
  <div class="newmed"><input id="mN" type="text" placeholder="Name, e.g. Vitamin D" enterkeyhint="next"><input id="mD" type="text" placeholder="Dose, e.g. 1 tablet"><input id="mT" type="time" value="08:00" aria-label="Time"></div>
  <button data-a="medAdd" style="width:100%;margin-top:10px">Add medication</button>${flash()}</div>
- <div class="card"><h2>About reminders</h2><p class="mu" style="margin:0">With notifications on (Settings &gt; Notifications), Big Healthy alerts you when a dose is due, even when the app is closed. A dose you’ve already ticked off won’t alert. If a dose really matters, keep a phone alarm too, because phones can delay or hold back notifications.</p></div>`}
+ <div class="card"><h2>About reminders</h2><p class="mu" style="margin:0">With notifications on (Settings &gt; Notifications), Big Healthy alerts you when a dose is due, even when the app is closed. A dose you’ve already ticked off won’t alert. Tap <b>Taken</b> on the alert to tick that time’s doses off without hunting for them. If a dose really matters, keep a phone alarm too, because phones can delay or hold back notifications.</p></div>`}
 
 // Settings: switch each Today tracker card on or off, with a preview of its icons; an "on" card shows its goal or limit under it
 const TRACKERS=[
@@ -756,7 +764,7 @@ function vMore(){
 // =====================================================================
 function addMed(){const n=document.getElementById('mN').value.trim(),dose=document.getElementById('mD').value.trim(),t=document.getElementById('mT').value||'08:00';
  if(!n){toast('Enter a name first');return}
- S.meds.push({id:uid('m'),n,dose,times:[t]});document.getElementById('mN').value='';document.getElementById('mD').value='';FL='Added “'+n+'”';save();R();FL=''}
+ S.meds.push({id:uid('m'),n,dose,times:[t],left:null,per:1});document.getElementById('mN').value='';document.getElementById('mD').value='';FL='Added “'+n+'”';save();R();FL=''}
 // Tick a habit off (or untick it) for today. The first one after a missed day gets a welcome back instead of a plain Done.
 function habitTick(id,on){const h=S.habits.find(x=>x.id==id);if(!h)return;const t=tdy();
  if(on){if(h.days.includes(t))return;const last=h.days[h.days.length-1],back=last&&daysSince(last)>=2;h.days.push(t);h.days.sort();if(h.days.length>400)h.days.splice(0,h.days.length-400);save();R();
@@ -768,7 +776,16 @@ function addHabit(){const n=document.getElementById('hN').value.trim(),a=documen
  S.habits.push({id:uid('h'),n,a,since:tdy(),days:[]});document.getElementById('hN').value='';document.getElementById('hA').value='';save();R();toast('Added “'+n+'”')}
 // Tick a dose off (or untick it) for today
 function takeDose(k,on){const t=tdy(),tk=S.taken[t]=S.taken[t]||{},m=S.meds.find(x=>k.startsWith(x.id+'@'));
- if(on){tk[k]=Date.now();save();R();toast('Logged'+(m?' '+m.n:''))}else{delete tk[k];if(!Object.keys(tk).length)delete S.taken[t];save();R();window.Feedback&&Feedback.hap('tick')}}
+ if(on){if(tk[k])return;tk[k]=Date.now();const was=m&&pills(m);if(was)m.left=Math.max(0,m.left-(m.per||1));const now=m&&pills(m);save();R();
+  toast(now&&now.low&&!was.low?m.n+': '+pillsText(now)+'. Time to refill.':now&&now.left<=0&&was.left>0?m.n+': that was the last one. Time to refill.':'Logged'+(m?' '+m.n:''))}
+ else{if(!tk[k])return;delete tk[k];if(!Object.keys(tk).length)delete S.taken[t];if(m&&m.left!=null)m.left+=m.per||1;save();R();window.Feedback&&Feedback.hap('tick')}}
+// "Taken" on a dose notification (sw.js): ticks every dose at that time that is still open, if the alert is from today
+function takenFromAlert(t,d){if(!/^\d\d:\d\d$/.test(t||''))return;
+ if(d&&d!=tdy()){toast('That alert was from '+fd(d)+'. Tick the dose here if you took it.');return}
+ const open=doses().filter(x=>x.t==t&&!x.at);if(!open.length){toast('Already logged');return}
+ const tk=S.taken[tdy()]=S.taken[tdy()]||{},low=[];
+ open.forEach(x=>{tk[x.k]=Date.now();const was=pills(x.m);if(was){x.m.left=Math.max(0,x.m.left-(x.m.per||1));const p=pills(x.m);if(p.low&&!was.low)low.push(x.m.n)}});
+ flush();R();toast('Logged '+open.map(x=>x.m.n).join(' and ')+(low.length?'. Refill soon: '+low.join(', '):''))}
 // While the app is open: a toast when a dose comes due, and a redraw each minute so "Due" tags and the date stay current
 // Doses already due when the app opens don't pop up; the Due tags show them instead.
 const NOTED=new Set();let MT0=1;
@@ -878,6 +895,8 @@ const ACT={
  timeDel:d=>{const m=S.meds[+d.i],j=+d.j,t=m.times.splice(j,1)[0];save();R();toast('Removed '+tm(t),()=>{m.times.splice(j,0,t);save();R()})},
  // water
  glass:d=>setWater(+d.n==water()?+d.n-1:+d.n), wAdd:()=>setWater(water()+1), wSub:()=>setWater(water()-1),
+ pills:(d,el)=>{const m=S.meds[+d.i];if(!m)return;const v=el.value.trim();m.left=v===''?null:Math.max(0,Math.min(9999,Math.round(num(v))));save();R();toast(m.left==null?'Not counting pills for '+m.n:'Saved: '+pillsText(pills(m)))},
+ pillsPer:(d,el)=>{const m=S.meds[+d.i];if(!m)return;const v=Math.round(num(el.value)*2)/2;m.per=v>0?Math.min(20,v):1;save();R()},
  wGoal:(d,el)=>{S.set.water=Math.max(1,Math.min(24,Math.round(num(el.value))||8));save();R();toast('Saved your water goal')},
  // Life Savers and coffee
  candy:d=>setCount('candy',+d.n==today('candy')?+d.n-1:+d.n), cAdd:()=>setCount('candy',today('candy')+1), cSub:()=>setCount('candy',today('candy')-1), cLimit:(d,el)=>setLimit('candy',el),
@@ -1043,6 +1062,9 @@ let KEPT=0;const keepStore=()=>{if(!KEPT&&window.Guard){KEPT=1;Guard.keep()}};
 load();try{if(localStorage.getItem(LS)!=null)keepStore();else window.Guard&&Guard.check()}catch(e){}
 R();
 medTick();
+// "Taken" on a dose notification: sw.js opens the app with ?taken=08:00&d=date, or messages it when it is already open
+(()=>{const q=new URLSearchParams(location.search);if(q.has('taken')){takenFromAlert(q.get('taken'),q.get('d'));history.replaceState(null,'',location.pathname)}})();
+navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{const m=e.data||{};if(m.taken)takenFromAlert(m.taken,m.d)});
 // Sync across devices (sync.js)
 window.CloudSync&&CloudSync.init({app:'habits',name:'Big Healthy',key:LS,what:'your habits',version:()=>MIGRATIONS.length,btn:'',btn2:'g bd',
  card:b=>`<div class="card"><h2>Sync across devices</h2>${b}</div>`,

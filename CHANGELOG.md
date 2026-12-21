@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.0 (2026-12-21)
+- Pills left: give a medication the number of pills you have (Meds tab, under its times) and how many you take per dose. Each dose you tick takes them off, and unticking puts them back.
+- When a medication is down to about 5 days of pills, its dose on Today and its entry on Meds say "Refill soon", with how many are left and how many days that lasts. You also get a one-time note when you tick the dose that tips it into low.
+- Dose notifications have a **Taken** button. Tapping it opens Big Healthy and ticks off every dose due at that time. An alert left over from an earlier day only asks you to check.
+
 ## 0.19.0 (2026-12-21)
 - Time and date boxes (like a med's time) show the focus ring when you reach them with the keyboard.
 - The orange Due, Overdue and Over tags use a darker orange for their words in light mode, so they are easy to read.

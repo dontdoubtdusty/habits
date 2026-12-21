@@ -15,12 +15,17 @@ self.addEventListener('fetch',e=>{
 self.addEventListener('push',e=>{
   let p={};try{p=e.data?e.data.json():{}}catch(x){}
   const d=p.data||p.notification||p;
-  e.waitUntil(self.registration.showNotification(d.title||'Big Healthy',{body:d.body||'',tag:d.tag||undefined,renotify:!!d.tag,icon:'icon-192.png',badge:'badge.png',data:{url:'./'}}));
+  // A dose alert (tag 'dose-08:00') gets a Taken button; it remembers the time of day and the date it arrived
+  const dose=/^dose-(\d\d:\d\d)$/.exec(d.tag||''),n=new Date(),day=new Date(n.getTime()-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  e.waitUntil(self.registration.showNotification(d.title||'Big Healthy',{body:d.body||'',tag:d.tag||undefined,renotify:!!d.tag,icon:'icon-192.png',badge:'badge.png',
+    actions:dose?[{action:'taken',title:'Taken'}]:[],data:{url:'./',taken:dose?dose[1]:'',d:day}}));
 });
+// Tapping the alert opens the app; tapping Taken also logs that time's doses (a message to an open app, or a link for a new one)
 self.addEventListener('notificationclick',e=>{
   e.notification.close();
+  const x=e.notification.data||{},tk=e.action==='taken'&&x.taken;
   e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{
-    for(const c of l){if('focus' in c)return c.focus()}
-    return clients.openWindow('./');
+    for(const c of l){if('focus' in c){if(tk)c.postMessage({taken:x.taken,d:x.d});return c.focus()}}
+    return clients.openWindow(tk?'./?taken='+encodeURIComponent(x.taken)+'&d='+x.d:'./');
   }));
 });
