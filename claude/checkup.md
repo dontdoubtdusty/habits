@@ -28,9 +28,9 @@ Speed measured on the PC in headless Edge with the app's seed data, not a phone 
 
 ## Open list
 1. Growth: index.html +34% lines in 8 releases (0.14.0 to 0.22.0: candy, pills, snooze, as-needed meds, planned days). Redraw and DOM flat, so nothing to fix; watch it.
-2. The Snooze POST in `sw.js` has no timeout; a hung request only delays the "Couldn't snooze" fallback (low).
 (Done since last run: touch sizes, the stale board card, the missing kit copies.)
 (Fixed 2026-12-22 in 0.22.1: a broken backup no longer replaces the data (check: suite/claude/check-bad-backup.js).)
+(Fixed 2026-12-22 in 0.22.2: the Snooze POST gives up after 10 s and shows the alert again (check: suite/claude/check-snooze-timeout.js, fails on 0.22.1).)
 
 ## Log
 | Date | Version | Parts | Fixed | Worst finding |

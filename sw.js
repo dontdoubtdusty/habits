@@ -31,10 +31,10 @@ self.addEventListener('push',e=>{
 self.addEventListener('notificationclick',e=>{
   e.notification.close();
   const x=e.notification.data||{},tk=e.action==='taken'&&x.taken;
-  // Snooze: ask the server to send it again in 15 minutes. No connection: show it again so it isn't lost.
+  // Snooze: ask the server to send it again in 15 minutes. No connection, or no answer in 10 seconds: show it again so it isn't lost.
   if(e.action==='snooze'){
     const d=x.p||{};
-    e.waitUntil(fetch(SNOOZE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:d.uid,a:'habits',k:d.key,s:d.tok,w:'snooze'})})
+    e.waitUntil(fetch(SNOOZE_URL,{method:'POST',signal:typeof AbortSignal!='undefined'&&AbortSignal.timeout?AbortSignal.timeout(10000):undefined,headers:{'Content-Type':'application/json'},body:JSON.stringify({u:d.uid,a:'habits',k:d.key,s:d.tok,w:'snooze'})})
       .then(r=>{if(!r.ok)throw r.status})
       .catch(()=>show({...d,body:'Couldn\u2019t snooze (no connection?): '+(d.body||'')},x.d)));
     return;
