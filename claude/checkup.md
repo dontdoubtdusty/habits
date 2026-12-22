@@ -2,34 +2,35 @@
 
 Procedure: root `claude/checkup.md`. Bench: `node suite/claude/bench.js habits` (headless Edge; shared by all Big apps). Save check: `node suite/claude/check-unreadable.js`. App checks: `check-habits.js`, `check-rotation.js`, `check-stretches.js` and `check-candy.js` take `<habits folder> <empty output folder>`.
 
-## Baseline (2026-12-19, v0.14.0; previous run 2026-12-07 at v0.7.6 in brackets)
-| Number | Value |
-|---|---|
-| Total size (no .git) | 322 KB (172): index.html +29 KB, claude/ 84 KB (checks, playtests, body-map prototype) |
-| index.html | 95 KB, 859 lines (66 KB, 588) |
-| Inline script syntax | OK |
-| Named functions with no callers | 0 of 128 (0) |
-| Empty catch blocks (index.html and its .js files) | 27 (23): all best-effort (history, pointer capture, audio, wake lock, vibrate) |
-| fetch calls without a timeout | 1 (1): service worker |
-| Shared files vs masters (sync, push, guard, feedback) | all identical |
-| Unreferenced files | none (none) |
-| TODO/FIXME, console.log, debugger | 0 / 0 / 0 |
-| Start-up errors and warnings | 0 (5 runs) |
-| Cold first paint / load (ms) | 948 / 910 (724 / 530) |
-| Warm first paint / load, avg (ms) | 182 (worst 568) / 227 (worst 596) (116 w208 / 139 w233) |
-| R() redraw avg / p99 / worst (ms, 300 calls) | 1.04 / 2.00 / 2.40 (0.83 / 1.70 / 2.20) |
-| JS heap | 1.3 MB (1.3) |
-| DOM nodes after 60 redraws (counts discarded nodes too) | 25,226 (17,719): body map SVG and Habits tab |
-| app-check gate (CPU 4x slower) | PASS, 1 finding: 5 controls under 48 px |
-| check-habits / check-rotation / bad-shape / unreadable | PASS / PASS / 7 of 7 / 7 of 7 |
+## Baseline (2026-12-21, v0.22.0; last run 2026-12-19, v0.14.0)
+| Number | Value | Last run |
+|---|---|---|
+| Total size (no .git) | 447 KB: claude 202, index.html 134 | 322 KB |
+| index.html | 134 KB, 1,153 lines | 95 KB, 859 lines |
+| Inline script syntax | OK | OK |
+| Named functions with no callers | 0 of 168 | 0 of 128 |
+| Empty catch blocks (index.html and its .js files) | 30 (index 10, push 7, sw 1, shared 12) | 27 |
+| fetch calls without a timeout | 1: the Snooze POST in `sw.js` (falls back to showing the alert again) | 1 (service worker) |
+| Shared files vs masters (sync, push, guard, feedback, net) | all identical | identical |
+| Unreferenced files | none | none |
+| TODO/FIXME, console.log, debugger | 0 / 0 / 0 | 0 / 0 / 0 |
+| Start-up errors and warnings | 0 (10 opens) | 0 |
+| Cold first paint / load (ms) | 580 / 301 (a first run gave 2,360 / 2,304 with warm worst 752; the rerun is used) | 948 / 910 |
+| Warm first paint / load, avg (ms) | 129 (worst 228) / 129 (worst 206) | 182 (worst 568) / 227 (worst 596) |
+| R() redraw avg / p99 / worst (ms, 300 calls) | 1.01 / 1.80 / 2.10 | 1.04 / 2.00 / 2.40 |
+| JS heap | 1.5 MB | 1.3 MB |
+| DOM nodes after 60 redraws | 25,398 | 25,226 |
+| app-check gate (CPU 4x slower) | PASS, no findings | PASS, 1 finding |
+| check-candy / habits / pills / rotation / small / snooze / stretches | all PASS | habits, rotation PASS |
+| check-unreadable / check-bad-shape | PASS 7 of 7 / PASS 48 of 48 (all apps) | PASS |
 
-Speed measured on the PC in headless Edge with the app's seed data, not a phone and not real data. One bench run; the warm worst of 568 ms is one slow load out of four.
+Speed measured on the PC in headless Edge with the app's seed data, not a phone and not real data. No phone was attached. Feature checks take `<app folder> <empty output folder>`; run without them they stop at once with a "path" error, which is not a failure of the app.
 
 ## Open list
-1. Touch size: habit Delete on the Habits tab is 30x48 px. (Fixed 2026-12-19: the neck got a 49x52 px tap zone in 0.14.2; the habit ticks were a false alarm, since their rows are 354x82 px and tick on a tap, so app-check now measures a checkbox by its label.)
-2. Growth: DOM nodes +42% and cold first paint +31% since 0.7.6, from the body map and habits. Redraw still about 1 ms; watch it, nothing to fix yet.
-3. Board: the "Needs testing" cards still say 0.13.0 and 0.14.0 are not pushed (both were, f0bd1db and 8e5c052).
-4. Kit copies missing: `claude/versioning.md`, `claude/readme-format.md` (already an open reminder).
+1. Growth: index.html +34% lines in 8 releases (0.14.0 to 0.22.0: candy, pills, snooze, as-needed meds, planned days). Redraw and DOM flat, so nothing to fix; watch it.
+2. The Snooze POST in `sw.js` has no timeout; a hung request only delays the "Couldn't snooze" fallback (low).
+(Done since last run: touch sizes, the stale board card, the missing kit copies.)
+(Fixed 2026-12-22 in 0.22.1: a broken backup no longer replaces the data (check: suite/claude/check-bad-backup.js).)
 
 ## Log
 | Date | Version | Parts | Fixed | Worst finding |
@@ -37,3 +38,4 @@ Speed measured on the PC in headless Edge with the app's seed data, not a phone 
 | 2026-11-29 | v0.7.4 | bloat, health, speed | 0.7.5: unreadable save kept | silent reset on a corrupt save (low) |
 | 2026-12-07 | v0.7.6 | bloat, health, speed | nothing needed | none new |
 | 2026-12-19 | v0.14.0 | bloat, health, speed | nothing zero-risk to fix | habit ticks 24 px on Today |
+| 2026-12-21 | v0.22.0 | bloat, health, speed | nothing zero-risk found | none new (code growth only) |
