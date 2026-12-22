@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.22.0 (2026-12-21)
+- Opens faster on a weak signal: if the internet hasn't answered within 1.5 seconds, the app opens from the copy saved on your phone (it used to wait as long as the signal took). A newer version still shows up the next time it loads.
+- Opens to your last screen at once: the app shows how its start screen looked last time while it loads, then the real one replaces it. On a weak signal Big Minty's screen filled in at 1.6 seconds instead of 3.1.
+- **As-needed meds**: tick "As needed, no set times" on a med and set how many hours to wait. Today shows it under As needed with a "Took one" button and when it's OK to take again; taking one early asks first. It never sends a reminder.
+- **Habits on chosen days**: a habit can be every day, only on the days you pick (Mon, Wed, Fri), or a number of times a week. Days off show as rest dots and never count against you.
+- **Welcome back** after a week or more away: one calm card, and "Start from today" so the stretch map and habits start fresh instead of showing everything overdue.
+- **Download doses (CSV)** in Backup: every dose you took, when, and whether it was planned or as needed.
+
 ## 0.21.0 (2026-12-21)
 - Dose notifications have a **Snooze 15 min** button next to Taken. The alert comes back 15 minutes later with the doses at that time you still haven't ticked; if you tick them all in the meantime, it stays quiet. With no connection, the alert stays so you don't lose it.
 - Doses and water you log from the Big Juicy Suite's Home card show up here too, even if Big Healthy was already open in the background. Before, an open Big Healthy could save its older copy over them.

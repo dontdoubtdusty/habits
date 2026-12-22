@@ -105,7 +105,7 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
     const vm = require("vm"), H = {}, shown = [], opened = [], msgs = []; let wins = [];
     const self = { addEventListener: (t, f) => H[t] = f, registration: { showNotification: (t, o) => { shown.push(o); return Promise.resolve(); } }, skipWaiting() {}, clients: { claim() {} } };
     const clients = { matchAll: async () => wins, openWindow: async u => opened.push(u) };
-    vm.runInNewContext(fs.readFileSync(path.join(APP, "sw.js"), "utf8"), { self, clients, caches: {}, fetch: () => {}, URL, Date, Promise });
+    vm.runInNewContext(fs.readFileSync(path.join(APP, "sw.js"), "utf8"), { self, clients, caches: {}, fetch: () => {}, URL, Date, Promise, importScripts: () => {} });  // importScripts: sw.js loads net.js (not needed here)
     const run = async (t, e) => { let p; e.waitUntil = x => p = x; H[t](e); await p; };
     await run("push", { data: { json: () => ({ data: { title: "Big Healthy", body: "Time for Iron", tag: "dose-12:00" } }) } });
     await run("push", { data: { json: () => ({ data: { title: "Big Healthy", body: "Hi", tag: "other" } }) } });

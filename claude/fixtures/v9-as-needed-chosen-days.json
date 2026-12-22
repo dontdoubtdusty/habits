@@ -1,0 +1,874 @@
+{
+ "habits-v1": {
+  "set": {
+   "theme": "system",
+   "welcome": 1,
+   "since": 1797907784429,
+   "water": 8,
+   "candy": 4,
+   "coffee": 3,
+   "show": {
+    "water": 1,
+    "coffee": 0,
+    "candy": 0
+   }
+  },
+  "water": {},
+  "candy": {},
+  "coffee": {},
+  "meds": [
+   {
+    "id": "mdaily",
+    "n": "Vitamin D",
+    "dose": "1 tablet",
+    "times": [
+     "08:00"
+    ],
+    "left": null,
+    "per": 1
+   },
+   {
+    "id": "mprn",
+    "n": "Ibuprofen",
+    "dose": "200 mg",
+    "times": [],
+    "left": null,
+    "per": 1,
+    "prn": true,
+    "gap": 6
+   }
+  ],
+  "taken": {
+   "2026-12-20": {
+    "mdaily@08:00": "08:05",
+    "mprn@prn-1766260800000": "14:00"
+   }
+  },
+  "routines": [
+   {
+    "id": "rc564ol7",
+    "n": "Morning stretch",
+    "k": "stretch",
+    "rounds": 1,
+    "steps": [
+     {
+      "id": "s6hzcwmo",
+      "n": "Neck rolls",
+      "s": 30
+     },
+     {
+      "id": "so72htyj",
+      "n": "Shoulder rolls",
+      "s": 30
+     },
+     {
+      "id": "sfcuxy73",
+      "n": "Chest opener",
+      "s": 30
+     },
+     {
+      "id": "skxvq7i3",
+      "n": "Side bend, left",
+      "s": 30
+     },
+     {
+      "id": "s6u042p0",
+      "n": "Side bend, right",
+      "s": 30
+     },
+     {
+      "id": "ssv4ptfy",
+      "n": "Forward fold",
+      "s": 40
+     },
+     {
+      "id": "suersfkv",
+      "n": "Quad stretch, left",
+      "s": 30
+     },
+     {
+      "id": "s7tj4no8",
+      "n": "Quad stretch, right",
+      "s": 30
+     },
+     {
+      "id": "s97ge6ei",
+      "n": "Cat–cow",
+      "s": 45
+     },
+     {
+      "id": "suhr1azz",
+      "n": "Child’s pose",
+      "s": 45
+     }
+    ]
+   },
+   {
+    "id": "r05byfwd",
+    "n": "Desk break",
+    "k": "stretch",
+    "rounds": 1,
+    "steps": [
+     {
+      "id": "spedsfiu",
+      "n": "Neck tilt, left",
+      "s": 20
+     },
+     {
+      "id": "sxtjnnmd",
+      "n": "Neck tilt, right",
+      "s": 20
+     },
+     {
+      "id": "sun5mif6",
+      "n": "Shoulder shrugs",
+      "s": 20
+     },
+     {
+      "id": "s45yan69",
+      "n": "Wrist circles",
+      "s": 20
+     },
+     {
+      "id": "s8yhs4ru",
+      "n": "Seated twist, left",
+      "s": 25
+     },
+     {
+      "id": "scs5bqjy",
+      "n": "Seated twist, right",
+      "s": 25
+     },
+     {
+      "id": "spt6gbd4",
+      "n": "Look far away",
+      "s": 20
+     }
+    ]
+   },
+   {
+    "id": "r89s4x7e",
+    "n": "Intervals 30/15",
+    "k": "interval",
+    "rounds": 8,
+    "steps": [
+     {
+      "id": "saw9cg7i",
+      "n": "Work",
+      "s": 30
+     },
+     {
+      "id": "sc8ktrd7",
+      "n": "Rest",
+      "s": 15
+     }
+    ]
+   },
+   {
+    "id": "rf5hfyli",
+    "n": "Box breathing",
+    "k": "breath",
+    "rounds": 6,
+    "steps": [
+     {
+      "id": "su3iamb6",
+      "n": "Breathe in",
+      "s": 4
+     },
+     {
+      "id": "smju9zee",
+      "n": "Hold",
+      "s": 4
+     },
+     {
+      "id": "swy05qwm",
+      "n": "Breathe out",
+      "s": 4
+     },
+     {
+      "id": "sqzuct7x",
+      "n": "Hold",
+      "s": 4
+     }
+    ]
+   },
+   {
+    "id": "rogekabe",
+    "n": "4-7-8 breathing",
+    "k": "breath",
+    "rounds": 4,
+    "steps": [
+     {
+      "id": "s3m6euvs",
+      "n": "Breathe in",
+      "s": 4
+     },
+     {
+      "id": "sa886f1d",
+      "n": "Hold",
+      "s": 7
+     },
+     {
+      "id": "s1lcwxg4",
+      "n": "Breathe out",
+      "s": 8
+     }
+    ]
+   }
+  ],
+  "log": [],
+  "body": {
+   "sex": "m",
+   "parts": {
+    "neck": {
+     "every": 2,
+     "last": null,
+     "prev": null,
+     "sts": [
+      {
+       "id": "xvs04536",
+       "n": "Side tilt",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Sit tall, shoulders down, and tip one ear toward that shoulder. No pulling with your hand; stop if dizzy.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "x72dno2n",
+       "n": "Chin tuck",
+       "s": 5,
+       "r": 10,
+       "sd": 0,
+       "m": "short",
+       "how": "Sit tall and slide your chin straight back into a “double chin” without tipping your head down.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xuv008zw",
+       "n": "Look over your shoulder",
+       "s": 20,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Sit tall and slowly turn your head to look over one shoulder. Slow and small; don’t tip your head back.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xymg8asz",
+       "n": "Scalene stretch",
+       "s": 20,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Sit tall and hold the chair seat on the side you are stretching. Turn your head slightly away, then tilt it gently away. Stop if your arm tingles.",
+       "last": null,
+       "prev": null,
+       "t": "tos"
+      }
+     ]
+    },
+    "shoulders": {
+     "every": 2,
+     "last": null,
+     "prev": null,
+     "sts": [
+      {
+       "id": "xqmn12gj",
+       "n": "Cross-body stretch",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Bring one arm across your chest and hold it just above the elbow with the other hand.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xn7hk69m",
+       "n": "Overhead reach, hands clasped",
+       "s": 30,
+       "r": 2,
+       "sd": 0,
+       "m": "hold",
+       "how": "Clasp your hands and reach up tall, arms by your ears. Stop if your shoulder pinches.",
+       "last": null,
+       "prev": null,
+       "t": "notos"
+      },
+      {
+       "id": "xvmk7j6x",
+       "n": "Seated shoulder opener",
+       "s": 30,
+       "r": 2,
+       "sd": 0,
+       "m": "hold",
+       "how": "Sit tall, open your arms out to the sides and gently draw your shoulder blades back and down.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xw6983i7",
+       "n": "Shoulder rolls",
+       "s": 30,
+       "r": 1,
+       "sd": 0,
+       "m": "flow",
+       "how": "Roll your shoulders slowly up, back and down, about 10 times.",
+       "last": null,
+       "prev": null,
+       "t": "tos"
+      },
+      {
+       "id": "xgv0rfjy",
+       "n": "Shoulder-blade setting",
+       "s": 5,
+       "r": 10,
+       "sd": 0,
+       "m": "short",
+       "how": "Sit tall and gently draw your shoulder blades back and down, hold, then relax.",
+       "last": null,
+       "prev": null,
+       "t": "tos"
+      }
+     ]
+    },
+    "chest": {
+     "every": 3,
+     "last": null,
+     "prev": null,
+     "sts": [
+      {
+       "id": "xqsgh3v5",
+       "n": "Doorway chest stretch",
+       "s": 30,
+       "r": 2,
+       "sd": 0,
+       "m": "hold",
+       "how": "Forearms on the door frame, elbows at shoulder height, step one foot through until your chest stretches. Stop if your arm tingles.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "x4gyy4kg",
+       "n": "Hands clasped behind back lift",
+       "s": 20,
+       "r": 3,
+       "sd": 0,
+       "m": "hold",
+       "how": "Clasp your hands behind you, keep your shoulders down and lift your hands a little. Stop if your shoulder pinches.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "x7nt72c6",
+       "n": "Lying chest opener",
+       "s": 30,
+       "r": 2,
+       "sd": 0,
+       "m": "hold",
+       "how": "Lie on your back, arms out in a T or bent like goalposts, palms up, and let your chest open. Keep your arms below head height.",
+       "last": null,
+       "prev": null
+      }
+     ]
+    },
+    "upperBack": {
+     "every": 2,
+     "last": null,
+     "prev": null,
+     "sts": [
+      {
+       "id": "x8xopxgd",
+       "n": "Self-hug",
+       "s": 30,
+       "r": 2,
+       "sd": 0,
+       "m": "hold",
+       "how": "Wrap your arms around yourself, reach for your shoulder blades and round your upper back.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xichiorc",
+       "n": "Thread the needle",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "On hands and knees, slide one arm under your body along the floor and let that shoulder sink. Small twist only; cushion your knees.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xo7hynps",
+       "n": "Chair-back extension",
+       "s": 20,
+       "r": 3,
+       "sd": 0,
+       "m": "hold",
+       "how": "Sit in a firm chair, hands behind your head, and gently arch your upper back over the chair back. Keep it gentle.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xde5w3eq",
+       "n": "Belly breathing",
+       "s": 90,
+       "r": 1,
+       "sd": 0,
+       "m": "flow",
+       "how": "Sit back or lie down with one hand on your belly. Breathe in slowly so your belly rises, not your chest, then breathe out slowly.",
+       "last": null,
+       "prev": null,
+       "t": "tos"
+      }
+     ]
+    },
+    "lowerBack": {
+     "every": 2,
+     "last": null,
+     "prev": null,
+     "sts": [
+      {
+       "id": "xmlez88q",
+       "n": "Knees to chest",
+       "s": 30,
+       "r": 2,
+       "sd": 0,
+       "m": "hold",
+       "how": "Lie on your back and hug both knees toward your chest. Gentle.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xqic7po3",
+       "n": "Lying spinal twist",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Lie on your back, knees bent, and let both knees roll to one side, shoulders flat. Small twist.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xxd2lmbd",
+       "n": "Child’s pose",
+       "s": 30,
+       "r": 3,
+       "sd": 0,
+       "m": "hold",
+       "how": "Kneel, sit back toward your heels and walk your hands forward on the floor. Don’t sit fully back if your knees hurt.",
+       "last": null,
+       "prev": null
+      }
+     ]
+    },
+    "arms": {
+     "every": 4,
+     "last": null,
+     "prev": null,
+     "sts": [
+      {
+       "id": "xiniold4",
+       "n": "Wrist flexor stretch",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Arm straight out, palm facing away, gently pull your fingers back with the other hand. Gentle; stop if your fingers tingle.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xhgc0r8x",
+       "n": "Wrist extensor stretch",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Arm straight out, palm down, gently press the back of your hand toward you. Gentle; stop if your fingers tingle.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xuye4bqq",
+       "n": "Overhead triceps stretch",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Reach one hand down behind your head and ease that elbow back with the other hand. Stop if your shoulder pinches.",
+       "last": null,
+       "prev": null,
+       "t": "notos"
+      }
+     ]
+    },
+    "core": {
+     "every": 3,
+     "last": null,
+     "prev": null,
+     "sts": [
+      {
+       "id": "xtrpw8to",
+       "n": "Cobra on elbows",
+       "s": 30,
+       "r": 2,
+       "sd": 0,
+       "m": "hold",
+       "how": "Lie face down, prop up on your elbows and keep your hips on the floor. Small lift.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "x13bryux",
+       "n": "Standing side bend",
+       "s": 20,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Stand tall and slide one hand down the side of your leg. Hold a chair if unsteady.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xln03xjv",
+       "n": "Seated chair twist",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Sit tall, feet flat, hold the chair back and turn your chest to one side. Small twist.",
+       "last": null,
+       "prev": null
+      }
+     ]
+    },
+    "hips": {
+     "every": 2,
+     "last": null,
+     "prev": null,
+     "sts": [
+      {
+       "id": "x2t36bmw",
+       "n": "Kneeling hip-flexor stretch",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Kneel on one knee, other foot in front, and gently press your hips forward. Pad the knee.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xswlnsbi",
+       "n": "Butterfly",
+       "s": 30,
+       "r": 2,
+       "sd": 0,
+       "m": "hold",
+       "how": "Sit with the soles of your feet together and let your knees drop. Don’t push your knees down.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xfhni676",
+       "n": "Standing outer-hip stretch",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Stand side-on to a wall, cross the near leg behind the other and lean your hip toward the wall. Don’t twist at the waist.",
+       "last": null,
+       "prev": null
+      }
+     ]
+    },
+    "glutes": {
+     "every": 3,
+     "last": null,
+     "prev": null,
+     "sts": [
+      {
+       "id": "x2uql6kn",
+       "n": "Figure-four, lying",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Lie on your back, cross one ankle over the other knee and draw that thigh toward you.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xtovkar9",
+       "n": "Knee to opposite shoulder",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Lie on your back and gently pull one knee toward the opposite shoulder.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xpnvoeba",
+       "n": "Single knee to chest",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Lie on your back, other leg straight, and hug one knee toward your chest. Gentle.",
+       "last": null,
+       "prev": null
+      }
+     ]
+    },
+    "quads": {
+     "every": 3,
+     "last": null,
+     "prev": null,
+     "sts": [
+      {
+       "id": "xafoostg",
+       "n": "Standing quad stretch",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Hold a wall or chair, pull your heel toward your bottom, knees together, back straight.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xsef4nj1",
+       "n": "Side-lying quad stretch",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Lie on your side, bend the top knee and hold your ankle, easing your heel toward your bottom.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "x9nepwgn",
+       "n": "Face-down quad stretch",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Lie on your stomach, bend one knee, hold your ankle and gently draw your heel toward your bottom.",
+       "last": null,
+       "prev": null
+      }
+     ]
+    },
+    "hamstrings": {
+     "every": 2,
+     "last": null,
+     "prev": null,
+     "sts": [
+      {
+       "id": "x8r66rql",
+       "n": "Standing forward fold",
+       "s": 30,
+       "r": 2,
+       "sd": 0,
+       "m": "hold",
+       "how": "Soft knees, hinge at the hips with a flat back and let your hands drop toward your shins. No bouncing.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xea97wxx",
+       "n": "Seated single-leg reach",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Sit with one leg straight and the other foot tucked in, and hinge forward from your hips. Keep your back long.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xj1t81sr",
+       "n": "Lying leg raise",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Lie on your back, hold behind one thigh (not the knee) and ease that leg up straight.",
+       "last": null,
+       "prev": null
+      }
+     ]
+    },
+    "calves": {
+     "every": 3,
+     "last": null,
+     "prev": null,
+     "sts": [
+      {
+       "id": "x71q0v9u",
+       "n": "Wall calf stretch",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Hands on the wall, one leg back and straight, heel down, and lean in.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xox7t7sy",
+       "n": "Bent-knee wall calf",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Same as the wall calf, but bend the back knee and keep the heel down.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xgx6okgh",
+       "n": "Heel drop off a step",
+       "s": 30,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Hold a rail, stand with your heels over the step edge, let one heel sink and hold still. Skip with pain at the back of the heel.",
+       "last": null,
+       "prev": null
+      }
+     ]
+    },
+    "hands": {
+     "every": 3,
+     "last": null,
+     "prev": null,
+     "sts": [
+      {
+       "id": "x4qf7pgi",
+       "n": "Finger fan",
+       "s": 5,
+       "r": 10,
+       "sd": 0,
+       "m": "short",
+       "how": "Spread your fingers as wide as you can, hold, then relax.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "x56tv58v",
+       "n": "Tendon glide",
+       "s": 5,
+       "r": 5,
+       "sd": 0,
+       "m": "short",
+       "how": "Start with your fingers straight, then make each hand shape the timer calls out, opening flat between each.",
+       "last": null,
+       "prev": null,
+       "sub": [
+        "Hook fist",
+        "Full fist",
+        "Straight fist",
+        "Flat hand"
+       ]
+      },
+      {
+       "id": "xznwq0u2",
+       "n": "Thumb across palm",
+       "s": 5,
+       "r": 10,
+       "sd": 1,
+       "m": "short",
+       "how": "Bend your thumb across your palm toward your little finger, hold, then open it wide.",
+       "last": null,
+       "prev": null
+      }
+     ]
+    },
+    "feet": {
+     "every": 3,
+     "last": null,
+     "prev": null,
+     "sts": [
+      {
+       "id": "xls6zw4a",
+       "n": "Seated toe pull-back",
+       "s": 10,
+       "r": 5,
+       "sd": 1,
+       "m": "short",
+       "how": "Cross one foot over your knee and pull your toes back toward your shin until the arch stretches. Best before your first steps in the morning.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "x6z4g099",
+       "n": "Kneeling toe stretch",
+       "s": 20,
+       "r": 3,
+       "sd": 0,
+       "m": "hold",
+       "how": "Kneel with your toes tucked under and sit back gently toward your heels. Pad your knees; skip with a sore big toe or bunion.",
+       "last": null,
+       "prev": null
+      },
+      {
+       "id": "xn1t0v9z",
+       "n": "Top-of-foot stretch",
+       "s": 20,
+       "r": 2,
+       "sd": 1,
+       "m": "hold",
+       "how": "Holding a wall, rest the tops of your toes on the floor behind you and ease forward gently.",
+       "last": null,
+       "prev": null
+      }
+     ]
+    }
+   },
+   "tos": 0,
+   "calm": "2026-12-10"
+  },
+  "habits": [
+   {
+    "id": "hjee4ykq",
+    "n": "Read for 5 minutes",
+    "a": "my morning coffee",
+    "since": "2026-12-21",
+    "days": [
+     "2026-12-14",
+     "2026-12-16"
+    ],
+    "on": [
+     1,
+     3,
+     5
+    ],
+    "per": 0
+   },
+   {
+    "id": "hx6ld12p",
+    "n": "Take a 15-minute screen break",
+    "a": "I eat dinner",
+    "since": "2026-12-21",
+    "days": [
+     "2026-12-15"
+    ],
+    "on": [],
+    "per": 3
+   }
+  ],
+  "v": 9
+ }
+}

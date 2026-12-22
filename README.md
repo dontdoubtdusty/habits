@@ -14,10 +14,12 @@ Stretch routines, an interval timer, breathing exercises, water, medication chec
 - Three starter stretches for every body part, each with a hold time, reps and a short how-to. The part's panel shows **Up next**, the stretch you've gone longest without, so you rotate through them. **Start** plays it with a timer that calls out each side (left, right, left, right) and each rep. Add your own stretches, or change or remove any of them; every part keeps at least one.
 - A **thoracic outlet syndrome** setting (nerve type, checked by a doctor or physio) under **Settings**: it hides overhead stretches, adds the neck and shoulder stretches TOS programs use, keeps upper-body holds to 20 seconds, and reminds you when to ease off.
 - Medications on **Meds**: name, dose and one or more times a day, edited in place, with drag to reorder and Undo on delete
+- As-needed meds: tick **As needed, no set times** on a med and set the hours to wait between doses. It shows under **As needed** on Today with a **Took one** button and when it's OK to take again, and never sends a reminder
 - Pills left per medication: enter how many you have and how many per dose, and each dose you tick counts them down. When about 5 days are left, the dose and the medication say **Refill soon**. Leave the box empty to not count.
 - Today's doses on **Today** in time order: tick each one off as you take it, see when you took it, and spot missed ones by their **Due** tag
 - Dose notifications: turn them on under **Settings > Notifications** and your phone alerts you when a dose comes due, even when the app is closed. A dose you've already ticked off doesn't alert. Tap **Taken** on the alert to tick off that time's doses. They need you to be signed in to sync, and on iPhone they only work from the Home Screen app. Keep a phone alarm for anything you can't miss, since phones can delay notifications. On Android, if you also install other Big apps on your home screen, allow notifications for each of them (phone **Settings > Apps >** the app **> Notifications**): opening one that isn’t allowed makes Chrome switch notifications off for every Big app. While the app is open, a pop-up also tells you when a dose is due.
 - Daily habits on **Today**: each one is a small thing you do right after something you already do (read for 5 minutes after your morning coffee, a 15-minute screen break after dinner). Tick it off any time that day. Dots show the last 7 days instead of a streak, so one missed day doesn't wipe out your progress. Add, change, reorder and remove habits on the **Habits** tab, which also shows each one's last 4 weeks.
+- Each habit can be every day, only on chosen days (like Mon, Wed, Fri) or a number of times a week. Days off show as small rest dots and never count against you
 - Water tracking on **Today**: tap a glass for each one you drink, with a progress bar toward your daily goal (8 glasses unless you change it under **Settings > Daily water goal**)
 - A Life Savers card on **Today**: tap a candy for each one you eat, counted against a daily limit (4 unless you change it under **Settings > Daily Life Savers limit**); it turns orange if you go over
 - A Coffee card on **Today**: tap a mug for each 8 oz cup, counted against a daily limit (3 unless you change it), with a note on spacing cups and when to stop for the day
@@ -25,6 +27,8 @@ Stretch routines, an interval timer, breathing exercises, water, medication chec
 - Light, dark and automatic themes, plus a Day/Night option that switches to dark at 6pm and back to light at 6am
 - Light haptic ticks when you save, delete, finish or toggle something, and buttons that visibly press in on every tap. Turn haptics off under **Settings > Haptics**.
 - Backups you can share, download and import, with a weekly reminder
+- **Download doses (CSV)** under **Settings > Backup**: every dose you took, as a spreadsheet file
+- After a week or more away, a **Welcome back** card offers **Start from today**, so nothing shows as overdue from the time away
 - Optional sync across devices with an email sign-in
 
 ## Using it

@@ -13,7 +13,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); 
   const self = { addEventListener: (t, f) => H[t] = f, registration: { showNotification: (t, o) => { shown.push(o); return Promise.resolve(); } }, skipWaiting() {}, clients: { claim() {} } };
   const clients = { matchAll: async () => [], openWindow: async u => opened.push(u) };
   const fetch = async (u, o) => { posts.push({ u, b: JSON.parse(o.body) }); if (net === "down") throw new Error("offline"); return { ok: net === "ok", status: net === "ok" ? 204 : 403 }; };
-  vm.runInNewContext(fs.readFileSync(path.join(APP, "sw.js"), "utf8"), { self, clients, caches: {}, fetch, URL, Date, Promise, JSON });
+  vm.runInNewContext(fs.readFileSync(path.join(APP, "sw.js"), "utf8"), { self, clients, caches: {}, fetch, URL, Date, Promise, JSON, importScripts: () => {} });  // importScripts: sw.js loads net.js (not needed here)
   const run = async (t, e) => { let p; e.waitUntil = x => p = x; H[t](e); await p; };
   const push = d => run("push", { data: { json: () => ({ data: d }) } });
   const dose = { title: "Big Healthy", body: "Time for Iron", tag: "dose-08:00", app: "habits", uid: "U1", key: "d_0800", tok: "ab".repeat(12) };
