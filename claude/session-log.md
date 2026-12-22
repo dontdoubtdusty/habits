@@ -1,6 +1,7 @@
 # Session log
 
 ## Open reminders
+- [S] Phone-test the Small pieces, 0.22.0 (board, Needs testing); update the app on every synced device (data v9).
 - [S] Phone-test the Connie fixes (board, Needs testing): step 3 done and pushed 2026-12-21.
 - Four phone checks (board, Needs testing): 0.11 rotation, 0.12 rotation round 2, 0.14 habits, 0.15 own stretches per part (hands and feet taps, Up next, timer sides and reps, TOS); plus the 0.14.1-0.14.2 neck.
 - Hands are tapped through zones about 30x62 px each (app-check measures both hands as one 150x62 box, so it does not flag them); widen only if the owner finds them hard to hit.
@@ -24,3 +25,4 @@
 | 14 | 2026-12-21 | 0.19.0 | Connie step 3 follow-up: date and time boxes get the shared focus ring (folded into 0.19.0). Committed and pushed. | Owner tests the Connie fixes card on the phone (Needs testing); then the Catch Up plan decision rounds |
 | 13 | 2026-12-21 | 0.18.1 | Connie color fixes 0.18.1: flat Ink buttons, text tones, shared focus ring. a11y-check 0 text (was 2 kinds), 1 focus (time field, the browser's own mark on the clock button, which the tool can't measure); app-check --gate PASS (Delete 30x48, known). |
 | 15 | 2026-12-21 | 0.20.0 | Catch Up S5 and M1 (Taken half): pills left per med (data v8: left, per), Refill soon at 5 days or fewer (once per med on Today, one-time toast), Taken button on dose notifications (sw.js; opens or messages the app, ticks that time's open doses, refuses an alert from another day). check-pills.js 26 of 26 PASS, check-candy and check-habits PASS, app-check gate PASS, bad-shape 7/7. Committed and pushed (fbb3567). | Owner: phone-test (board card). Snooze waits on notify-functions (with Nudgy L2). |
+| 16 | 2026-12-21 | 0.22.0 | 0.22.0 live: as-needed meds, habits on chosen days, Welcome back, doses CSV, weak-signal opening, snapshot (Catch Up S1-S4, S6, S7). | Test on the phone (board's Needs testing card); then the next plan or a rest. |
