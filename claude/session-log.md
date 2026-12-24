@@ -1,8 +1,7 @@
 # Session log
 
 ## Open reminders
-- [S] Phone-test the Small pieces, 0.22.0 (board, Needs testing); update the app on every synced device (data v9).
-- Four phone checks (board, Needs testing): 0.11 rotation, 0.12 rotation round 2, 0.14 habits, 0.15 own stretches per part (hands and feet taps, Up next, timer sides and reps, TOS); plus the 0.14.1-0.14.2 neck.
+- [S] Test sync on two devices (board, Needs testing). The other phone checks passed (owner, 2026-12-24).
 - Hands are tapped through zones about 30x62 px each (app-check measures both hands as one 150x62 box, so it does not flag them); widen only if the owner finds them hard to hit.
 
 ## Sessions
