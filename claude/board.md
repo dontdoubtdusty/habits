@@ -2,10 +2,11 @@
 
 ## Doing
 ## Needs testing
+- **Feet on the body map** [Stretch tracker]: 0.23.1, on the phone once it is pushed: Feet open on the first tap, and a tap low on the calf still opens Calves.
+- **Back in the timer** [Timer]: 0.23.0, on the phone: Back restarts the step, a second tap within 3 seconds goes to the one before. Does 3 seconds feel right?
 - **Sync on two devices** [Sync]: the rest of the phone checks passed (owner, 2026-12-24). Update the app on every synced device (data v9), sign in on two, change something on one and see it on the other. Then change something on one while the other is offline: Settings shows the spare copy and Restore works.
 
 ## Up next
-- **Feet hard to tap on the body map** [Stretch tracker]: owner on the phone 2026-12-21: Feet could be easier to tap. Bigger tap area for Feet.
 - **Done part shows gray, not green** [Stretch tracker]: owner on the phone 2026-12-21: after Mark done the part is gray (still visible). The plan said green; owner to say which is wanted.
 - **Routines mark parts** [Stretch tracker]: tag routine steps with parts (starter routines come tagged); finishing a routine marks them; the panel lists matching routine steps under the part's baseline stretch.
 - **Daily cap and Today card** [Stretch tracker]: a cap on parts due per day, longest-waiting first; Today card listing what's due, opening the map.
