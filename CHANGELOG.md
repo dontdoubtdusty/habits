@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.23.0 (2026-12-31)
+- The back button in the routine player restarts the step you're on: 20 seconds into a 30-second step, it goes back to 30. Tap it again within 3 seconds to go to the step before, and again for the one before that. It works while paused too.
+
 ## 0.22.3 (2026-12-23)
 - The app's fonts now come with it instead of from Google, so it looks the same with no connection.
 
